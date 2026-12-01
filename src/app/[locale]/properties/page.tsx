@@ -19,29 +19,13 @@ import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import LiquidGlassCTA from '@/components/LiquidGlassCTA';
 import { isLocale, localizePath, type Locale } from '@/i18n/config';
 import { propertiesMessages, type PropertiesMessages } from '@/i18n/messages/properties';
+import { PROPERTY_MEDIA, type PropertyMedia } from '@/lib/property-media';
 
 export const dynamic = 'force-dynamic';
 
 const STAY_HIGHLIGHT_ICONS = [Wifi, UtensilsCrossed, Shield, Clock];
 
-const propertyMedia = {
-  'penthouse-jacuzzi': {
-    id: 'penthouse-jacuzzi' as const,
-    image: '/penthouse/1-jacuzzi-angle.JPEG',
-    maxGuests: 7,
-    bedrooms: 3,
-    bathrooms: 3,
-  },
-  'cozy-studio': {
-    id: 'cozy-studio' as const,
-    image: '/studio/lit_angle_1.jpg',
-    maxGuests: 3,
-    bedrooms: 1,
-    bathrooms: 1,
-  },
-};
-
-type PropertyMedia = (typeof propertyMedia)[keyof typeof propertyMedia];
+const propertyMedia = PROPERTY_MEDIA;
 
 function PropertyCard({
   property,

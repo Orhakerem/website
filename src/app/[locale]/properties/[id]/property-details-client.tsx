@@ -62,6 +62,8 @@ interface PropertyDetailsClientProps {
   propertyId: string;
   blockedDates?: readonly string[];
   availabilityStatus?: CalendarSyncStatus;
+  /** Dates carried over from the home date search (already validated server-side). */
+  initialDateRange?: BookingDateRange;
 }
 
 /**
@@ -294,14 +296,14 @@ export default function PropertyDetailsClient({
   propertyId,
   blockedDates = [],
   availabilityStatus = 'ready',
+  initialDateRange,
 }: PropertyDetailsClientProps) {
   const router = useRouter();
   const locale = useLocale();
   const t = propertyDetailsMessages[locale];
-  const [dateRange, setDateRange] = useState<BookingDateRange>({
-    checkIn: null,
-    checkOut: null,
-  });
+  const [dateRange, setDateRange] = useState<BookingDateRange>(
+    () => initialDateRange ?? { checkIn: null, checkOut: null },
+  );
   const [priceQuoteResult, setPriceQuoteResult] = useState<PriceQuoteResult | null>(null);
   const [priceError, setPriceError] = useState<string | null>(null);
   const [isPriceLoading, setIsPriceLoading] = useState(false);

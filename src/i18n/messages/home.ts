@@ -3,10 +3,31 @@ import type { Locale } from '@/i18n/config';
 const en = {
   hero: {
     titles: ['Or Hakerem', 'Luxury Short-Term Stays in Tel Aviv'] as [string, string],
-    viewProperties: 'View Properties',
+    chooseDates: 'Check availability',
+  },
+  search: {
+    title: 'Your dates',
+    intro: 'Pick your check-in and check-out dates to see every available apartment and the total price of your stay.',
+    close: 'Close',
+    loading: 'Looking for available apartments…',
+    found: (n: number) => (n === 1 ? '1 apartment available' : `${n} apartments available`),
+    nights: (n: number) => (n === 1 ? '1 night' : `${n} nights`),
+    guests: (n: number) => (n === 1 ? '1 guest' : `Up to ${n} guests`),
+    total: 'Total for your stay',
+    feesIncluded: 'cleaning included',
+    onRequest: 'Price on request',
+    unconfirmed: 'Availability to be confirmed',
+    book: 'Book',
+    request: 'Request',
+    opensNewTab: '(opens 45beach.com in a new tab)',
+    beach45Badge: '45Beach · 45 HaYarkon St',
+    none: 'No apartment is free on these dates. Try other dates.',
+    error: 'The search did not go through. Please try again.',
+    retry: 'Try again',
   },
   welcome: {
     heading: 'Welcome',
+    viewProperties: 'View Properties',
     introMobile:
       'Premium apartments for short-term stays in the heart of Tel Aviv — Kerem HaTeimanim, near Carmel Market and the beach. Carefully designed, comfortable spaces for a flexible, elevated stay.',
     p1Desktop:
@@ -73,10 +94,31 @@ export type HomeMessages = typeof en;
 const fr: HomeMessages = {
   hero: {
     titles: ['Or Hakerem', 'Séjours de luxe courte durée à Tel Aviv'],
-    viewProperties: 'Voir les appartements',
+    chooseDates: 'Voir les disponibilités',
+  },
+  search: {
+    title: 'Vos dates',
+    intro: "Choisissez vos dates d'arrivée et de départ pour voir tous les appartements disponibles et le prix total de votre séjour.",
+    close: 'Fermer',
+    loading: 'Recherche des appartements disponibles…',
+    found: (n: number) => (n === 1 ? '1 appartement disponible' : `${n} appartements disponibles`),
+    nights: (n: number) => (n === 1 ? '1 nuit' : `${n} nuits`),
+    guests: (n: number) => (n === 1 ? '1 voyageur' : `Jusqu'à ${n} voyageurs`),
+    total: 'Total du séjour',
+    feesIncluded: 'ménage inclus',
+    onRequest: 'Prix sur demande',
+    unconfirmed: 'Disponibilité à confirmer',
+    book: 'Réserver',
+    request: 'Demander',
+    opensNewTab: '(ouvre 45beach.com dans un nouvel onglet)',
+    beach45Badge: '45Beach · 45 rue HaYarkon',
+    none: "Aucun appartement n'est libre à ces dates. Essayez d'autres dates.",
+    error: "La recherche n'a pas abouti. Veuillez réessayer.",
+    retry: 'Réessayer',
   },
   welcome: {
     heading: 'Bienvenue',
+    viewProperties: 'Voir les appartements',
     introMobile:
       'Appartements haut de gamme pour séjours courte durée au cœur de Tel Aviv — Kerem HaTeimanim, près du marché du Carmel et de la plage. Des espaces soignés et confortables pour un séjour flexible et raffiné.',
     p1Desktop:
@@ -142,10 +184,31 @@ const fr: HomeMessages = {
 const he: HomeMessages = {
   hero: {
     titles: ['אור הכרם', 'אירוח יוקרתי לטווח קצר בתל אביב'],
-    viewProperties: 'לצפייה בדירות',
+    chooseDates: 'בדיקת זמינות',
+  },
+  search: {
+    title: 'התאריכים שלכם',
+    intro: 'בחרו תאריכי הגעה ועזיבה כדי לראות את כל הדירות הפנויות ואת המחיר הכולל של השהייה.',
+    close: 'סגירה',
+    loading: 'מחפשים דירות פנויות…',
+    found: (n: number) => (n === 1 ? 'דירה אחת פנויה' : `${n} דירות פנויות`),
+    nights: (n: number) => (n === 1 ? 'לילה אחד' : `${n} לילות`),
+    guests: (n: number) => (n === 1 ? 'אורח אחד' : `עד ${n} אורחים`),
+    total: 'סה״כ לשהייה',
+    feesIncluded: 'כולל ניקיון',
+    onRequest: 'מחיר לפי בקשה',
+    unconfirmed: 'זמינות טעונה אישור',
+    book: 'להזמנה',
+    request: 'לבקשה',
+    opensNewTab: '(נפתח ב-45beach.com בלשונית חדשה)',
+    beach45Badge: '45Beach · רחוב הירקון 45',
+    none: 'אין דירה פנויה בתאריכים אלה. נסו תאריכים אחרים.',
+    error: 'החיפוש לא הצליח. נסו שוב.',
+    retry: 'נסו שוב',
   },
   welcome: {
     heading: 'ברוכים הבאים',
+    viewProperties: 'לצפייה בדירות',
     introMobile:
       'דירות פרימיום לשהייה קצרה בלב תל אביב — כרם התימנים, ליד שוק הכרמל והים. חללים מעוצבים ונוחים לשהות גמישה ומוקפדת.',
     p1Desktop: 'אור הכרם הוא בניין ייחודי המציע דירות פרימיום לשהייה קצרה בלב תל אביב.',
