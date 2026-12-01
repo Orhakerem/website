@@ -1,6 +1,7 @@
 import FAQ from '@/components/FAQ';
 import Image from 'next/image';
 import HeroAnimatedTitle from '@/components/HeroAnimatedTitle';
+import HeroDateSearch from '@/components/HeroDateSearch';
 import HomeHeroVideo from '@/components/HomeHeroVideo';
 import LiquidGlassCTA from '@/components/LiquidGlassCTA';
 import HomeContactForm from '@/components/HomeContactForm';
@@ -17,6 +18,7 @@ import { getHomeHeroVideo } from '@/lib/site-videos';
 export default function Home({ params }: { params: { locale: string } }) {
   const locale: Locale = isLocale(params.locale) ? params.locale : 'en';
   const t = homeMessages[locale];
+  const propertiesHref = localizePath(locale, '/properties');
   const heroVideoSchema = getVideoStructuredData(getHomeHeroVideo(locale), localizePath(locale, '/'));
 
   return (
@@ -41,9 +43,7 @@ export default function Home({ params }: { params: { locale: string } }) {
         </div>
 
         <div className="glass-cta-wrap hero-home-cta-wrap">
-          <LiquidGlassCTA href={locale === 'en' ? '/properties' : `/${locale}/properties`}>
-            {t.hero.viewProperties}
-          </LiquidGlassCTA>
+          <HeroDateSearch label={t.hero.chooseDates} />
         </div>
       </div>
 
@@ -78,6 +78,13 @@ export default function Home({ params }: { params: { locale: string } }) {
 
                 <p className="text-black/85 leading-relaxed font-light font-body">{t.welcome.p4Desktop}</p>
               </div>
+
+              {/* Desktop: under the text */}
+              <div className="hidden sm:block sm:mt-8">
+                <LiquidGlassCTA href={propertiesHref} className="liquid-cta--sm liquid-cta--light">
+                  {t.welcome.viewProperties}
+                </LiquidGlassCTA>
+              </div>
             </div>
 
             <div className="relative min-h-[170px] sm:min-h-[440px] lg:min-h-[620px] overflow-hidden rounded-md border border-primary/10 shadow-2xl" data-animate="slide-in-right">
@@ -91,6 +98,13 @@ export default function Home({ params }: { params: { locale: string } }) {
                 sizes="(max-width: 640px) 45vw, 40vw"
               />
             </div>
+          </div>
+
+          {/* Mobile: under the text + photo row */}
+          <div className="mt-6 text-center sm:hidden">
+            <LiquidGlassCTA href={propertiesHref} className="liquid-cta--light">
+              {t.welcome.viewProperties}
+            </LiquidGlassCTA>
           </div>
         </div>
       </section>
