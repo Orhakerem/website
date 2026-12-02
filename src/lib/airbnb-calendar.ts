@@ -9,12 +9,16 @@ import {
   type PropertyBlockedDatesMap,
 } from '@/lib/bookable-properties';
 import { compareIsoDates } from '@/lib/booking-dates';
-import { parseBlockedDatesFromCalendar } from '@/lib/calendar-ical';
+import {
+  AllCalendarSourcesFailedError,
+  describeErrorSafely,
+  getCalendarSources,
+  mergeCalendarSources,
+} from '@/lib/calendar-sources';
 import { getBlockedDatesFromEvents, isInternalCalendarEvent } from '@/lib/calendar-rules';
 
 const CALENDAR_CACHE_TTL_MS = 30 * 60 * 1000;
 const CALENDAR_ERROR_CACHE_TTL_MS = 60 * 1000;
-const FETCH_TIMEOUT_MS = 15 * 1000;
 
 export interface PropertyAvailability {
   blockedDates: string[];
@@ -27,46 +31,8 @@ interface CachedPropertyAvailability {
   expiresAt: number;
 }
 
-/**
- * Thrown when every iCal source for a property is unreachable. It carries the internal blocks so
- * the degraded response can still close dates the owner deliberately blocked.
- */
-class AllCalendarSourcesFailedError extends Error {
-  readonly internalBlockedDates: string[];
-
-  constructor(propertyId: BookablePropertyId, internalBlockedDates: string[]) {
-    super(`All iCal sources failed for ${propertyId}`);
-    this.name = 'AllCalendarSourcesFailedError';
-    this.internalBlockedDates = internalBlockedDates;
-  }
-}
-
 const availabilityCache = new Map<BookablePropertyId, CachedPropertyAvailability>();
 const inflightAvailabilityRequests = new Map<BookablePropertyId, Promise<PropertyAvailability>>();
-
-async function fetchBlockedDatesFromUrl(icalUrl: string) {
-  const response = await fetch(icalUrl, {
-    cache: 'no-store',
-    headers: {
-      Accept: 'text/calendar, text/plain;q=0.9, */*;q=0.1',
-      'Accept-Language': 'en-US,en;q=0.9',
-      'User-Agent': 'OrHakeremCalendarSync/1.0 (+https://www.orhakerem.com)',
-    },
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-  });
-
-  if (!response.ok) {
-    throw new Error(`iCal request failed with status ${response.status}`);
-  }
-
-  const calendarText = await response.text();
-
-  if (!calendarText.includes('BEGIN:VCALENDAR')) {
-    throw new Error('iCal response did not contain a VCALENDAR payload');
-  }
-
-  return parseBlockedDatesFromCalendar(calendarText);
-}
 
 /**
  * Owner-authored blocks only. OTA rows in `calendar_events` are a snapshot of a feed we already
@@ -84,38 +50,31 @@ async function getInternalBlockedDates(propertyId: BookablePropertyId) {
 }
 
 async function refreshPropertyAvailability(propertyId: BookablePropertyId): Promise<PropertyAvailability> {
-  const icalUrls = BOOKABLE_PROPERTIES[propertyId].icalUrls;
-  const [results, internalBlockedDates] = await Promise.all([
-    Promise.allSettled(icalUrls.map((url) => fetchBlockedDatesFromUrl(url))),
-    getInternalBlockedDates(propertyId),
-  ]);
+  const sources = getCalendarSources(propertyId, BOOKABLE_PROPERTIES[propertyId].icalUrls);
+  const merged = await mergeCalendarSources({
+    propertyId,
+    sources,
+    internalBlockedDates: getInternalBlockedDates(propertyId),
+  });
 
-  const mergedBlockedDates = new Set<string>();
-  let hasFailure = false;
+  // A result built without all its channel feeds must never replace cached data that had them:
+  // keep the cached nights too (a superset, so nothing is wrongly freed) until a full refresh.
+  const previous = availabilityCache.get(propertyId)?.data;
 
-  for (const [index, result] of results.entries()) {
-    if (result.status === 'fulfilled') {
-      for (const blockedDate of result.value) {
-        mergedBlockedDates.add(blockedDate);
-      }
-    } else {
-      hasFailure = true;
-      console.warn(`iCal sync failed for ${propertyId} (${icalUrls[index]}):`, result.reason);
-    }
-  }
-
-  if (results.every((result) => result.status === 'rejected')) {
-    throw new AllCalendarSourcesFailedError(propertyId, internalBlockedDates);
-  }
-
-  for (const blockedDate of internalBlockedDates) {
-    mergedBlockedDates.add(blockedDate);
+  if (merged.missingChannel && previous && previous.status !== 'error') {
+    return {
+      blockedDates: Array.from(new Set([...previous.blockedDates, ...merged.blockedDates])).sort(
+        compareIsoDates,
+      ),
+      fetchedAtIso: previous.fetchedAtIso,
+      status: 'stale',
+    };
   }
 
   return {
-    blockedDates: Array.from(mergedBlockedDates).sort(compareIsoDates),
+    blockedDates: merged.blockedDates,
     fetchedAtIso: new Date().toISOString(),
-    status: hasFailure ? 'stale' : 'ready',
+    status: merged.status,
   };
 }
 
@@ -139,13 +98,15 @@ export async function getPropertyAvailability(
     .then((availability) => {
       availabilityCache.set(propertyId, {
         data: availability,
-        expiresAt: Date.now() + CALENDAR_CACHE_TTL_MS,
+        expiresAt:
+          Date.now() +
+          (availability.status === 'stale' ? CALENDAR_ERROR_CACHE_TTL_MS : CALENDAR_CACHE_TTL_MS),
       });
 
       return availability;
     })
     .catch(async (error) => {
-      console.warn(`Airbnb iCal sync failed for ${propertyId}:`, error);
+      console.warn(`iCal sync failed for ${propertyId}: ${describeErrorSafely(error)}`);
 
       const degradedAvailability: PropertyAvailability = cachedAvailability
         ? { ...cachedAvailability.data, status: 'stale' }
