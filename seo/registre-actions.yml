@@ -14,30 +14,16 @@
 # (c'était le cas de nap-telephone jusqu'au 05/11 : gbp-attribution et
 # ga4-purchase-cle échappaient au contrôle).
 
-cycle_courant: 2026-11
+cycle_courant: 2026-12
 
 actions:
-  - id: gbp-validation
-    action: Fiche Google Business Profile revendiquée et validée
-    document: docs/google-business-profile-publication-plan.md
-    responsable: proprietaire
-    etat: fait
-    ouvert_depuis: 2026-08-25
-    derniere_relance: 2026-10-26
-    echeance: null
-    impact: eleve
-    note: >-
-      Vérifié le 26/10/2026 : fiche validée à 100 %, code magasin
-      15592430914507669223, 331 interactions clients. Prérequis levé.
-      À supprimer de ce registre au cycle de décembre.
-
   - id: gbp-reponses-avis
     action: Avis négatif de Daniel T — décider de signaler ou de laisser
     document: docs/google-business-profile-publication-plan.md
     responsable: proprietaire
     etat: bloque
     ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-11-30
     impact: moyen
     note: >-
@@ -55,14 +41,16 @@ actions:
       réponse, aucun nouvel avis en octobre, Daniel T non touché. Le choix du
       signalement reste ouvert ; rappelé au registre reconduit du rapport
       SEO-RAPPORT-2026-11-04.md.
-
+      03/12 (cycle 2026-12) : relevé gbp — 4 avis, note 4,0, aucun nouvel
+      avis en novembre, aucun avis positif sans réponse ; Daniel T non
+      touché. Le choix du signalement reste ouvert.
   - id: gbp-publications
     action: Tenir un rythme de 2 à 4 publications par mois sur la fiche
     document: docs/google-business-profile-publication-plan.md
     responsable: claude
     etat: en-cours
     ouvert_depuis: 2026-08-25
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-11-30
     impact: eleve
     note: >-
@@ -78,14 +66,18 @@ actions:
       deux publications sont repassées « En attente » d'examen Google ; 2e
       vérificateur CONFORME. Bas de la cible atteint (2) ; à vérifier au cycle
       2026-12 qu'elles sont bien en ligne et en compter les clics.
-
+      03/12 (cycle 2026-12) : les 2 publications du 04/11 sont « En ligne
+      » (gbp) ; vues et clics non affichés par l'interface. Aucune autre
+      publication en novembre : le bas de la cible (2) est tenu de
+      justesse. Les publications du cycle 2026-12 ne sont pas faites :
+      cycle interrompu à l'étape 2, avant l'étape GBP.
   - id: utm
     action: Poser les liens UTM (bio Instagram, WhatsApp, signature e-mail, QR, fiche Google)
     document: docs/utm-links.md
     responsable: proprietaire
     etat: bloque
     ouvert_depuis: 2026-08-25
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-11-30
     impact: eleve
     note: >-
@@ -96,14 +88,18 @@ actions:
       2 publications du 04/11 portent un UTM conforme ; le bouton « Site web »
       et le lien de réservation n'ont pas été vérifiés (voir gbp-utm-boutons).
       Instagram, WhatsApp, signature et QR : rien de signalé comme posé.
-
+      03/12 (cycle 2026-12) : Direct = 52 sessions sur 192 en novembre,
+      27,1 % (42,4 % en octobre), sous le seuil de 40 % (ga4, relevé non
+      figé). google_business_profile / referral : 10 sessions (ga4).
+      Aucune session WhatsApp identifiable. Instagram, signature et QR :
+      rien de signalé comme posé.
   - id: citations-annuaires
     action: Créer les comptes et soumettre les citations d'annuaires locaux
     document: docs/local-citations.md
     responsable: proprietaire
     etat: bloque
     ouvert_depuis: 2026-08-25
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-12-31
     impact: moyen
     note: >-
@@ -112,14 +108,16 @@ actions:
       05/11 (cycle 2026-11) : aucune nouvelle citation signalée. easy.co.il
       apparaît 2e sur la recherche « Or Hakerem » du 04/11 (serp, indicatif).
       Rappelé au registre reconduit du rapport.
-
+      03/12 (cycle 2026-12) : aucune nouvelle citation signalée. Nouveau
+      domaine référent légitime de novembre : 45beach.com seulement
+      (ahrefs).
   - id: netlinking
     action: Exécuter la campagne de netlinking — 5 contacts par semaine
     document: docs/backlink-opportunities.md
     responsable: proprietaire
     etat: en-cours
     ouvert_depuis: 2026-08-09
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-12-31
     impact: eleve
     note: >-
@@ -129,14 +127,17 @@ actions:
       pas une chute), 936 domaines référents (945 au 01/10, −9), 1 668
       backlinks. Aucun nouveau contact signalé ce cycle. Rappelé au registre
       reconduit du rapport.
-
+      03/12 (cycle 2026-12) : Ahrefs au 03/12 — DR 2,8, 924 domaines
+      référents (−12 depuis le 04/11 : +2 dofollow, −14 nofollow), 1 660
+      backlinks (−8). Nouveaux en novembre : 45beach.com (9 liens
+      dofollow, 27/11) et 3 domaines marqués spam. Aucun contact signalé.
   - id: collecte-avis
     action: Mettre en place une sollicitation d'avis conforme aux règles Google
     document: docs/google-business-profile-publication-plan.md
     responsable: proprietaire
     etat: bloque
     ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-12-31
     impact: critique
     note: >-
@@ -155,14 +156,15 @@ actions:
       Hakerem Luxury Apartments 4,9 sur 54 avis contre Or Hakerem 4,0 sur 4
       (serp, indicatif). Dispositif toujours non posé ; rappelé au registre
       reconduit du rapport.
-
+      03/12 (cycle 2026-12) : toujours 4 avis, note 4,0, aucun nouvel avis
+      en novembre (gbp). Dispositif toujours non posé.
   - id: entite-concurrente
     action: Instruire la collision de marque avec « Hakerem Luxury Apartments »
     document: seo/releves/2026-11.yml
     responsable: claude
     etat: en-cours
     ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-12-31
     impact: moyen
     note: >-
@@ -190,55 +192,24 @@ actions:
       exacte `or hakerem`, impressions de novembre) sont dans
       seo/prochain-cycle.yml (a_surveiller, lectures H1-H7 et marque) ; ce
       registre ne garde que l'instruction de la collision de marque.
-
-  - id: gbp-entite
-    action: Trancher l'entité portée par la fiche — une seule fiche ou deux
-    document: docs/google-business-profile-publication-plan.md
-    responsable: proprietaire
-    etat: fait
-    ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-10-27
-    echeance: null
-    impact: eleve
-    note: >-
-      TRANCHÉ le 27/10 : une enseigne permanente au nom de l'entreprise existe
-      sur place. Conséquences : (1) l'élément 2 d'une revérification vidéo est
-      satisfaisable — filmer l'enseigne, pas un intérieur de logement ;
-      (2) l'éligibilité est démontrable, l'entité portée par la fiche reste
-      l'activité de gestion / l'espace événementiel, jamais un appartement ;
-      (3) UNE SEULE FICHE. Une seconde fiche pour l'événementiel exigerait un
-      nom différent ET une seconde enseigne permanente distincte : à rouvrir
-      seulement si cette seconde enseigne existe.
-      À supprimer de ce registre au cycle de décembre.
-
-  - id: gbp-horaires
-    action: Reporter les horaires d'accueil sur la fiche Google
-    document: docs/google-business-profile-publication-plan.md
-    responsable: claude
-    etat: fait
-    ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-10-27
-    echeance: 2026-11-30
-    impact: eleve
-    note: >-
-      Horaires obtenus le 27/10 : dimanche-jeudi 08:00-19:00, vendredi
-      08:00-12:00, samedi fermé (Shabbat). CÔTÉ SITE : FAIT — BUSINESS_HOURS
-      et openingHoursSpecification dans business-schema.ts, vérifiés dans le
-      JSON-LD servi, couverts par deux tests. CÔTÉ FICHE : FAIT le 27/10 et
-      déjà en ligne (« Ouvert · Ferme à 19:00 »). La fiche ne manquait pas
-      d'horaires : elle déclarait « Ouvert 24h/24 » du dimanche au jeudi, ce
-      qui est FAUX et pire qu'une absence — le « 24/7 » de la conciergerie
-      avait fui dans un champ structuré. Vendredi était à 18:00 au lieu de
-      12:00. Samedi et les fêtes (Roch Hachana, Yom Kippour) étaient déjà
-      corrects. À supprimer de ce registre au cycle de décembre.
-
+      03/12 (cycle 2026-12) : `or hakerem` en requête exacte = 0
+      impression en novembre après 0 en octobre (gsc, fragment non figé,
+      chiffre recontrôlé par le vérificateur) → le critère du report «
+      perte probable » est atteint. Contrôle manuel du SERP (03/12,
+      indicatif) : orhakerem.com 1er sur « Or Hakerem » avec panneau de
+      connaissance ; sur « hakerem », orhakerem.com 1er,
+      hakeremluxuryapartments.co.il 3e. Nouveau : des fiches Booking et
+      Agoda « Or Hakerem Seaside Studios », HaYarkon Street 45 (adresse de
+      45Beach), sortent sur « Or Hakerem » — question posée au
+      propriétaire. Instruction à poursuivre à la reprise du cycle (étape
+      6).
   - id: gbp-categories
     action: Relever les libellés exacts des catégories dans le sélecteur et les poser
     document: docs/google-business-profile-publication-plan.md
     responsable: claude
     etat: en-cours
     ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-11-30
     impact: moyen
     note: >-
@@ -254,34 +225,17 @@ actions:
       l'espace événementiel reste à vérifier dans l'éditeur de catégories.
       Ajouter une catégorie est une modification de fiche : à faire seulement
       après lecture des secondaires et accord si elle manque.
-
-  - id: nap-telephone
-    action: Trancher quel numéro est cliquable et l'aligner sur les données structurées
-    document: docs/google-business-profile-publication-plan.md
-    responsable: claude
-    etat: fait
-    ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-10-27
-    echeance: null
-    impact: moyen
-    note: >-
-      TRANCHÉ le 27/10 : les DEUX numéros sont cliquables. Appliqué —
-      la page contact expose maintenant +33651179925 et +972585778891 en liens
-      tel: dans les trois locales (convention du pied de page : numéro, point
-      médian, code pays), le français est déclaré comme second contactPoint
-      dans business-schema.ts, et le troisième numéro erroné de README.md:148
-      (+972 52 686 9791, signalé dès SEO-AUDIT-2026-08.md:265) est supprimé.
-      Un test vérifie désormais que tout numéro rendu cliquable est déclaré
-      dans les données structurées.
-      À supprimer de ce registre au cycle de décembre.
-
+      03/12 (cycle 2026-12) : éditeur de catégories ouvert en lecture et
+      fermé par « Annuler » : AUCUNE catégorie secondaire. L'espace
+      événementiel manque. L'ajouter est une modification de fiche :
+      question posée en tête du rapport SEO-RAPPORT-2026-12-03.md.
   - id: gbp-attribution
     action: Persister les paramètres UTM sur la ligne de réservation Supabase
     document: docs/google-business-profile-publication-plan.md
     responsable: claude
     etat: bloque
     ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-12-31
     impact: moyen
     note: >-
@@ -296,38 +250,9 @@ actions:
       maintenant. Il échappait au contrôle de seo-check.mjs jusqu'au 05/11
       (ligne mal indentée dans nap-telephone, corrigée) : premier contrôle
       effectif ce cycle.
-
-  - id: ga4-purchase-cle
-    action: Arbitrer l'alerte sentinelle — retirer `purchase` des événements clés GA4, ou exclure de la règle les événements jamais déclenchés
-    document: docs/agents-seo.md
-    responsable: proprietaire
-    etat: fait
-    ouvert_depuis: 2026-11-04
-    derniere_relance: 2026-11-04
-    echeance: 2026-11-10
-    impact: critique
-    note: >-
-      A INTERROMPU LE CYCLE 2026-11 à l'étape 0. `purchase` est déclaré
-      événement clé dans la propriété 521216501, à 0 sur 30 j et jamais
-      déclenché depuis la création (vérifié le 04/11 sur la plage maximale). Le
-      site n'a pas de tunnel d'achat et ne l'émettra jamais : l'audit du 25/08
-      (lignes 87-97) recommandait déjà de le retirer. Rien n'est cassé, mais la
-      règle « événement clé à 0 sur 30 j = alerte » s'applique telle qu'elle est
-      écrite, et elle se déclenchera à chaque cycle tant que rien ne change.
-      Retirer l'événement est un réglage GA4 : il faut l'accord du propriétaire.
-      Le cycle reprend dès que l'arbitrage est rendu.
-      04/11 : ACCORD DONNÉ pour le retrait, mais le RETRAIT EST IMPOSSIBLE.
-      Dans GA4, l'option « Ne plus marquer comme événement clé » est désactivée
-      pour `purchase`, et son étoile est grisée : c'est un événement clé par
-      défaut, verrouillé par Google. Rien n'a été modifié. Seule issue restante :
-      préciser la règle de la sentinelle (exclure les événements clés jamais
-      déclenchés) dans la tâche planifiée, ce qui demande un nouvel accord.
-      TRANCHÉ le 04/11 : la règle de la sentinelle est précisée, avec
-      l'accord du propriétaire. Seul un événement clé déjà déclenché qui tombe
-      à 0 est une alerte (docs/agents-seo.md, étape 0, et décision consignée
-      dans la tâche planifiée). Cycle 2026-11 relancé le même jour.
-      À supprimer de ce registre au cycle de décembre.
-
+      03/12 (cycle 2026-12) : non commencé. 10 sessions
+      google_business_profile / referral en novembre (ga4), 0 événement
+      clé.
   # --- Ajoutées au cycle 2026-11 (05/11) ---------------------------------
 
   - id: gbp-utm-boutons
@@ -336,7 +261,7 @@ actions:
     responsable: claude
     etat: en-cours
     ouvert_depuis: 2026-11-05
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-11-30
     impact: moyen
     note: >-
@@ -364,14 +289,19 @@ actions:
       encore les anciennes URL quelques minutes après. À revérifier au cycle
       2026-12, puis passer à fait. Mesure : sessions GA4 source
       google_business_profile / referral.
-
+      03/12 (cycle 2026-12) : relevé gbp — le bouton « Site web » porte
+      l'UTM en ligne ; le lien de réservation a été lu sur le panneau
+      public sans ouvrir le panneau Réservations : à confirmer avant de
+      passer à fait. 10 sessions google_business_profile / referral en
+      novembre (ga4). GSC voit la variante d'accueil ?utm_…website_button
+      (193 impressions) : canonique à vérifier.
   - id: allegations-15pct-studio
     action: Retirer les allégations « 15 % », « studio » et « up to 6 » du code et des articles
     document: src/lib/property-seo.ts
     responsable: claude
     etat: en-cours
     ouvert_depuis: 2026-11-05
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-12-31
     impact: moyen
     note: >-
@@ -387,15 +317,15 @@ actions:
       studio ». Baseline OBLIGATOIRE avant chaque modification d'une page qui
       performe (seo/baselines.yml) ; renommer le slug cozy-studio est hors
       sujet (URL indexée).
-
+      03/12 (cycle 2026-12) : non traité, cycle interrompu à l'étape 2.
   - id: ga4-page-destination
     action: Diagnostiquer pourquoi la dimension « page de destination » de GA4 diverge de GSC
     document: seo/releves/2026-11.yml
     responsable: claude
     etat: en-cours
     ouvert_depuis: 2026-11-05
-    derniere_relance: 2026-11-05
-    echeance: 2026-12-03
+    derniere_relance: 2026-12-03
+    echeance: 2026-12-31
     impact: moyen
     note: >-
       05/11 (cycle 2026-11) : dimension écartée du relevé 2026-11
@@ -406,14 +336,23 @@ actions:
       redirection de langue, navigation côté client (page_view émis après
       changement de route). Échéance : avant la collecte du cycle 2026-12,
       faute de quoi la dimension restera écartée un 2e mois.
-
+      03/12 (cycle 2026-12) : CAUSE TROUVÉE (fragment 02-ga4.yml,
+      diagnostic confirmé dans le code par deux vérificateurs) : (1) 28
+      des 74 sessions google / organic de novembre n'arrivent pas de
+      Google — visiteurs connus rattachés à Google par l'attribution au
+      dernier clic non direct ; (2) GA ne se charge qu'après consentement
+      (CookieConsent.tsx l. 209), d'où plus de clics GSC que de sessions.
+      Pas de redirection de langue. Dimension réutilisable seulement
+      filtrée (vraies arrivées Google), jamais comparée en absolu aux
+      clics GSC. À passer à fait quand le relevé 2026-12 sera figé.
+      Échéance reportée au 31/12.
   - id: gbp-photo-exterieure
     action: Prendre et ajouter à la fiche une photo de l'extérieur de l'immeuble, enseigne visible
     document: docs/google-business-profile-publication-plan.md
     responsable: proprietaire
     etat: bloque
     ouvert_depuis: 2026-10-26
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-11-30
     impact: moyen
     note: >-
@@ -426,14 +365,15 @@ actions:
       c'est un chantier et non un état du mois. Toujours absente : 9 médias
       propriétaire sur la fiche au 04/11 (gbp), aucune photo d'enseigne
       signalée. Rappelée au registre reconduit du rapport.
-
+      03/12 (cycle 2026-12) : toujours 9 médias propriétaire, aucun ajout
+      en novembre (gbp).
   - id: article-restaurants-reprise
     action: Reprendre l'article kerem-hateimanim-yemenite-restaurants avec des sources récentes
     document: seo/brouillons/kerem-hateimanim-yemenite-restaurants/MOTIFS.md
     responsable: claude
     etat: en-cours
     ouvert_depuis: 2026-11-05
-    derniere_relance: 2026-11-05
+    derniere_relance: 2026-12-03
     echeance: 2026-12-04
     impact: faible
     note: >-
@@ -448,3 +388,26 @@ actions:
       au titre de la règle de citation de la presse locale. Issue au 04/12 :
       reprise seulement si au moins 4 des 7 adresses de MOTIFS.md sont
       confirmées par une source 2025-2026, sinon le sujet passe en écartés.
+      03/12 (cycle 2026-12) : non traité, cycle interrompu à l'étape 2,
+      avant le brief (étape 8). Le critère (au moins 4 des 7 adresses
+      confirmées par une source 2025-2026) reste à appliquer à la reprise.
+
+  # --- Ajoutée au cycle 2026-12 (03/12) ---------------------------------
+
+  - id: ga4-balise-partagee-45beach
+    action: Séparer la mesure GA4 d'orhakerem.com de celle du site the45 de 45Beach, ou filtrer ses hosts
+    document: seo/releves/2026-12.fragments/02-ga4.yml
+    responsable: proprietaire
+    etat: bloque
+    ouvert_depuis: 2026-12-03
+    derniere_relance: 2026-12-03
+    echeance: 2026-12-31
+    impact: moyen
+    note: >-
+      03/12 (cycle 2026-12) : les previews Vercel du site the45 de 45Beach
+      envoient leurs données dans la propriété 521216501 (balise
+      G-J0Q3G9CZWW partagée) : 6 sessions en novembre, plus localhost et
+      des tests via easy.co.il les 24-26/11 qui portent 9 des 23
+      événements clés. Changer la balise d'un autre site ou poser un
+      filtre de données GA4 est un réglage : il faut l'accord du
+      propriétaire (question du rapport SEO-RAPPORT-2026-12-03.md).

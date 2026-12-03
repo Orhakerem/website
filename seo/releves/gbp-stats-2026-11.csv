@@ -1,0 +1,21 @@
+metrique,valeur,periode,date_releve,note
+vues_utilisateurs_uniques,223,2026-11-01..2026-11-30,2026-12-03,"utilisateurs uniques ; source gbp ; profil Chrome « Or Hakerem » (propriétaire), sitekept n'a pas accès"
+vues_recherche_mobile,101,2026-11-01..2026-11-30,2026-12-03,source gbp
+vues_maps_mobile,55,2026-11-01..2026-11-30,2026-12-03,source gbp
+vues_recherche_ordinateur,40,2026-11-01..2026-11-30,2026-12-03,source gbp
+vues_maps_ordinateur,27,2026-11-01..2026-11-30,2026-12-03,source gbp
+recherches,,2026-11-01..2026-11-30,2026-12-03,"non disponible : interface « Vos recherches seront bientôt disponibles »"
+interactions_total,43,2026-11-01..2026-11-30,2026-12-03,source gbp
+appels,1,2026-11-01..2026-11-30,2026-12-03,source gbp
+clics_chat,0,2026-11-01..2026-11-30,2026-12-03,source gbp
+reservations,0,2026-11-01..2026-11-30,2026-12-03,source gbp
+itineraires,38,2026-11-01..2026-11-30,2026-12-03,"méthode de comptage modifiée par Google : non comparable à l'historique ancien"
+clics_site,4,2026-11-01..2026-11-30,2026-12-03,source gbp
+interactions_juil_dec_2026,273,juil.-déc. 2026 (bornes non affichées),2026-12-03,"non comparable au mois"
+avis_total,4,cumul au 2026-12-03,2026-12-03,source gbp
+avis_note_moyenne,4.0,cumul au 2026-12-03,2026-12-03,source gbp
+avis_nouveaux,0,2026-11-01..2026-11-30,2026-12-03,source gbp
+avis_sans_reponse_hors_daniel_t,0,cumul au 2026-12-03,2026-12-03,"seul Daniel T (1★) sans réponse, par décision du propriétaire"
+publications,2,2026-11-01..2026-11-30,2026-12-03,"guide des quartiers EN + événements privés HE, en ligne ; total posts 3 ; vues/clics par post non affichés"
+medias_proprietaire,9,cumul au 2026-12-03,2026-12-03,"couverture + logo + 7 photos"
+photos_ajoutees,0,2026-11-01..2026-11-30,2026-12-03,"aucune photo datée de novembre (6 de févr. 2026, 1 d'il y a 5 mois)"

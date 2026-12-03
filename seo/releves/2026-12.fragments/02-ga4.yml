@@ -1,0 +1,302 @@
+# Fragment collecte-ga4 — cycle SEO 2026-12
+etape: collecte-ga4
+statut: ok
+donnees:
+  source: ga4
+  cycle: "2026-12"
+  propriete: "521216501"
+  releve_le: "2026-12-03"
+  note_source: "API Data GA4 (MCP analytics-mcp run_report / list_key_events), lecture seule, fuseau Asia/Jerusalem. Aucun réglage GA4 modifié, aucun fichier du dépôt modifié."
+  unites: {duree: secondes, engagement: pct}
+  periodes: {nov: "2026-11-01..2026-11-30", oct: "2026-10-01..2026-10-31"}
+
+  # 1. Vue d'ensemble (toutes hostnames confondues)
+  vue_ensemble_nov: {source: ga4, periode: "2026-11-01..2026-11-30", sessions: 192, sessions_engagees: 136, utilisateurs_actifs: 110, nouveaux_utilisateurs: 105, duree_moy_engagement_par_session_s: 53.3, duree_moy_engagement_par_utilisateur_s: 93.0, taux_engagement_pct: 70.83, nb_evenements: 1111, evenements_cles: 23, vues: 514}
+  vue_ensemble_oct: {source: ga4, periode: "2026-10-01..2026-10-31", sessions: 132, sessions_engagees: 88, utilisateurs_actifs: 89, nouveaux_utilisateurs: 84, duree_moy_engagement_par_session_s: 47.9, duree_moy_engagement_par_utilisateur_s: 71.1, taux_engagement_pct: 66.67, nb_evenements: 725, evenements_cles: 7, vues: 331}
+  hostnames:
+    source: ga4
+    lignes:
+      - {host: "www.orhakerem.com", source: ga4, nov: {sessions: 180, evenements: 993, cles: 20}, oct: {sessions: 131, evenements: 722, cles: 7}}
+      - {host: "localhost", statut: test, source: ga4, nov: {sessions: 5, evenements: 75, cles: 3}, oct: {sessions: 0}}
+      - {host: "the45-website-woad.vercel.app", statut: test, source: ga4, nov: {sessions: 3, evenements: 25, cles: 0}, oct: {sessions: 0}}
+      - {host: "the45-website.vercel.app", statut: test, source: ga4, nov: {sessions: 2, evenements: 8, cles: 0}, oct: {sessions: 0}}
+      - {host: "the45-website-git-dev-…vercel.app", statut: test, source: ga4, nov: {sessions: 1, evenements: 7, cles: 0}, oct: {sessions: 0}}
+      - {host: "website-pjbgatd9i-or-hakerem.vercel.app", statut: test, source: ga4, nov: {sessions: 1, evenements: 3, cles: 0}, oct: {sessions: 0}}
+      - {host: "website-6jr5zxuyf-or-hakerem.vercel.app", statut: test, source: ga4, nov: {sessions: 0}, oct: {sessions: 1, evenements: 3, cles: 0}}
+    note: "12 sessions de novembre (6,3 %) viennent de hosts de test (localhost, previews Vercel, dont 7 du site the45 de 45Beach qui partage la balise G-J0Q3G9CZWW). Octobre : 1 session de preview."
+
+  # 2. Acquisition par canal (sessionDefaultChannelGroup) ; duree = userEngagementDuration / sessions
+  canaux:
+    source: ga4
+    lignes:
+      - {canal: "Organic Search", source: ga4, nov: {sessions: 77, engagees: 60, engagement_pct: 77.92, duree_s: 57.6, cles: 3}, oct: {sessions: 52, engagees: 42, engagement_pct: 80.77, duree_s: 66.8, cles: 3}}
+      - {canal: "Direct", source: ga4, nov: {sessions: 52, engagees: 35, engagement_pct: 67.31, duree_s: 42.6, cles: 4}, oct: {sessions: 56, engagees: 31, engagement_pct: 55.36, duree_s: 38.9, cles: 2}}
+      - {canal: "Referral", source: ga4, nov: {sessions: 22, engagees: 15, engagement_pct: 68.18, duree_s: 64.0, cles: 7}, oct: {sessions: 0, engagees: 0, engagement_pct: 0, duree_s: 0, cles: 0}}
+      - {canal: "Organic Social", source: ga4, nov: {sessions: 7, engagees: 4, engagement_pct: 57.14, duree_s: 76.9, cles: 0}, oct: {sessions: 9, engagees: 6, engagement_pct: 66.67, duree_s: 28.2, cles: 0}}
+    total: {source: ga4, nov: {sessions: 192, engagement_pct: 70.83, duree_s: 53.3, cles: 23}, oct: {sessions: 132, engagement_pct: 66.67, duree_s: 47.9, cles: 7}}
+    note: "Somme des lignes d'octobre = 133 pour 132 au total (cardinalité GA4, déjà vue au cycle précédent)."
+  ai_assistant: {canal: "AI Assistant", source: ga4, nov: {sessions: 34, engagees: 22, engagement_pct: 64.71, duree_s: 48.2, cles: 9}, oct: {sessions: 16, engagees: 9, engagement_pct: 56.25, duree_s: 26.3, cles: 2}, note: "100 % chatgpt.com / ai-assistant. S'y ajoutent 2 sessions chatgpt.com / referral (canal Referral, 1 événement clé)."}
+
+  sources_supports:
+    source: ga4
+    lignes:
+      - {source_support: "google / organic", source: ga4, nov: {sessions: 74, engagees: 57, engagement_pct: 77.03, duree_s: 55.3, cles: 3}, oct: {sessions: 47, engagees: 38, engagement_pct: 80.85, duree_s: 66.6, cles: 3}}
+      - {source_support: "(direct) / (none)", source: ga4, nov: {sessions: 52, engagees: 35, engagement_pct: 67.31, duree_s: 42.6, cles: 4}, oct: {sessions: 56, engagees: 31, engagement_pct: 55.36, duree_s: 38.9, cles: 2}}
+      - {source_support: "chatgpt.com / ai-assistant", source: ga4, nov: {sessions: 34, engagees: 22, engagement_pct: 64.71, duree_s: 48.2, cles: 9}, oct: {sessions: 16, engagees: 9, engagement_pct: 56.25, duree_s: 26.3, cles: 2}}
+      - {source_support: "google_business_profile / referral", source: ga4, nov: {sessions: 10, engagees: 6, engagement_pct: 60.0, duree_s: 77.1, cles: 0}, oct: {sessions: 0}, note: "UTM de la fiche posés le 05/11"}
+      - {source_support: "easy.co.il / referral", statut: test_probable, source: ga4, nov: {sessions: 3, engagees: 2, engagement_pct: 66.67, duree_s: 118.3, cles: 6}, oct: {sessions: 0}}
+      - {source_support: "ig / social", source: ga4, nov: {sessions: 3, engagees: 2, engagement_pct: 66.67, duree_s: 103.0, cles: 0}, oct: {sessions: 6, engagees: 5, engagement_pct: 83.33, duree_s: 25.8, cles: 0}}
+      - {source_support: "vercel.com / referral", statut: interne_probable, source: ga4, nov: {sessions: 3, engagees: 1, engagement_pct: 33.33, duree_s: 17.7, cles: 0}, oct: {sessions: 0}}
+      - {source_support: "45beach.com / referral", source: ga4, nov: {sessions: 2, engagees: 2, engagement_pct: 100, duree_s: 22.5, cles: 0}, oct: {sessions: 0}}
+      - {source_support: "chatgpt.com / referral", source: ga4, nov: {sessions: 2, engagees: 2, engagement_pct: 100, duree_s: 77.0, cles: 1}, oct: {sessions: 0}}
+      - {source_support: "l.facebook.com / referral", source: ga4, nov: {sessions: 2, engagees: 1, engagement_pct: 50.0, duree_s: 93.0, cles: 0}, oct: {sessions: 0}}
+      - {source_support: "localhost:3045 / referral", statut: interne_probable, source: ga4, nov: {sessions: 2, engagees: 2, engagement_pct: 100, duree_s: 15.0, cles: 0}, oct: {sessions: 0}}
+      - {source_support: "bing / organic", source: ga4, nov: {sessions: 1, engagees: 1, engagement_pct: 100, duree_s: 143, cles: 0}, oct: {sessions: 4, engagees: 4, engagement_pct: 100, duree_s: 86.5, cles: 0}}
+      - {source_support: "fr.search.yahoo.com / referral", source: ga4, nov: {sessions: 1, duree_s: 131}, oct: {sessions: 0}}
+      - {source_support: "l.instagram.com / referral", source: ga4, nov: {sessions: 1, duree_s: 43}, oct: {sessions: 0}}
+      - {source_support: "m.facebook.com / referral", source: ga4, nov: {sessions: 1, duree_s: 0}, oct: {sessions: 0}}
+      - {source_support: "yahoo / organic", source: ga4, nov: {sessions: 1, duree_s: 70}, oct: {sessions: 0}}
+      - {source_support: "eventsmanager.facebook.com / referral", source: ga4, nov: {sessions: 0}, oct: {sessions: 3, engagees: 1, engagement_pct: 33.33, duree_s: 33.0, cles: 0}}
+      - {source_support: "ecosia.org / organic", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, duree_s: 0}}
+    assistants_ia: {source: ga4, chatgpt_nov: 36, chatgpt_oct: 16, perplexity: 0, gemini: 0, claude: 0, copilot: 0, note: "chatgpt = ai-assistant 34 + referral 2 en novembre ; aucune autre source IA en octobre ni novembre"}
+
+  # 3. Part du Direct (seuil 40 %)
+  part_direct: {source: ga4, nov_pct: 27.08, oct_pct: 42.42, nov_sessions: 52, oct_sessions: 56, seuil_pct: 40, depasse: false}
+  part_direct_note: "Sous le seuil de 40 % en novembre : série journalière et recherche WhatsApp non requises. Constat annexe : aucune source contenant whatsapp, wa.me ou l.wl.co dans la liste complète des sources d'octobre et de novembre."
+
+  # 4. Diagnostic de la dimension page de destination (action registre ga4-page-destination)
+  diagnostic_page_destination:
+    action: ga4-page-destination
+    conclusion: "Cause trouvée. 1) GA4 attribue en dernier clic non direct : les retours directs (référent vide) et les reprises de session en cours de visite (référent www.orhakerem.com) d'anciens visiteurs Google sont comptés google / organic. En novembre, c'est le cas de 28 des 74 sessions google / organic (37,8 %) ; en octobre, de 12 sur 47 (25,5 %). Ces sessions expliquent les entrées organiques sans clic GSC sur /properties, /reservation, /contact et /he/properties. 2) La balise GA ne se charge qu'après le consentement analytique (CookieConsent.tsx l. 210). Les visites sans consentement ne sont jamais mesurées, ce qui explique GSC > GA4 sur /he et les pages d'entrée. La dimension est réutilisable ce cycle uniquement sous forme filtrée (session_start avec page_referrer google, ventilé par pagePath) et en relatif, jamais comparée en absolu aux clics GSC."
+    preuves:
+      - {source: ga4, constat: "session_start google / organic par page_referrer, nov", referent_google: 46, referent_vide: 18, referent_interne_orhakerem: 10, total: 74}
+      - {source: ga4, constat: "session_start google / organic par page_referrer, oct", referent_google: 35, referent_vide: 7, referent_interne_orhakerem: 5, total: 47}
+      - {source: ga4, constat: "oct+nov, session_start source google sans référent google : 40 sur 121, toutes en newVsReturning = returning ou (not set) ; aucune 'new'"}
+      - {source: ga4, constat: "exemples oct+nov : /reservation (référent vide, returning), /contact (référent vide, returning), /properties x3 (référents /events, /properties/cozy-studio, /properties/penthouse-jacuzzi, returning), /he/properties (référent /he/about, returning)"}
+      - {source: ga4, constat: "landingPage = pagePath du session_start sur toutes les lignes, sauf les reprises de session (landingPage / ou /services ou /properties, pagePath différent, référent interne) et les (not set)"}
+      - {source: code, constat: "src/components/CookieConsent.tsx l. 210 : {preferences.analytics && <GoogleAnalytics />}. GoogleAnalytics.tsx charge gtag.js et appelle gtag('config') au montage. Le page_view et le session_start partent donc de l'URL affichée au moment de l'acceptation, et rien n'est mesuré sans consentement."}
+      - {source: code, constat: "middleware.ts (matcher limité à /rentals, /short-term-rentals et /admin) et next.config redirects (seulement /concierge-services, /en vers /, apex vers www) : aucune redirection de langue automatique, hypothèse 'redirection de langue' écartée"}
+    hypotheses:
+      - {hypothese: "redirection de langue", verdict: ecartee}
+      - {hypothese: "session_start attribué à une autre page", verdict: confirmee, detail: "reprises de session après 30 min d'inactivité et retours directs, attribués google / organic par GA4 (dernier clic non direct)"}
+      - {hypothese: "navigation côté client avant le premier page_view", verdict: plausible_non_prouvee, detail: "possible pour un nouveau visiteur qui navigue avant d'accepter le bandeau : le premier page_view part de la page où il accepte, et document.referrer reste google. Ce cas n'est pas isolable dans les données (référent google conservé en SPA). Il peut expliquer des lignes 'new' sur des pages profondes (/he/properties oct 2, /properties 2)"}
+    reutilisable_ce_cycle: "oui, filtrée"
+    mode_emploi: "Pour compter les entrées Google par page, utiliser pages_entree_google_nettoyees ci-dessous (session_start dont le référent contient google.). Ne pas comparer en absolu avec les clics GSC : le consentement fait perdre une part inconnue des visites. Les métriques d'engagement par landingPage restent mêlées aux reprises de session ; les lire comme indicatives."
+  pages_entree_google_nettoyees:
+    source: ga4
+    methode: "eventCount de session_start, sessionSource=google, sessionMedium=organic, pageReferrer contient 'google.', par pagePath"
+    lignes:
+      - {page: "/", source: ga4, nov: 11, oct: 10}
+      - {page: "/he", source: ga4, nov: 8, oct: 4}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", source: ga4, nov: 7, oct: 2}
+      - {page: "/fr", source: ga4, nov: 4, oct: 3}
+      - {page: "/events", source: ga4, nov: 2, oct: 2}
+      - {page: "/he/about", source: ga4, nov: 2, oct: 0}
+      - {page: "/he/properties", source: ga4, nov: 1, oct: 3}
+      - {page: "/he/properties/penthouse-jacuzzi", source: ga4, nov: 0, oct: 3}
+      - {page: "/blog/kerem-hateimanim-neighborhood-guide", source: ga4, nov: 0, oct: 5}
+      - {page: "/properties", source: ga4, nov: 1, oct: 1}
+      - {page: "/services", source: ga4, nov: 1, oct: 1}
+      - {page: "/blog", source: ga4, nov: 0, oct: 1}
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: 1, oct: 0}
+      - {page: "/fr/properties", source: ga4, nov: 1, oct: 0}
+      - {page: "/privacy", source: ga4, nov: 1, oct: 0}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: 1, oct: 0}
+      - {page: "/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: 1, oct: 0}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: 1, oct: 0}
+      - {page: "/blog/private-events-tel-aviv-intimate-celebrations", source: ga4, nov: 1, oct: 0}
+      - {page: "/fr/blog/carmel-market-history-from-kerem-stalls", source: ga4, nov: 1, oct: 0}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", source: ga4, nov: 1, oct: 0}
+    total: {source: ga4, nov: 46, oct: 35}
+
+  # 4 bis. Pages de destination brutes (landingPage), indicatives (voir diagnostic)
+  pages_destination_google_organic:
+    source: ga4
+    fiabilite: "indicative : inclut 28 sessions sur 74 en novembre (12 sur 47 en octobre) qui ne sont pas des arrivées Google"
+    lignes:
+      - {page: "/", source: ga4, nov: {sessions: 25, engagement_pct: 80.0, duree_s: 64.1, cles: 1}, oct: {sessions: 14, engagement_pct: 100, duree_s: 59.2, cles: 0}}
+      - {page: "/events", source: ga4, nov: {sessions: 8, engagement_pct: 25.0, duree_s: 26.1, cles: 0}, oct: {sessions: 2, engagement_pct: 100, duree_s: 61.5, cles: 0}}
+      - {page: "/he", source: ga4, nov: {sessions: 8, engagement_pct: 100, duree_s: 70.6, cles: 1}, oct: {sessions: 4, engagement_pct: 100, duree_s: 218.0, cles: 0}}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", source: ga4, nov: {sessions: 7, engagement_pct: 85.71, duree_s: 47.6, cles: 0}, oct: {sessions: 2, engagement_pct: 100, duree_s: 78.5, cles: 0}}
+      - {page: "/fr", source: ga4, nov: {sessions: 4, engagement_pct: 100, duree_s: 97.5, cles: 1}, oct: {sessions: 3, engagement_pct: 100, duree_s: 39.7, cles: 0}}
+      - {page: "/properties", source: ga4, nov: {sessions: 3, engagement_pct: 100, duree_s: 27.3, cles: 0}, oct: {sessions: 3, engagement_pct: 100, duree_s: 29.0, cles: 0}}
+      - {page: "/fr/properties", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 14.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/he/about", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 126.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/services", source: ga4, nov: {sessions: 2, engagement_pct: 50.0, duree_s: 50.0, cles: 0}, oct: {sessions: 1, engagement_pct: 100, duree_s: 8.0, cles: 0}}
+      - {page: "/he/properties", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 3, engagement_pct: 66.67, duree_s: 73.7, cles: 0}}
+      - {page: "/he/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 11.0, cles: 0}, oct: {sessions: 4, engagement_pct: 75.0, duree_s: 33.8, cles: 0}}
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/fr/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/blog/kerem-hateimanim-neighborhood-guide", source: ga4, nov: {sessions: 0}, oct: {sessions: 4, engagement_pct: 50.0, duree_s: 81.8, cles: 0}}
+      - {page: "/about", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 45.0}, oct: {sessions: 0}}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 70.0}, oct: {sessions: 0}}
+      - {page: "/blog/private-events-tel-aviv-intimate-celebrations", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 72.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/carmel-market-history-from-kerem-stalls", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 228.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 32.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 38.0}, oct: {sessions: 0}}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 20.0}, oct: {sessions: 0}}
+      - {page: "/privacy", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 12.0}, oct: {sessions: 0}}
+      - {page: "/reservation", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, engagement_pct: 100, duree_s: 98.0, cles: 2}}
+      - {page: "/contact", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, engagement_pct: 100, duree_s: 144.0, cles: 1}}
+      - {page: "/blog", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, engagement_pct: 0, duree_s: 8.0}}
+      - {page: "/properties/cozy-studio", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, engagement_pct: 0, duree_s: 0}}
+      - {page: "(not set)", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0}, oct: {sessions: 3, engagement_pct: 0, duree_s: 0}}
+    note: "Les 8 sessions /events de novembre comprennent 3 sessions (not set) en newVsReturning, à référent vide et 0 s : ce ne sont pas des arrivées Google (2 seulement selon pages_entree_google_nettoyees)."
+  pages_destination_toutes_sources:
+    source: ga4
+    perimetre: "hostName = www.orhakerem.com"
+    lignes:
+      - {page: "/", source: ga4, nov: {sessions: 52, engagement_pct: 78.85, duree_s: 54.8, cles: 3}, oct: {sessions: 34, engagement_pct: 88.24, duree_s: 61.0, cles: 0}}
+      - {page: "/events", source: ga4, nov: {sessions: 41, engagement_pct: 60.98, duree_s: 47.0, cles: 7}, oct: {sessions: 30, engagement_pct: 63.33, duree_s: 35.0, cles: 1}}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", source: ga4, nov: {sessions: 10, engagement_pct: 80.0, duree_s: 54.6, cles: 0}, oct: {sessions: 5, engagement_pct: 100, duree_s: 92.8, cles: 0}}
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 10, engagement_pct: 40.0, duree_s: 9.9, cles: 0}, oct: {sessions: 12, engagement_pct: 41.67, duree_s: 9.4, cles: 0}}
+      - {page: "/he", source: ga4, nov: {sessions: 8, engagement_pct: 100, duree_s: 70.6, cles: 1}, oct: {sessions: 4, engagement_pct: 100, duree_s: 218.0, cles: 0}}
+      - {page: "/properties", source: ga4, nov: {sessions: 8, engagement_pct: 75.0, duree_s: 90.3, cles: 0}, oct: {sessions: 4, engagement_pct: 75.0, duree_s: 21.8, cles: 0}}
+      - {page: "(not set)", source: ga4, nov: {sessions: 7, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 9, engagement_pct: 0, duree_s: 4.1, cles: 0}}
+      - {page: "/he/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 6, engagement_pct: 50.0, duree_s: 63.3, cles: 0}, oct: {sessions: 10, engagement_pct: 60.0, duree_s: 26.8, cles: 0}}
+      - {page: "/fr", source: ga4, nov: {sessions: 5, engagement_pct: 100, duree_s: 92.8, cles: 2}, oct: {sessions: 4, engagement_pct: 100, duree_s: 39.5, cles: 0}}
+      - {page: "/fr/properties/cozy-studio", source: ga4, nov: {sessions: 3, engagement_pct: 33.33, duree_s: 10.7, cles: 0}, oct: {sessions: 0}}
+      - {page: "/services", source: ga4, nov: {sessions: 3, engagement_pct: 66.67, duree_s: 34.7, cles: 0}, oct: {sessions: 1, engagement_pct: 100, duree_s: 8.0, cles: 0}}
+      - {page: "/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 81.5, cles: 0}, oct: {sessions: 0}}
+      - {page: "/fr/properties", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 14.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/fr/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 2, engagement_pct: 50.0, duree_s: 39.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/he/about", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 126.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/properties/cozy-studio", source: ga4, nov: {sessions: 2, engagement_pct: 50.0, duree_s: 6.5, cles: 0}, oct: {sessions: 5, engagement_pct: 40.0, duree_s: 37.4, cles: 0}}
+      - {page: "/reservation", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 177.5, cles: 6, note: "6 clés = 5 tests probables easy.co.il + 1 douteuse"}, oct: {sessions: 2, engagement_pct: 100, duree_s: 148.0, cles: 4, note: "tests du 23/10"}}
+      - {page: "/he/properties", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 3, engagement_pct: 66.67, duree_s: 73.7, cles: 0}}
+      - {page: "/he/events", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 16.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/he/properties/cozy-studio", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 17.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/he/reservation", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 84.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/contact", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 55.0, cles: 1}, oct: {sessions: 1, engagement_pct: 100, duree_s: 144.0, cles: 1}}
+      - {page: "/faq", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 50.0, cles: 0}, oct: {sessions: 2, engagement_pct: 50.0, duree_s: 3.5, cles: 1}}
+      - {page: "/about", source: ga4, nov: {sessions: 1, duree_s: 45.0}, oct: {sessions: 0}}
+      - {page: "/blog", source: ga4, nov: {sessions: 1, duree_s: 0}, oct: {sessions: 1, duree_s: 8.0}}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, duree_s: 70.0}, oct: {sessions: 0}}
+      - {page: "/blog/private-events-tel-aviv-intimate-celebrations", source: ga4, nov: {sessions: 1, duree_s: 72.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/carmel-market-history-from-kerem-stalls", source: ga4, nov: {sessions: 1, duree_s: 228.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", source: ga4, nov: {sessions: 1, duree_s: 38.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", source: ga4, nov: {sessions: 1, duree_s: 211.0}, oct: {sessions: 0}}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, duree_s: 20.0}, oct: {sessions: 0}}
+      - {page: "/privacy", source: ga4, nov: {sessions: 1, duree_s: 12.0}, oct: {sessions: 0}}
+      - {page: "/blog/kerem-hateimanim-neighborhood-guide", source: ga4, nov: {sessions: 0}, oct: {sessions: 4, engagement_pct: 50.0, duree_s: 81.8}}
+      - {page: "/blog/best-time-to-visit-tel-aviv", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, duree_s: 0}}
+  signalements_moins_15s:
+    source: ga4
+    lignes:
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 10, duree_s: 9.9, engagement_pct: 40.0}, oct: {sessions: 12, duree_s: 9.4, engagement_pct: 41.67}, sources_nov: "direct mobile 5, chatgpt.com mobile 3, google organic 1, google_business_profile 1", note: "2e mois de suite. Entrées surtout directes sur mobile (liens partagés) et ChatGPT, pas Google : signal réel, indépendant du biais google / organic."}
+      - {page: "/fr/properties/cozy-studio", source: ga4, nov: {sessions: 3, duree_s: 10.7}, note: "volume trop faible pour conclure"}
+      - {page: "/properties/cozy-studio", source: ga4, nov: {sessions: 2, duree_s: 6.5}, note: "volume trop faible"}
+      - {page: "/fr/properties", source: ga4, nov: {sessions: 2, duree_s: 14.0}, note: "volume trop faible"}
+      - {page: "(not set)", source: ga4, nov: {sessions: 7, duree_s: 0}, oct: {sessions: 9, duree_s: 4.1}, note: "sessions sans page_view (consentement ou fermeture immédiate), pas une page"}
+
+  # 5. Événements clés et événements de formulaire
+  evenements_cles_definis: {source: ga4, liste: [purchase, ads_conversion_Demande_de_devis_1, generate_lead, contact_outbound], contact_outbound_cle_depuis: "2026-10-23T07:59Z", note: "purchase : clé par défaut jamais émise, normal"}
+  regle_tests: "test = hostName localhost/vercel.app, ou injection de test connue et documentée du 23/10 (www.orhakerem.com, Haifa) ; test_probable = www.orhakerem.com mais même ville et appareil que les tests localhost (Ramat Gan, desktop), source easy.co.il, horaires accolés aux commits CRM des 25-26/11 (bb10e6c 14:27, d546102 17:38, 231be34 17:44, ad6633a 13:51) ; douteux = Ramat Gan desktop sans autre indice ; reel_presume = le reste"
+  evenements_cles_nov:
+    source: ga4
+    periode: "2026-11-01..2026-11-30"
+    detail:
+      - {date: "2026-11-01", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-01", evenement: generate_lead, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-05", evenement: ads_conversion_Demande_de_devis_1, nb: 1, canal: "Organic Search", source_session: google, page: /reservation, ville: Ramat Gan, appareil: desktop, statut: douteux, source: ga4, note: "09:00, sans generate_lead, même profil que les tests"}
+      - {date: "2026-11-05", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /fr, ville: Haifa, statut: reel_presume, source: ga4}
+      - {date: "2026-11-09", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /contact, ville: Pardes Hanna-Karkur, statut: reel_presume, source: ga4}
+      - {date: "2026-11-12", evenement: contact_outbound, nb: 1, canal: "Organic Search", source_session: google, page: /he/properties/penthouse-jacuzzi, ville: Ashdod, statut: reel_presume, source: ga4}
+      - {date: "2026-11-17", evenement: generate_lead, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, ville: "Be'er Sheva", statut: reel_presume, source: ga4}
+      - {date: "2026-11-20", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-20", evenement: generate_lead, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /he/events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-21", evenement: generate_lead, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, ville: Toronto, statut: reel_presume, source: ga4}
+      - {date: "2026-11-21", evenement: contact_outbound, nb: 1, canal: "Organic Search", source_session: google, page: /events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-22", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, ville: Bet Shemesh, statut: reel_presume, source: ga4}
+      - {date: "2026-11-24", evenement: ads_conversion_Demande_de_devis_1, nb: 3, canal: Direct, host: localhost, page: /reservation, ville: Ramat Gan, appareil: desktop, statut: test, source: ga4}
+      - {date: "2026-11-24", evenement: contact_outbound, nb: 1, canal: Referral, source_session: "chatgpt.com / referral", page: /events, ville: Petah Tikva, statut: reel_presume, source: ga4}
+      - {date: "2026-11-25", evenement: ads_conversion_Demande_de_devis_1, nb: 2, canal: Referral, source_session: easy.co.il, page: /reservation, ville: Ramat Gan, appareil: desktop, statut: test_probable, source: ga4, note: "17:39-17:41"}
+      - {date: "2026-11-25", evenement: generate_lead, nb: 2, canal: Referral, source_session: easy.co.il, page: "/reservation (1), /events (1)", ville: Ramat Gan, appareil: desktop, statut: test_probable, source: ga4, note: "17:42 et 17:49"}
+      - {date: "2026-11-26", evenement: ads_conversion_Demande_de_devis_1, nb: 1, canal: Referral, source_session: easy.co.il, page: /reservation, ville: Ramat Gan, appareil: desktop, statut: test_probable, source: ga4, note: "13:24"}
+      - {date: "2026-11-26", evenement: generate_lead, nb: 1, canal: Referral, source_session: easy.co.il, page: /reservation, ville: Ramat Gan, appareil: desktop, statut: test_probable, source: ga4, note: "13:33"}
+      - {date: "2026-11-27", evenement: contact_outbound, nb: 1, canal: Direct, source_session: "(direct)", page: /, ville: Netanya, statut: reel_presume, source: ga4}
+    par_evenement:
+      - {evenement: contact_outbound, total: 9, reel_presume: 9, test: 0, source: ga4}
+      - {evenement: generate_lead, total: 7, reel_presume: 4, test_probable: 3, source: ga4}
+      - {evenement: ads_conversion_Demande_de_devis_1, total: 7, test: 3, test_probable: 3, douteux: 1, reel_presume: 0, source: ga4}
+      - {evenement: purchase, total: 0, source: ga4}
+    total: {source: ga4, cles: 23, reel_presume: 13, douteux: 1, test_probable: 6, test: 3}
+    reels_par_canal: {source: ga4, ai_assistant: 9, chatgpt_referral: 1, organic_search: 2, direct: 1}
+  evenements_cles_oct:
+    source: ga4
+    periode: "2026-10-01..2026-10-31"
+    total: {source: ga4, cles: 7, test: 5, reel_presume: 2}
+    detail: "5 clés du 23/10 (4 ads_conversion, 1 generate_lead, toutes sur www.orhakerem.com, Haifa : injection de test connue et documentée, statut test) + contact_outbound 25/10 et 26/10 (AI Assistant, réels). Hostnames : tous www.orhakerem.com."
+  evenements_bruts:
+    source: ga4
+    lignes:
+      - {evenement: contact_outbound, source: ga4, nov: {total: 9, reels: 9}, oct: {total: 9, reels: 8, test_23_10: 1}}
+      - {evenement: generate_lead, source: ga4, nov: {total: 7, reels: 4, tests: 0, tests_probables: 3}, oct: {total: 1, reels: 0, tests: 1}}
+      - {evenement: ads_conversion_Demande_de_devis_1, source: ga4, nov: {total: 7, reels: 0, tests: 3, tests_probables: 3, douteux: 1}, oct: {total: 4, reels: 0, tests: 4}}
+      - {evenement: form_start, source: ga4, nov: {total: 15, reels: 10, tests: 0, tests_probables: 4, douteux: 1}, oct: {total: 3, reels: 2, tests: 1}}
+      - {evenement: click, source: ga4, nov: {total: 26}, oct: {total: 20}}
+      - {evenement: scroll, source: ga4, nov: {total: 98}, oct: {total: 51}}
+    form_start_nov_reels: "01/11 /events (google, New York) ; 01/11 /events (chatgpt, TLV) ; 12/11 /he/properties/penthouse-jacuzzi (google, Ashdod) ; 16/11 et 17/11 /events (chatgpt, Be'er Sheva) ; 20/11 /he/events (chatgpt, TLV) ; 21/11 /events x2 (chatgpt, Toronto) ; 21/11 /events (google, TLV) ; 29/11 /events (chatgpt, TLV)"
+    note: "Aucun autre événement de formulaire (form_submit, etc.) dans la propriété. Taux form_start réels → generate_lead réels en novembre : 4/10."
+
+  # 6. Pages (pagePath, host www.orhakerem.com), novembre
+  pages_nov:
+    source: ga4
+    periode: "2026-11-01..2026-11-30"
+    perimetre: "hostName = www.orhakerem.com ; duree = userEngagementDuration / activeUsers"
+    commerciales:
+      - {page: "/", source: ga4, vues: 92, utilisateurs: 31, duree_moy_s: 20.0, cles: 1, cles_reelles: 1}
+      - {page: "/he", source: ga4, vues: 15, utilisateurs: 9, duree_moy_s: 19.2, cles: 0}
+      - {page: "/fr", source: ga4, vues: 8, utilisateurs: 4, duree_moy_s: 20.3, cles: 1, cles_reelles: 1}
+      - {page: "/properties", source: ga4, vues: 56, utilisateurs: 26, duree_moy_s: 36.8, cles: 0}
+      - {page: "/he/properties", source: ga4, vues: 19, utilisateurs: 10, duree_moy_s: 27.1, cles: 0}
+      - {page: "/fr/properties", source: ga4, vues: 12, utilisateurs: 4, duree_moy_s: 66.3, cles: 0}
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, vues: 30, utilisateurs: 17, duree_moy_s: 18.6, cles: 0}
+      - {page: "/properties/cozy-studio", source: ga4, vues: 14, utilisateurs: 6, duree_moy_s: 83.3, cles: 0}
+      - {page: "/events", source: ga4, vues: 94, utilisateurs: 36, duree_moy_s: 64.3, cles: 9, cles_reelles: 8}
+      - {page: "/he/events", source: ga4, vues: 6, utilisateurs: 4, duree_moy_s: 109.0, cles: 1, cles_reelles: 1}
+      - {page: "/fr/events", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 4.0, cles: 0}
+      - {page: "/reservation", source: ga4, vues: 4, utilisateurs: 1, duree_moy_s: 286.0, cles: 6, cles_reelles: 0, note: "1 seul utilisateur (Ramat Gan) : 5 tests probables easy.co.il + 1 douteuse"}
+    autres_pages:
+      - {page: "/he/properties/penthouse-jacuzzi", source: ga4, vues: 16, utilisateurs: 9, duree_moy_s: 60.0, cles: 1}
+      - {page: "/fr/properties/cozy-studio", source: ga4, vues: 8, utilisateurs: 4, duree_moy_s: 20.3, cles: 0}
+      - {page: "/fr/properties/penthouse-jacuzzi", source: ga4, vues: 6, utilisateurs: 2, duree_moy_s: 23.0, cles: 0}
+      - {page: "/he/properties/cozy-studio", source: ga4, vues: 4, utilisateurs: 3, duree_moy_s: 91.3, cles: 0}
+      - {page: "/services", source: ga4, vues: 17, utilisateurs: 10, duree_moy_s: 46.5, cles: 0}
+      - {page: "/about", source: ga4, vues: 7, utilisateurs: 5, duree_moy_s: 53.8, cles: 0}
+      - {page: "/he/about", source: ga4, vues: 5, utilisateurs: 5, duree_moy_s: 9.8, cles: 0}
+      - {page: "/faq", source: ga4, vues: 4, utilisateurs: 3, duree_moy_s: 22.0, cles: 0}
+      - {page: "/contact", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 10.0, cles: 1}
+      - {page: "/he/reservation", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 0, cles: 0}
+      - {page: "/he/services", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 27.0, cles: 0}
+      - {page: "/privacy", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 12.0, cles: 0}
+    blog:
+      - {page: "/blog", source: ga4, vues: 11, utilisateurs: 6, duree_moy_s: 25.7, cles: 0}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", source: ga4, vues: 10, utilisateurs: 10, duree_moy_s: 54.6, cles: 0}
+      - {page: "/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, vues: 4, utilisateurs: 3, duree_moy_s: 91.7, cles: 0}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 70.0, cles: 0}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 20.0, cles: 0}
+      - {page: "/blog/private-events-tel-aviv-intimate-celebrations", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 0, cles: 0}
+      - {page: "/fr/blog", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 5.0, cles: 0}
+      - {page: "/fr/blog/carmel-market-history-from-kerem-stalls", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 228.0, cles: 0}
+      - {page: "/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 21.0, cles: 0}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 38.0, cles: 0}
+      - {page: "/fr/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 78.0, cles: 0}
+    note: "Total www.orhakerem.com : 455 vues sur 514 (59 vues sur des hosts de test). Aucun article de blog hors liste n'a de vue en novembre ; /blog/luxury-apartment-vs-hotel-suite-tel-aviv (EN, publié le 05/11) : 0 vue."
+
+anomalies:
+  - {source: ga4, texte: "Événements clés de novembre : 23 au total, dont 3 tests (localhost le 24/11) et 6 tests probables (easy.co.il les 25-26/11 aux heures des commits CRM, même poste Ramat Gan/desktop) et 1 douteux (05/11 09:00, Ramat Gan desktop, /reservation). Réels présumés : 13 (9 contact_outbound + 4 generate_lead), contre 2 en octobre (où les 5 autres sont les tests certains du 23/10)."}
+  - {source: ga4, texte: "Aucune demande réelle via le formulaire /reservation en novembre : les 7 ads_conversion_Demande_de_devis_1 sont des tests (3), des tests probables (3) ou douteux (1), et les 4 generate_lead réels viennent tous des formulaires /events et /he/events."}
+  - {source: ga4, texte: "ChatGPT pèse 10 des 13 événements clés réels (9 AI Assistant + 1 chatgpt.com / referral). Ses sessions passent de 16 à 34 (+113 %) et l'engagement de 56,25 % à 64,71 %."}
+  - {source: ga4, texte: "Organic Search : 77 sessions contre 52 (+48 %), mais seules 46 des 74 sessions google / organic sont des arrivées Google (référent google) ; les 28 autres sont des retours directs ou des reprises de session attribués à Google."}
+  - {source: ga4, texte: "/properties/penthouse-jacuzzi : 10 sessions d'entrée à 9,9 s (40 % d'engagement) en novembre, après 12 à 9,4 s en octobre. Page qui attire et ne retient pas, 2e mois de suite. Entrées surtout directes sur mobile et ChatGPT."}
+  - {source: ga4, texte: "/events en entrée google / organic : 8 sessions à 25 % d'engagement, mais 3 sont des (not set) à référent vide ; seulement 2 vraies arrivées Google."}
+  - {source: ga4, texte: "12 sessions de novembre sur des hosts de test (localhost, previews Vercel du site the45 de 45Beach, qui partage l'identifiant G-J0Q3G9CZWW), plus 5 sessions internes probables sur www.orhakerem.com (referral localhost:3045 x2, vercel.com x3)."}
+  - {source: ga4, texte: "google_business_profile / referral : 10 sessions depuis la pose des UTM le 05/11, 60 % d'engagement, 77,1 s, 0 événement clé."}
+  - {source: ga4, texte: "(not set) en page de destination : 7 sessions en novembre (9 en octobre), toutes à 0 % d'engagement."}
+limites:
+  - {source: ga4, texte: "Le consentement conditionne la mesure (GA chargé seulement après acceptation) : toutes les métriques ga4 sous-estiment le trafic réel d'une part inconnue. Ne pas comparer les sessions en absolu aux clics GSC."}
+  - {source: ga4, texte: "La ventilation test / réel repose sur l'hostname, la ville, l'appareil, la source et la concordance horaire avec les commits ; easy.co.il est un vrai annuaire israélien, le classement 'test_probable' n'est pas une certitude. Le CRM n'a pas été consulté (hors périmètre ga4) pour confirmer les leads réels."}
+  - {source: ga4, texte: "Le cas 'navigation avant consentement' (premier page_view sur une page profonde avec référent google) n'est pas isolable dans les données ; pages_entree_google_nettoyees peut encore en contenir quelques-uns."}
+  - {source: ga4, texte: "Durées par page = userEngagementDuration / activeUsers (pages) ou / sessions (pages de destination, canaux) : valeurs calculées, arrondies à 0,1 s."}
+  - {source: ga4, texte: "Série Direct journalière et recherche WhatsApp non produites : le seuil de 40 % n'est pas atteint (27,08 %)."}
