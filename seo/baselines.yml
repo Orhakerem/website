@@ -716,3 +716,169 @@ baselines:
       après réécriture le 27/11 (4 en novembre, 0 clic ; source: gsc). Les
       metriques_avant des 3 articles EN liés restent à lire au verdict
       (2026-10-26..2026-11-22).
+
+  - id: blog-where-to-stay-en-texte-2026-12
+    url: /blog/where-to-stay-in-tel-aviv-neighborhoods-guide
+    element: texte visible (1re phrase de l'intro + H2 « A simple way to choose »)
+    avant: >-
+      H2 « A simple way to choose » ; phrase d'intro : absent (insérée avant
+      « Choosing where to stay in Tel Aviv is less about finding a point in
+      the middle of a map… », qui reste inchangée).
+    apres: >-
+      Phrase ajoutée en tête de l'intro : « The best area to stay in Tel Aviv
+      depends on the trip you are planning: Kerem HaTeimanim for the beach and
+      Carmel Market on foot, Neve Tzedek for boutique historic lanes,
+      Rothschild for boulevards and city culture, Florentin for nightlife, and
+      the beachfront hotel strip when the sea view matters most. » ; H2 « A
+      simple way to choose the best area to stay in Tel Aviv ».
+    date: 2026-12-03
+    motif: >-
+      Requête nouvelle « best area to stay in tel aviv » (80 impr., position
+      63,1, novembre) : la formule était absente du texte visible
+      (diagnostic 2026-12, B, classe a ; handoff étape 7, priorité 1).
+    metriques_avant:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      clics: 0
+      impressions: 141
+      ctr: 0
+      position: 40.3
+    seuil_retour_arriere: >-
+      Sur 28 j après mise en production, comparés à novembre ramené à 28 j
+      (131,6 impressions) : impressions -25 % ou plus, ou position moyenne
+      dégradée de plus de 5. Les clics (0) ne peuvent pas servir de critère.
+    mesures: []
+    verdict: null
+    verdict_attendu_le: 2027-02-04
+    note: >-
+      Locales fr et he non modifiées : sous baseline ouverte jusqu'au
+      04/01/2027 (fr-blog-where-to-stay-description-2026-11-04,
+      he-blog-where-to-stay-description-2026-11-04) ; reportées au cycle
+      2027-01.
+
+  - id: blog-shabbat-friendly-ouverture-2026-12
+    url: /blog/shabbat-friendly-stays-tel-aviv
+    element: 1re phrase + H2 « Shabbat and the Neighborhood »
+    avant: >-
+      H2 « Shabbat and the Neighborhood » ; phrase d'ouverture : absent
+      (insérée avant « Tel Aviv occupies a unique position in Shabbat
+      geography. », qui reste inchangée).
+    apres: >-
+      Phrase en gras ajoutée en tête : « A Shabbat-friendly stay in Tel Aviv
+      means choosing a base where Shabbat does not depend on the city around
+      you: a quiet neighbourhood within walking distance of synagogues and the
+      sea, an entrance with no electronic keypad, and a hot plate, timers or
+      kosher meals requested ahead and prepared before candle-lighting. » ;
+      H2 « Where Should You Stay in Tel Aviv If You Keep Shabbat? ».
+    date: 2026-12-03
+    motif: >-
+      Conclusion C2.1 du diagnostic 2026-12 : l'article Shabbat (réponse dès
+      la 1re phrase, H2 en questions) fait 15 clics / 1 256 impr. en position
+      7,2 ; celui-ci recule à 0 / 62 / 11,8. Aucun élément nouveau : la
+      phrase ne reprend que ce que l'article affirmait déjà (l. 30-48, 69-79).
+    metriques_avant:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      clics: 0
+      impressions: 62
+      ctr: 0
+      position: 11.8
+    seuil_retour_arriere: >-
+      Sur 28 j après mise en production, comparés à novembre ramené à 28 j
+      (57,9 impressions) : impressions -25 % ou plus, ou position moyenne
+      dégradée de plus de 2. Les clics (0) ne peuvent pas servir de critère.
+    mesures: []
+    verdict: null
+    verdict_attendu_le: 2027-02-04
+    note: "Article anglais seulement : pas de version fr ni he (aucune créée)."
+
+  - id: he-blog-small-jewish-bar-mitzvah-matin-2026-12
+    url: /he/blog/small-jewish-celebrations-venue-tel-aviv
+    element: "texte visible de la section H2 « בר ובת מצווה: תכננו את השבוע, לא את המסיבה »"
+    avant: absent
+    apres: >-
+      Paragraphe ajouté après le 2e paragraphe de la section : « אירוע בר
+      מצווה בבוקר בנוי באותו סדר. כשהקריאה בתורה מתקיימת בבוקר, הסעודה שבאה
+      מיד אחריה היא לרוב קידוש או בראנץ' ולא ארוחת ערב: פורמט קצר יותר, סעודה
+      קלה יותר, וחדר שנדרש מסיום התפילה ולא מהערב. אם זו התכנית, ציינו זאת
+      כבר בפנייה: מקום שמתאים רק לאירועי ערב אינו מתאים לכם. »
+    date: 2026-12-03
+    motif: >-
+      Requête « אירוע בר מצווה בבוקר » (11 impr., position 14,2, en hausse) :
+      le format du matin n'était décrit que pour la brit (diagnostic 2026-12,
+      B, classe a ; handoff étape 7, priorité 3). Aucune disponibilité promise.
+    metriques_avant:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      clics: 0
+      impressions: 12
+      ctr: 0
+      position: 13.3
+    seuil_retour_arriere: >-
+      Sur 28 j après mise en production, comparés à novembre ramené à 28 j
+      (11,2 impressions) : impressions -25 % ou plus, ou position moyenne
+      dégradée de plus de 3. Volume < 30 : verdict indicatif, à confirmer
+      sur un second cycle avant tout retour arrière.
+    mesures: []
+    verdict: null
+    verdict_attendu_le: 2027-02-04
+
+  - id: blog-small-jewish-bar-mitzvah-matin-en-2026-12
+    url: /blog/small-jewish-celebrations-venue-tel-aviv
+    element: "texte visible de la section H2 « Bar and bat mitzvah: plan the week, not the party »"
+    avant: absent
+    apres: >-
+      Paragraphe ajouté après le 2e paragraphe de la section : « A morning bar
+      mitzvah follows the same sequence. When the Torah reading takes place in
+      the morning, the meal straight after it is usually a kiddush or a brunch
+      rather than an evening dinner: a shorter format, a lighter meal, and a
+      room needed from the end of the service rather than from the evening. If
+      that is your plan, say so in the enquiry: a venue that only works for
+      evening events is the wrong fit. »
+    date: 2026-12-03
+    motif: >-
+      Règle trilingue du propriétaire : la réponse à la requête hébraïque
+      « אירוע בר מצווה בבוקר » est ajoutée aussi en anglais (article présent
+      dans les trois langues).
+    metriques_avant:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      clics: 0
+      impressions: 0
+      ctr: 0
+      position: null
+    seuil_retour_arriere: >-
+      Aucun seuil relatif possible : 0 impression en novembre (2 en octobre),
+      rien à protéger sur cette URL. Retour arrière seulement si l'URL n'est
+      plus indexée (inspect_url) 28 j après mise en production.
+    mesures: []
+    verdict: null
+    verdict_attendu_le: 2027-02-04
+
+  - id: fr-blog-small-jewish-bar-mitzvah-matin-2026-12
+    url: /fr/blog/small-jewish-celebrations-venue-tel-aviv
+    element: "texte visible de la section H2 « Bar et bat mitsva : organisez la semaine, pas la fête »"
+    avant: absent
+    apres: >-
+      Phrase ajoutée à la fin du 2e paragraphe de la section : « Quand la bar
+      mitsva a lieu le matin, la fête suit souvent la lecture de la Torah :
+      kiddouch ou brunch. »
+    date: 2026-12-03
+    motif: >-
+      Règle trilingue du propriétaire : la réponse à la requête hébraïque
+      « אירוע בר מצווה בבוקר » est ajoutée aussi en français. Phrase courte :
+      l'article est à 1 776 mots, plafond du contrat de test à 1 800.
+    metriques_avant:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      clics: 0
+      impressions: 5
+      ctr: 0
+      position: 6
+    seuil_retour_arriere: >-
+      Sur 28 j après mise en production : position moyenne dégradée de plus
+      de 3 par rapport à 6, ou 0 impression. Volume < 30 : verdict
+      indicatif, à confirmer sur un second cycle avant tout retour arrière.
+    mesures: []
+    verdict: null
+    verdict_attendu_le: 2027-02-04
