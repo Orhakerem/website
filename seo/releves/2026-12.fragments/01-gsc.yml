@@ -1,0 +1,909 @@
+# Fragment collecte-gsc — cycle SEO 2026-12 (étape 1)
+etape: collecte-gsc
+statut: ok
+cycle: "2026-12"
+propriete: "sc-domain:orhakerem.com"
+type_recherche: web
+releve_le: "2026-12-03"
+ctr_unite: pct
+outil: "MCP gsc-mcp (search_analytics, inspect_url) ; ni GA4 ni Ahrefs"
+donnees:
+  verification_fraicheur:
+    source: gsc
+    periode: "2026-11-01..2026-12-02"
+    appel: "search_analytics dimensions=date"
+    jour_2026-11-29: {clics: 1, impr: 154, ctr: 0.65, pos: 14.3, source: gsc}
+    jour_2026-11-30: {clics: 4, impr: 156, ctr: 2.56, pos: 11.8, source: gsc}
+    dernier_jour_disponible: "2026-12-02"
+    conclusion: "29 et 30/11 présents ; fenêtre complète"
+
+  methode_totaux: "Le MCP ne renvoie pas de total sans dimension : totaux = somme de la série journalière (dimension date, agrégat propriété) ; position = moyenne des positions journalières pondérée par les impressions. Contrôle : sept. (49 / 2971 / 11,3) et oct. (50 / 2196 / 16,2) identiques au relevé 2026-11."
+
+  totaux_nov:
+    source: gsc
+    periode: "2026-11-01..2026-11-30"
+    clics: 89
+    impressions: 4013
+    ctr: 2.2
+    position: 13.0
+
+  totaux_oct:
+    source: gsc
+    periode: "2026-10-01..2026-10-31"
+    clics: 50
+    impressions: 2196
+    ctr: 2.3
+    position: 16.2
+
+  totaux_sep:
+    source: gsc
+    periode: "2026-09-01..2026-09-30"
+    clics: 49
+    impressions: 2971
+    ctr: 1.6
+    position: 11.3
+
+  totaux_3m:
+    source: gsc
+    periode: "2026-09-01..2026-11-30"
+    clics: 188
+    impressions: 9180
+    ctr: 2.0
+    position: 13.2
+    requetes: 258
+    note_requetes: "nombre de lignes de search_analytics dimensions=query rowLimit=25000 sur la période (requêtes anonymisées exclues)"
+
+  serie_journaliere_nov:
+    source: gsc
+    periode: "2026-11-01..2026-12-02"
+    jours:
+      - {date: "2026-11-01", clics: 3, impr: 106, ctr: 2.83, pos: 13.3, source: gsc}
+      - {date: "2026-11-02", clics: 6, impr: 86, ctr: 6.98, pos: 16.1, source: gsc}
+      - {date: "2026-11-03", clics: 2, impr: 119, ctr: 1.68, pos: 15.9, source: gsc}
+      - {date: "2026-11-04", clics: 1, impr: 75, ctr: 1.33, pos: 12.3, source: gsc}
+      - {date: "2026-11-05", clics: 2, impr: 111, ctr: 1.80, pos: 13.7, source: gsc}
+      - {date: "2026-11-06", clics: 3, impr: 157, ctr: 1.91, pos: 14.1, source: gsc}
+      - {date: "2026-11-07", clics: 2, impr: 141, ctr: 1.42, pos: 15.4, source: gsc}
+      - {date: "2026-11-08", clics: 2, impr: 129, ctr: 1.55, pos: 14.8, source: gsc}
+      - {date: "2026-11-09", clics: 2, impr: 129, ctr: 1.55, pos: 14.6, source: gsc}
+      - {date: "2026-11-10", clics: 2, impr: 86, ctr: 2.33, pos: 12.0, source: gsc}
+      - {date: "2026-11-11", clics: 3, impr: 131, ctr: 2.29, pos: 13.0, source: gsc}
+      - {date: "2026-11-12", clics: 4, impr: 143, ctr: 2.80, pos: 11.4, source: gsc}
+      - {date: "2026-11-13", clics: 5, impr: 147, ctr: 3.40, pos: 14.0, source: gsc}
+      - {date: "2026-11-14", clics: 3, impr: 111, ctr: 2.70, pos: 14.3, source: gsc}
+      - {date: "2026-11-15", clics: 4, impr: 102, ctr: 3.92, pos: 13.4, source: gsc}
+      - {date: "2026-11-16", clics: 6, impr: 128, ctr: 4.69, pos: 12.3, source: gsc}
+      - {date: "2026-11-17", clics: 2, impr: 93, ctr: 2.15, pos: 11.9, source: gsc}
+      - {date: "2026-11-18", clics: 2, impr: 134, ctr: 1.49, pos: 11.7, source: gsc}
+      - {date: "2026-11-19", clics: 5, impr: 124, ctr: 4.03, pos: 11.4, source: gsc}
+      - {date: "2026-11-20", clics: 0, impr: 143, ctr: 0.00, pos: 12.9, source: gsc}
+      - {date: "2026-11-21", clics: 6, impr: 164, ctr: 3.66, pos: 12.5, source: gsc}
+      - {date: "2026-11-22", clics: 2, impr: 137, ctr: 1.46, pos: 9.9, source: gsc}
+      - {date: "2026-11-23", clics: 2, impr: 133, ctr: 1.50, pos: 13.9, source: gsc}
+      - {date: "2026-11-24", clics: 4, impr: 157, ctr: 2.55, pos: 11.2, source: gsc}
+      - {date: "2026-11-25", clics: 5, impr: 171, ctr: 2.92, pos: 12.8, source: gsc}
+      - {date: "2026-11-26", clics: 3, impr: 159, ctr: 1.89, pos: 12.4, source: gsc}
+      - {date: "2026-11-27", clics: 2, impr: 203, ctr: 0.99, pos: 10.7, source: gsc}
+      - {date: "2026-11-28", clics: 1, impr: 184, ctr: 0.54, pos: 13.0, source: gsc}
+      - {date: "2026-11-29", clics: 1, impr: 154, ctr: 0.65, pos: 14.3, source: gsc}
+      - {date: "2026-11-30", clics: 4, impr: 156, ctr: 2.56, pos: 11.8, source: gsc}
+      - {date: "2026-12-01", clics: 3, impr: 131, ctr: 2.29, pos: 13.9, source: gsc}
+      - {date: "2026-12-02", clics: 4, impr: 131, ctr: 3.05, pos: 10.5, source: gsc}
+
+  anonymisation:
+    source: gsc
+    nov: {periode: "2026-11-01..2026-11-30", clics_total: 89, clics_lignes: 7, clics_anonymises: 82, part_clics_anonymises_pct: 92.1, impr_total: 4013, impr_lignes: 1271, impr_anonymisees: 2742, part_impr_anonymisees_pct: 68.3, source: gsc}
+    oct: {periode: "2026-10-01..2026-10-31", clics_total: 50, clics_lignes: 2, clics_anonymises: 48, part_clics_anonymises_pct: 96.0, impr_total: 2196, impr_lignes: 862, impr_anonymisees: 1334, part_impr_anonymisees_pct: 60.7, source: gsc}
+
+  requetes:
+    periode: "2026-11-01..2026-11-30"
+    periode_comparaison: "2026-10-01..2026-10-31"
+    appel: "search_analytics dimensions=query rowLimit=25000 type=web (nov : 152 lignes ; oct : 93 lignes)"
+    nb_lignes_total: 198
+    nb_lignes_avec_impr_nov: 152
+    source: gsc
+    somme_clics_lignes_nov: 7
+    somme_impr_lignes_nov: 1271
+    somme_clics_lignes_oct: 2
+    somme_impr_lignes_oct: 862
+    compte_tags: {pos_4_15_ctr_nul: 54, nouvelle: 105, hausse: 11, adresse: 5, conversationnelle: 20}
+    regles_tags: "pos_4_15_ctr_nul = pos nov dans [4;15] et 0 clic nov ; nouvelle = 0 impr oct et >0 nov ; hausse = impr nov >= 2x oct (oct > 0) et >= 5 ; adresse = numéro 1-3 chiffres hors durées/années ; conversationnelle = '?' ou >= 9 mots ou début how/what/which/does/why/can/איך/איזה/איפה/אם/מגיע/מה"
+    note: "Lignes absentes d'une période notées {impr: 0, pos: null}. Tri par impressions nov décroissantes puis oct."
+    lignes:
+    - {q: "kerem hateimanim", nov: {clics: 0, impr: 222, ctr: 0.0, pos: 14.2}, oct: {clics: 2, impr: 183, ctr: 1.1, pos: 11.3}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "דירות יוקרה בתל אביב", nov: {clics: 0, impr: 140, ctr: 0.0, pos: 51.5}, oct: {clics: 0, impr: 138, ctr: 0.0, pos: 44.7}, tags: [], source: gsc}
+    - {q: "best area to stay in tel aviv", nov: {clics: 0, impr: 80, ctr: 0.0, pos: 63.1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "hakerem luxury apartments", nov: {clics: 2, impr: 74, ctr: 2.7, pos: 4.4}, oct: {clics: 0, impr: 36, ctr: 0.0, pos: 5.9}, tags: [hausse], source: gsc}
+    - {q: "shabbat tel aviv", nov: {clics: 0, impr: 69, ctr: 0.0, pos: 9.1}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 4}, tags: [pos_4_15_ctr_nul, hausse], source: gsc}
+    - {q: "term", nov: {clics: 0, impr: 67, ctr: 0.0, pos: 17.2}, oct: {clics: 0, impr: 52, ctr: 0.0, pos: 10.2}, tags: [], source: gsc}
+    - {q: "hakerem", nov: {clics: 1, impr: 31, ctr: 3.2, pos: 12.6}, oct: {clics: 0, impr: 88, ctr: 0.0, pos: 9.3}, tags: [], source: gsc}
+    - {q: "דירת יוקרה בתל אביב", nov: {clics: 0, impr: 29, ctr: 0.0, pos: 48.3}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 65.3}, tags: [hausse], source: gsc}
+    - {q: "yemenite quarter tel aviv", nov: {clics: 0, impr: 27, ctr: 0.0, pos: 7.7}, oct: {clics: 0, impr: 26, ctr: 0.0, pos: 8.2}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "חנוכה בתל אביב", nov: {clics: 1, impr: 26, ctr: 3.8, pos: 17}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "כרם התימנים", nov: {clics: 0, impr: 22, ctr: 0.0, pos: 17.1}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 28}, tags: [hausse], source: gsc}
+    - {q: "where to stay in tel aviv", nov: {clics: 0, impr: 22, ctr: 0.0, pos: 15.9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "משדרי יוקרה בתל אביב", nov: {clics: 0, impr: 21, ctr: 0.0, pos: 43.5}, oct: {clics: 0, impr: 26, ctr: 0.0, pos: 43.2}, tags: [], source: gsc}
+    - {q: "אירוע פרטי", nov: {clics: 0, impr: 21, ctr: 0.0, pos: 91.4}, oct: {clics: 0, impr: 19, ctr: 0.0, pos: 84.3}, tags: [], source: gsc}
+    - {q: "how to get from jerusalem to tel aviv on shabbat", nov: {clics: 0, impr: 19, ctr: 0.0, pos: 7.4}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, tags: [pos_4_15_ctr_nul, hausse, conversationnelle], source: gsc}
+    - {q: "אירועים פרטיים", nov: {clics: 0, impr: 16, ctr: 0.0, pos: 36.3}, oct: {clics: 0, impr: 10, ctr: 0.0, pos: 39.9}, tags: [], source: gsc}
+    - {q: "luxury venue israel", nov: {clics: 0, impr: 16, ctr: 0.0, pos: 16.1}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 35.4}, tags: [hausse], source: gsc}
+    - {q: "דירות יוקרה להשכרה", nov: {clics: 0, impr: 16, ctr: 0.0, pos: 32.5}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 46}, tags: [hausse], source: gsc}
+    - {q: "what to do in tel aviv on shabbat", nov: {clics: 0, impr: 14, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "דירות יוקרה", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 54.6}, oct: {clics: 0, impr: 33, ctr: 0.0, pos: 47.3}, tags: [], source: gsc}
+    - {q: "דירות בכרם התימנים", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 25.4}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 23}, tags: [hausse], source: gsc}
+    - {q: "where to stay in tel aviv? comparison", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 3.3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "location courte durée tel aviv", nov: {clics: 0, impr: 11, ctr: 0.0, pos: 7.3}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 11}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "אירוע בר מצווה בבוקר", nov: {clics: 0, impr: 11, ctr: 0.0, pos: 14.2}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 24}, tags: [pos_4_15_ctr_nul, hausse], source: gsc}
+    - {q: "חופשת חנוכה בתל אביב", nov: {clics: 0, impr: 10, ctr: 0.0, pos: 18.2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "que faire 3 jours tel-aviv", nov: {clics: 0, impr: 9, ctr: 0.0, pos: 10.9}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 9}, tags: [pos_4_15_ctr_nul, hausse], source: gsc}
+    - {q: "דירות יוקרה להשכרה בתל אביב", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 47.9}, oct: {clics: 0, impr: 34, ctr: 0.0, pos: 77.9}, tags: [], source: gsc}
+    - {q: "ha-kerem", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 5.3}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 7.7}, tags: [pos_4_15_ctr_nul, hausse], source: gsc}
+    - {q: "hanukkah in tel aviv", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 17.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "shabbat in tel aviv", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 4.4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "tel aviv on shabbat", nov: {clics: 0, impr: 7, ctr: 0.0, pos: 12.4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "הכובשים 35 תל אביב", nov: {clics: 2, impr: 7, ctr: 28.6, pos: 6.4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, adresse], source: gsc}
+    - {q: "carmel market", nov: {clics: 1, impr: 6, ctr: 16.7, pos: 6}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 9.4}, tags: [], source: gsc}
+    - {q: "kerem ha teimanim", nov: {clics: 0, impr: 6, ctr: 0.0, pos: 8.8}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 8.3}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "הכרם תל אביב", nov: {clics: 0, impr: 6, ctr: 0.0, pos: 8.2}, oct: {clics: 0, impr: 5, ctr: 0.0, pos: 31.6}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "tel aviv weekend break", nov: {clics: 0, impr: 6, ctr: 0.0, pos: 16}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "צימר תל אביב", nov: {clics: 0, impr: 6, ctr: 0.0, pos: 1.2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "kerem hateimanim tel aviv", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 6.2}, oct: {clics: 0, impr: 10, ctr: 0.0, pos: 8.3}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "how to get from tel aviv to jerusalem on shabbat", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 7.6}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "אירועים כשרים בתל אביב", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 41}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "does hacarem.com have a blog", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 9}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 8.4}, tags: [pos_4_15_ctr_nul, conversationnelle], source: gsc}
+    - {q: "kerem tel aviv", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 8.3}, oct: {clics: 0, impr: 5, ctr: 0.0, pos: 11.6}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "דירות לטווח קצר בתל אביב", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 18.8}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 14.3}, tags: [], source: gsc}
+    - {q: "פרויקטי יוקרה בתל אביב", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 90}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 91.3}, tags: [], source: gsc}
+    - {q: "entrata shabbat tel aviv", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 10.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "fruits secs kerem", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 44.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "מגיע לתל אביב לשלושה ימי עבודה, מחפש מלון נקי ושקט עם ארוחת בוקר טובה וקרוב לרכבת. מה מומלץ?", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 7.3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "דירות יוקרה תל אביב", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 43.3}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 46.3}, tags: [], source: gsc}
+    - {q: "penthouse with pool tel aviv", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 67.7}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 57}, tags: [], source: gsc}
+    - {q: "שירותי קונסיירז", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 28.3}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 19}, tags: [], source: gsc}
+    - {q: "location de vacances tel aviv", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 16}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "sav ohara", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 22.7}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "tel aviv eruv", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 32.3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "tel aviv shabbat", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "things to do in tel aviv on shabbat", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 3.7}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "מגדלי יוקרה", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 94}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "מגורי יוקרה בתל אביב", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 27}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "צימרים בתל אביב", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "דירת יוקרה", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 47}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 59}, tags: [], source: gsc}
+    - {q: "אור בכרם", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 6.5}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 9}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "what is the best cheap version of a luxury event venue for birthdays and anniversaries in israel?", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, tags: [conversationnelle], source: gsc}
+    - {q: "קונסיירז", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 45}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 43}, tags: [], source: gsc}
+    - {q: "banana beach tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "end shabbat tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 18.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "hanukkah tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "restaurants open on shabbat in tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat bus tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat observant hotel jerusalem", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 45.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "shabbat time tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "what is open in tel aviv on shabbat", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 5.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "what's better for tel aviv - hotel or serviced apartment?", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "דירות להשכרה בכרם התימנים", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 40.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "צימרים תל אביב", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "קונסיירז'", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 46}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "דירות יוקרה בתל אביב למכירה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 96}, oct: {clics: 0, impr: 16, ctr: 0.0, pos: 94.3}, tags: [], source: gsc}
+    - {q: "מגדלי יוקרה בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 93}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 80}, tags: [], source: gsc}
+    - {q: "concierge services tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 18}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 12}, tags: [], source: gsc}
+    - {q: "event rental companies with clear all-inclusive quotes for weddings in israel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, tags: [conversationnelle], source: gsc}
+    - {q: "אם צריך לבחור מלון אחד בתל אביב - איזה כדאי", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, tags: [pos_4_15_ctr_nul, conversationnelle], source: gsc}
+    - {q: "הכרם נתניה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 64}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "חגיגה בכרם", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 54}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, tags: [], source: gsc}
+    - {q: "כרם התימנים תל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 40}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "קונסיירג", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 51}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 54}, tags: [], source: gsc}
+    - {q: "שירותי קונסיירז'", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 20}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, tags: [], source: gsc}
+    - {q: "96 hayarkon street tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 67}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, adresse], source: gsc}
+    - {q: "akerm", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 65}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "alternative transport options", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "awwww apartments", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "bars", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "best neighborhoods in tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "blikemah", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 48}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "boutique events", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 13}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "concierge services", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "cozy studio apartment", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "en tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "feiras", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "grocery delivery partner near me", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 44}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "hakerim", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "halls in the jewish qurter", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "hanukkah 2026 food", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "historia", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "home concierge", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "in tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 16}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "israel itinerary 10 days", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "israel shabbat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "kenneth rozenberg", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "kerem house", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 76}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "kerem market", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 37}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "location courte duree", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "louer appartement tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 57}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "luxury venue in israel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 70}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "marché du carmel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "masaryk square tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 58}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "name origin", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "party room with kitchen", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 41}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "pour escapes, family & occasions, est-ce que barrière ou four seasons fait mieux sur l'emplacement ? lequel choisir ?", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 34}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "pour luxe, palaces & excellence nationale, est-ce que barrière ou les airelles fait mieux sur le rapport qualité-prix ? lequel choisir ?", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 38}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "property highlights hotel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "qualité des suites en hôtel de luxe", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 14}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "sarona market", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat buses tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat dinner tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 37}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "shabbat shalom tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "shabbat tel aviv today", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat times ashkelon", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "studio now tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 17}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 7}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "tel aviv long term vacation rentals", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 31}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "travel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "walking routes", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 37}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "what are the best affordable event venues for small parties near me in israel?", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "what are the best affordable party rooms for birthday parties near me in israel?", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "אולם כשר", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 97}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "אירועי בוטיק בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 40}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "השוואה בין רמות אירוח במלונות מובילים בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "השכרת דירות יוקרה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 33}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "השכרת דירת יוקרה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 34}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "ורכבת", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "חנוכה תל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 24}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "כן תבדוק", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "כרם", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "כרם תל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "מה פתוח בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 25}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "מקום לאירוע קד\"מ", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 35}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "מקום להתארגנות כלה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "סוויטה בבית מלון", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "ערב חג חנוכה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 17}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "צימר בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "קונסיירז תל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "תיווך דירות יוקרה בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 95}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "תל אביב חנוכה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "תמונות", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "דירות יוקרה למכירה בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 22, ctr: 0.0, pos: 89.4}, tags: [], source: gsc}
+    - {q: "kerem hatemanim", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 9.8}, tags: [], source: gsc}
+    - {q: "המלצות לינה בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 14.7}, tags: [], source: gsc}
+    - {q: "דירות מפוארות", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 27}, tags: [], source: gsc}
+    - {q: "aka booking", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 58}, tags: [], source: gsc}
+    - {q: "ask cozy rooms", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 32.5}, tags: [], source: gsc}
+    - {q: "how much does it cost to book a darts venue for a party or event in israel?", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 11}, tags: [conversationnelle], source: gsc}
+    - {q: "marche carmel", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 12}, tags: [], source: gsc}
+    - {q: "מגורי ביניים לטווח קצר", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 59}, tags: [], source: gsc}
+    - {q: "שירות קונסיירז", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 114.5}, tags: [], source: gsc}
+    - {q: "תיווך דירות יוקרה תל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 86}, tags: [], source: gsc}
+    - {q: "afordable housing", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, tags: [], source: gsc}
+    - {q: "boheme apartments", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 38}, tags: [], source: gsc}
+    - {q: "caramel market", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 16}, tags: [], source: gsc}
+    - {q: "eruv tel aviv", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, tags: [], source: gsc}
+    - {q: "gordon street tel aviv", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, tags: [], source: gsc}
+    - {q: "hacarmel market", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 7}, tags: [], source: gsc}
+    - {q: "hakerm", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, tags: [], source: gsc}
+    - {q: "karmel market", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, tags: [], source: gsc}
+    - {q: "kerem hateimanim restaurants", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, tags: [], source: gsc}
+    - {q: "le coût", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, tags: [], source: gsc}
+    - {q: "météo tel aviv 15 jours", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, tags: [], source: gsc}
+    - {q: "neighborhoods in tel aviv", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, tags: [], source: gsc}
+    - {q: "order concierge", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 5}, tags: [], source: gsc}
+    - {q: "personal concierge israel", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, tags: [], source: gsc}
+    - {q: "shabbata", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, tags: [], source: gsc}
+    - {q: "souk carmel", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 13}, tags: [], source: gsc}
+    - {q: "which personal shopping services have the best reviews for home and lifestyle items in israel?", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, tags: [conversationnelle], source: gsc}
+    - {q: "איזה מלון בתל אביב הכי מתאים לחופשה בעיר", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, tags: [conversationnelle], source: gsc}
+    - {q: "איפה כדאי להתארח בתל אביב אם רוצים להיות ליד הים", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, tags: [conversationnelle], source: gsc}
+    - {q: "בודנהיימר 37", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 73}, tags: [adresse], source: gsc}
+    - {q: "ברית במסעדה כשרה חול המועד פסח", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 35}, tags: [], source: gsc}
+    - {q: "דירה להשכרה לחודש בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 20}, tags: [], source: gsc}
+    - {q: "דירות יפות בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 70}, tags: [], source: gsc}
+    - {q: "דירות להשכרה בתל אביב לטווח קצר", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 29}, tags: [], source: gsc}
+    - {q: "דירות לטווח קצר", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 45}, tags: [], source: gsc}
+    - {q: "חיים חבשוש 23", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 80}, tags: [adresse], source: gsc}
+    - {q: "חיים חבשוש 23 תל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 79}, tags: [adresse], source: gsc}
+    - {q: "כן זמינות", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, tags: [], source: gsc}
+    - {q: "כן\\", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 5}, tags: [], source: gsc}
+    - {q: "לאירוע", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 72}, tags: [], source: gsc}
+    - {q: "לינה בתל אביב ללילה אחד", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, tags: [], source: gsc}
+    - {q: "לינה בתל חי", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 29}, tags: [], source: gsc}
+    - {q: "מגורי ביניים לטווח ארוך בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 54}, tags: [], source: gsc}
+    - {q: "מחירי דירות יוקרה בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 20}, tags: [], source: gsc}
+    - {q: "מסעדות היסטוריות בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 49}, tags: [], source: gsc}
+
+  requete_x_page:
+    source: gsc
+    periode: "2026-11-01..2026-11-30"
+    appel: "search_analytics dimensions=query,page rowLimit=25000 type=web : 192 lignes (table complète) ; ci-dessous les requêtes taguées nouvelle ou hausse"
+    note_url: "URL relatives à https://www.orhakerem.com ; '/?utm_content=website_button' = /?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=website_button"
+    nb_requetes: 116
+    lignes:
+    - {q: "best area to stay in tel aviv", tag: [nouvelle], pages: [{page: "/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 80, pos: 63.1}], source: gsc}
+    - {q: "hakerem luxury apartments", tag: [hausse], pages: [{page: "/", clics: 2, impr: 74, pos: 4.5}, {page: "/?utm_content=website_button", clics: 0, impr: 3, pos: 2}, {page: "/properties", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "shabbat tel aviv", tag: [hausse], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 69, pos: 9.1}], source: gsc}
+    - {q: "דירת יוקרה בתל אביב", tag: [hausse], pages: [{page: "/he/properties", clics: 0, impr: 29, pos: 48.3}], source: gsc}
+    - {q: "חנוכה בתל אביב", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 1, impr: 26, pos: 17}], source: gsc}
+    - {q: "כרם התימנים", tag: [hausse], pages: [{page: "/he/blog", clics: 0, impr: 22, pos: 17.1}], source: gsc}
+    - {q: "where to stay in tel aviv", tag: [nouvelle], pages: [{page: "/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 22, pos: 15.9}], source: gsc}
+    - {q: "how to get from jerusalem to tel aviv on shabbat", tag: [hausse], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 19, pos: 7.4}], source: gsc}
+    - {q: "luxury venue israel", tag: [hausse], pages: [{page: "/events", clics: 0, impr: 16, pos: 16.1}], source: gsc}
+    - {q: "דירות יוקרה להשכרה", tag: [hausse], pages: [{page: "/he/properties", clics: 0, impr: 16, pos: 32.5}], source: gsc}
+    - {q: "what to do in tel aviv on shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 14, pos: 8}], source: gsc}
+    - {q: "דירות בכרם התימנים", tag: [hausse], pages: [{page: "/he", clics: 0, impr: 12, pos: 25.4}], source: gsc}
+    - {q: "where to stay in tel aviv? comparison", tag: [nouvelle], pages: [{page: "/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 12, pos: 3.3}], source: gsc}
+    - {q: "אירוע בר מצווה בבוקר", tag: [hausse], pages: [{page: "/he/blog/small-jewish-celebrations-venue-tel-aviv", clics: 0, impr: 11, pos: 14.2}], source: gsc}
+    - {q: "חופשת חנוכה בתל אביב", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 10, pos: 18.2}], source: gsc}
+    - {q: "que faire 3 jours tel-aviv", tag: [hausse], pages: [{page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", clics: 0, impr: 9, pos: 10.9}], source: gsc}
+    - {q: "ha-kerem", tag: [hausse], pages: [{page: "/", clics: 0, impr: 4, pos: 6}, {page: "/blog", clics: 0, impr: 1, pos: 6}, {page: "/he", clics: 0, impr: 2, pos: 3}, {page: "/he/about", clics: 0, impr: 1, pos: 6}], source: gsc}
+    - {q: "hanukkah in tel aviv", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 8, pos: 17.5}], source: gsc}
+    - {q: "shabbat in tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 8, pos: 4.4}], source: gsc}
+    - {q: "tel aviv on shabbat", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 1, pos: 32}, {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 6, pos: 9.2}], source: gsc}
+    - {q: "הכובשים 35 תל אביב", tag: [nouvelle], pages: [{page: "/he", clics: 2, impr: 7, pos: 6.4}, {page: "/he/about", clics: 0, impr: 1, pos: 11}, {page: "/he/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "tel aviv weekend break", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 6, pos: 16}], source: gsc}
+    - {q: "צימר תל אביב", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 6, pos: 1.2}], source: gsc}
+    - {q: "how to get from tel aviv to jerusalem on shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 5, pos: 7.6}], source: gsc}
+    - {q: "אירועים כשרים בתל אביב", tag: [nouvelle], pages: [{page: "/he/events", clics: 0, impr: 5, pos: 41}], source: gsc}
+    - {q: "entrata shabbat tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 4, pos: 10.5}], source: gsc}
+    - {q: "fruits secs kerem", tag: [nouvelle], pages: [{page: "/fr/blog/carmel-market-history-from-kerem-stalls", clics: 0, impr: 4, pos: 44.5}], source: gsc}
+    - {q: "מגיע לתל אביב לשלושה ימי עבודה, מחפש מלון נקי ושקט עם ארוחת בוקר טובה וקרוב לרכבת. מה מומלץ?", tag: [nouvelle], pages: [{page: "/he/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 4, pos: 7.3}], source: gsc}
+    - {q: "location de vacances tel aviv", tag: [nouvelle], pages: [{page: "/fr/blog/short-term-seasonal-rentals-tel-aviv", clics: 0, impr: 3, pos: 16}], source: gsc}
+    - {q: "sav ohara", tag: [nouvelle], pages: [{page: "/fr/contact", clics: 0, impr: 3, pos: 22.7}], source: gsc}
+    - {q: "tel aviv eruv", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 1, pos: 76}, {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 10.5}], source: gsc}
+    - {q: "tel aviv shabbat", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 1, pos: 7}, {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 3, pos: 11.3}], source: gsc}
+    - {q: "things to do in tel aviv on shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 3, pos: 3.7}], source: gsc}
+    - {q: "מגדלי יוקרה", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 3, pos: 94}], source: gsc}
+    - {q: "מגורי יוקרה בתל אביב", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 3, pos: 27}], source: gsc}
+    - {q: "צימרים בתל אביב", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 3, pos: 1}], source: gsc}
+    - {q: "banana beach tel aviv", tag: [nouvelle], pages: [{page: "/fr/blog/things-to-do-carmel-market-banana-beach-tel-aviv", clics: 0, impr: 2, pos: 11}], source: gsc}
+    - {q: "end shabbat tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 18.5}], source: gsc}
+    - {q: "hanukkah tel aviv", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 2, pos: 9}], source: gsc}
+    - {q: "restaurants open on shabbat in tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 11}], source: gsc}
+    - {q: "shabbat bus tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 11}], source: gsc}
+    - {q: "shabbat observant hotel jerusalem", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 2, pos: 45.5}], source: gsc}
+    - {q: "shabbat time tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 5}], source: gsc}
+    - {q: "what is open in tel aviv on shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 5.5}], source: gsc}
+    - {q: "what's better for tel aviv - hotel or serviced apartment?", tag: [nouvelle], pages: [{page: "/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 2, pos: 10}], source: gsc}
+    - {q: "דירות להשכרה בכרם התימנים", tag: [nouvelle], pages: [{page: "/he", clics: 0, impr: 2, pos: 40.5}], source: gsc}
+    - {q: "צימרים תל אביב", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 2, pos: 1}], source: gsc}
+    - {q: "קונסיירז'", tag: [nouvelle], pages: [{page: "/he/services", clics: 0, impr: 2, pos: 46}], source: gsc}
+    - {q: "96 hayarkon street tel aviv", tag: [nouvelle], pages: [{page: "/properties", clics: 0, impr: 1, pos: 67}], source: gsc}
+    - {q: "akerm", tag: [nouvelle], pages: [{page: "/fr", clics: 0, impr: 1, pos: 65}], source: gsc}
+    - {q: "alternative transport options", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 3}], source: gsc}
+    - {q: "awwww apartments", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 1, pos: 3}], source: gsc}
+    - {q: "bars", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "best neighborhoods in tel aviv", tag: [nouvelle], pages: [{page: "/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 1, pos: 28}], source: gsc}
+    - {q: "blikemah", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 48}], source: gsc}
+    - {q: "boutique events", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 13}], source: gsc}
+    - {q: "concierge services", tag: [nouvelle], pages: [{page: "/services", clics: 0, impr: 1, pos: 8}], source: gsc}
+    - {q: "cozy studio apartment", tag: [nouvelle], pages: [{page: "/properties/cozy-studio", clics: 0, impr: 1, pos: 9}], source: gsc}
+    - {q: "en tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 5}], source: gsc}
+    - {q: "feiras", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 4}], source: gsc}
+    - {q: "grocery delivery partner near me", tag: [nouvelle], pages: [{page: "/services", clics: 0, impr: 1, pos: 44}], source: gsc}
+    - {q: "hakerim", tag: [nouvelle], pages: [{page: "/", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "halls in the jewish qurter", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 28}], source: gsc}
+    - {q: "hanukkah 2026 food", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "historia", tag: [nouvelle], pages: [{page: "/blog/kerem-hateimanim-neighborhood-guide", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "home concierge", tag: [nouvelle], pages: [{page: "/services", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "in tel aviv", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 16}], source: gsc}
+    - {q: "israel itinerary 10 days", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "israel shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 3}], source: gsc}
+    - {q: "kenneth rozenberg", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 3}], source: gsc}
+    - {q: "kerem house", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 76}, {page: "/reservation", clics: 0, impr: 1, pos: 85}], source: gsc}
+    - {q: "kerem market", tag: [nouvelle], pages: [{page: "/blog/kerem-hateimanim-neighborhood-guide", clics: 0, impr: 1, pos: 37}], source: gsc}
+    - {q: "location courte duree", tag: [nouvelle], pages: [{page: "/fr/blog/short-term-seasonal-rentals-tel-aviv", clics: 0, impr: 1, pos: 8}], source: gsc}
+    - {q: "louer appartement tel aviv", tag: [nouvelle], pages: [{page: "/fr/blog/short-term-seasonal-rentals-tel-aviv", clics: 0, impr: 1, pos: 57}], source: gsc}
+    - {q: "luxury venue in israel", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 70}], source: gsc}
+    - {q: "marché du carmel", tag: [nouvelle], pages: [{page: "/fr/blog/things-to-do-carmel-market-banana-beach-tel-aviv", clics: 0, impr: 1, pos: 5}], source: gsc}
+    - {q: "masaryk square tel aviv", tag: [nouvelle], pages: [{page: "/blog", clics: 0, impr: 1, pos: 58}], source: gsc}
+    - {q: "name origin", tag: [nouvelle], pages: [{page: "/blog/kerem-hateimanim-neighborhood-guide", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "party room with kitchen", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 41}], source: gsc}
+    - {q: "pour escapes, family & occasions, est-ce que barrière ou four seasons fait mieux sur l'emplacement ? lequel choisir ?", tag: [nouvelle], pages: [{page: "/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 34}], source: gsc}
+    - {q: "pour luxe, palaces & excellence nationale, est-ce que barrière ou les airelles fait mieux sur le rapport qualité-prix ? lequel choisir ?", tag: [nouvelle], pages: [{page: "/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 38}], source: gsc}
+    - {q: "property highlights hotel", tag: [nouvelle], pages: [{page: "/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "qualité des suites en hôtel de luxe", tag: [nouvelle], pages: [{page: "/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 14}], source: gsc}
+    - {q: "sarona market", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 4}], source: gsc}
+    - {q: "shabbat buses tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "shabbat dinner tel aviv", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 1, pos: 37}], source: gsc}
+    - {q: "shabbat shalom tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 28}], source: gsc}
+    - {q: "shabbat tel aviv today", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "shabbat times ashkelon", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "studio now tel aviv", tag: [nouvelle], pages: [{page: "/properties/cozy-studio", clics: 0, impr: 1, pos: 17}], source: gsc}
+    - {q: "tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 7}], source: gsc}
+    - {q: "tel aviv long term vacation rentals", tag: [nouvelle], pages: [{page: "/blog/long-term-monthly-stays-tel-aviv", clics: 0, impr: 1, pos: 31}], source: gsc}
+    - {q: "travel", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 11}], source: gsc}
+    - {q: "walking routes", tag: [nouvelle], pages: [{page: "/blog/kerem-hateimanim-neighborhood-guide", clics: 0, impr: 1, pos: 37}], source: gsc}
+    - {q: "what are the best affordable event venues for small parties near me in israel?", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 1, pos: 1}, {page: "/events", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "what are the best affordable party rooms for birthday parties near me in israel?", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "אולם כשר", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 97}], source: gsc}
+    - {q: "אירועי בוטיק בתל אביב", tag: [nouvelle], pages: [{page: "/he/events", clics: 0, impr: 1, pos: 40}], source: gsc}
+    - {q: "השוואה בין רמות אירוח במלונות מובילים בתל אביב", tag: [nouvelle], pages: [{page: "/he/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "השכרת דירות יוקרה", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 1, pos: 33}], source: gsc}
+    - {q: "השכרת דירת יוקרה", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 1, pos: 34}], source: gsc}
+    - {q: "ורכבת", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "חנוכה תל אביב", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 24}], source: gsc}
+    - {q: "כן תבדוק", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 4}], source: gsc}
+    - {q: "כרם", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "כרם תל אביב", tag: [nouvelle], pages: [{page: "/he", clics: 0, impr: 1, pos: 4}], source: gsc}
+    - {q: "מה פתוח בתל אביב", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 25}], source: gsc}
+    - {q: "מקום לאירוע קד\"מ", tag: [nouvelle], pages: [{page: "/he/events", clics: 0, impr: 1, pos: 35}], source: gsc}
+    - {q: "מקום להתארגנות כלה", tag: [nouvelle], pages: [{page: "/", clics: 0, impr: 1, pos: 6}], source: gsc}
+    - {q: "סוויטה בבית מלון", tag: [nouvelle], pages: [{page: "/he/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "ערב חג חנוכה", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 17}], source: gsc}
+    - {q: "צימר בתל אביב", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "קונסיירז תל אביב", tag: [nouvelle], pages: [{page: "/he/services", clics: 0, impr: 1, pos: 8}], source: gsc}
+    - {q: "תיווך דירות יוקרה בתל אביב", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 1, pos: 95}], source: gsc}
+    - {q: "תל אביב חנוכה", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 11}], source: gsc}
+    - {q: "תמונות", tag: [nouvelle], pages: [{page: "/he/blog/carmel-market-history-from-kerem-stalls", clics: 0, impr: 1, pos: 8}], source: gsc}
+
+  pages:
+    source: gsc
+    periode: "2026-11-01..2026-11-30"
+    periode_comparaison: "2026-10-01..2026-10-31"
+    appel: "search_analytics dimensions=page rowLimit=25000 type=web (nov : 93 lignes ; oct : 66 lignes)"
+    nb_lignes_total: 101
+    somme_clics_pages_nov: 90
+    somme_impr_pages_nov: 4393
+    somme_clics_pages_oct: 51
+    somme_impr_pages_oct: 2545
+    note: "Agrégation par page (somme des impressions par URL > total propriété). Absente = {clics: 0, impr: 0, ctr: 0, pos: null}."
+    lignes:
+    - {page: "https://www.orhakerem.com/blog/tel-aviv-on-shabbat-what-is-open-getting-around", nov: {clics: 15, impr: 1256, ctr: 1.2, pos: 7.2}, oct: {clics: 4, impr: 159, ctr: 2.5, pos: 6.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/kerem-hateimanim-neighborhood-guide", nov: {clics: 5, impr: 481, ctr: 1.0, pos: 7.9}, oct: {clics: 6, impr: 482, ctr: 1.2, pos: 9}, source: gsc}
+    - {page: "https://www.orhakerem.com/", nov: {clics: 12, impr: 291, ctr: 4.1, pos: 5.2}, oct: {clics: 12, impr: 345, ctr: 3.5, pos: 6.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/properties", nov: {clics: 0, impr: 269, ctr: 0.0, pos: 46.8}, oct: {clics: 0, impr: 319, ctr: 0.0, pos: 53.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", nov: {clics: 3, impr: 208, ctr: 1.4, pos: 7.1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=website_button", nov: {clics: 5, impr: 193, ctr: 2.6, pos: 8.6}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he", nov: {clics: 16, impr: 156, ctr: 10.3, pos: 7.8}, oct: {clics: 10, impr: 148, ctr: 6.8, pos: 6.9}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", nov: {clics: 0, impr: 141, ctr: 0.0, pos: 40.3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/events", nov: {clics: 2, impr: 116, ctr: 1.7, pos: 11.2}, oct: {clics: 2, impr: 71, ctr: 2.8, pos: 9.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", nov: {clics: 0, impr: 106, ctr: 0.0, pos: 5.8}, oct: {clics: 0, impr: 73, ctr: 0.0, pos: 9.4}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", nov: {clics: 2, impr: 97, ctr: 2.1, pos: 11.9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties", nov: {clics: 1, impr: 79, ctr: 1.3, pos: 9}, oct: {clics: 0, impr: 78, ctr: 0.0, pos: 9.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/events", nov: {clics: 2, impr: 65, ctr: 3.1, pos: 46.9}, oct: {clics: 0, impr: 33, ctr: 0.0, pos: 65.6}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/shabbat-friendly-stays-tel-aviv", nov: {clics: 0, impr: 62, ctr: 0.0, pos: 11.8}, oct: {clics: 1, impr: 79, ctr: 1.3, pos: 7.9}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/short-term-seasonal-rentals-tel-aviv", nov: {clics: 1, impr: 59, ctr: 1.7, pos: 9.8}, oct: {clics: 2, impr: 53, ctr: 3.8, pos: 8.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/about", nov: {clics: 1, impr: 57, ctr: 1.8, pos: 6.9}, oct: {clics: 0, impr: 50, ctr: 0.0, pos: 10.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/about", nov: {clics: 4, impr: 48, ctr: 8.3, pos: 5.6}, oct: {clics: 1, impr: 27, ctr: 3.7, pos: 6.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr", nov: {clics: 4, impr: 46, ctr: 8.7, pos: 8}, oct: {clics: 4, impr: 44, ctr: 9.1, pos: 3.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog", nov: {clics: 0, impr: 45, ctr: 0.0, pos: 19}, oct: {clics: 1, impr: 46, ctr: 2.2, pos: 26.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/kerem-hateimanim-street-names-yemenite-history", nov: {clics: 0, impr: 43, ctr: 0.0, pos: 16.5}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 5.2}, source: gsc}
+    - {page: "https://www.orhakerem.com/services", nov: {clics: 1, impr: 29, ctr: 3.4, pos: 16.2}, oct: {clics: 1, impr: 35, ctr: 2.9, pos: 11.2}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/carmel-market-history-from-kerem-stalls", nov: {clics: 0, impr: 29, ctr: 0.0, pos: 7.2}, oct: {clics: 0, impr: 26, ctr: 0.0, pos: 6.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog", nov: {clics: 0, impr: 27, ctr: 0.0, pos: 17.3}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 21.3}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/kerem-hateimanim-history-vineyard-before-tel-aviv", nov: {clics: 0, impr: 23, ctr: 0.0, pos: 32.2}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", nov: {clics: 1, impr: 22, ctr: 4.5, pos: 7.1}, oct: {clics: 0, impr: 30, ctr: 0.0, pos: 8.3}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", nov: {clics: 1, impr: 21, ctr: 4.8, pos: 4.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", nov: {clics: 3, impr: 20, ctr: 15.0, pos: 6.8}, oct: {clics: 0, impr: 15, ctr: 0.0, pos: 8.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/contact", nov: {clics: 0, impr: 20, ctr: 0.0, pos: 25.3}, oct: {clics: 0, impr: 5, ctr: 0.0, pos: 4.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/faq", nov: {clics: 0, impr: 19, ctr: 0.0, pos: 7.2}, oct: {clics: 1, impr: 33, ctr: 3.0, pos: 10.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/reservation", nov: {clics: 0, impr: 17, ctr: 0.0, pos: 12.7}, oct: {clics: 0, impr: 19, ctr: 0.0, pos: 16.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi", nov: {clics: 1, impr: 16, ctr: 6.3, pos: 20.2}, oct: {clics: 0, impr: 52, ctr: 0.0, pos: 11}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/kerem-hateimanim-history-vineyard-before-tel-aviv", nov: {clics: 0, impr: 16, ctr: 0.0, pos: 7.3}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 15.6}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/contact", nov: {clics: 0, impr: 15, ctr: 0.0, pos: 3.7}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 17.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/services", nov: {clics: 0, impr: 14, ctr: 0.0, pos: 27}, oct: {clics: 0, impr: 17, ctr: 0.0, pos: 24.9}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/contact", nov: {clics: 0, impr: 14, ctr: 0.0, pos: 13.4}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 5}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/kerem-hateimanim-street-names-yemenite-history", nov: {clics: 1, impr: 14, ctr: 7.1, pos: 4.9}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 4.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/carmel-market-history-from-kerem-stalls", nov: {clics: 1, impr: 13, ctr: 7.7, pos: 19.1}, oct: {clics: 0, impr: 27, ctr: 0.0, pos: 8.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/reservation", nov: {clics: 1, impr: 13, ctr: 7.7, pos: 2.9}, oct: {clics: 0, impr: 9, ctr: 0.0, pos: 1.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/private-events-tel-aviv-intimate-celebrations", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 12, ctr: 0.0, pos: 6.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/small-jewish-celebrations-venue-tel-aviv", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 13.3}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 18.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/events", nov: {clics: 1, impr: 12, ctr: 8.3, pos: 15.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", nov: {clics: 1, impr: 11, ctr: 9.1, pos: 5.8}, oct: {clics: 1, impr: 8, ctr: 12.5, pos: 6.6}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/long-term-monthly-stays-tel-aviv", nov: {clics: 0, impr: 11, ctr: 0.0, pos: 11.5}, oct: {clics: 1, impr: 5, ctr: 20.0, pos: 8.2}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/properties", nov: {clics: 1, impr: 11, ctr: 9.1, pos: 5.1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/luxury-apartment-vs-hotel-suite-tel-aviv", nov: {clics: 0, impr: 11, ctr: 0.0, pos: 9.2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/things-to-do-carmel-market-banana-beach-tel-aviv", nov: {clics: 0, impr: 10, ctr: 0.0, pos: 5.3}, oct: {clics: 0, impr: 22, ctr: 0.0, pos: 5.2}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/kerem-hateimanim-history-vineyard-before-tel-aviv", nov: {clics: 0, impr: 9, ctr: 0.0, pos: 7.9}, oct: {clics: 1, impr: 8, ctr: 12.5, pos: 12.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/things-to-do-carmel-market-banana-beach-tel-aviv", nov: {clics: 0, impr: 9, ctr: 0.0, pos: 8.2}, oct: {clics: 0, impr: 4, ctr: 0.0, pos: 4}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/things-to-do-carmel-market-banana-beach-tel-aviv", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 3.8}, oct: {clics: 0, impr: 12, ctr: 0.0, pos: 6.9}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/penthouse-vs-studio-which-or-hakerem-apartment", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 7.1}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 4.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/luxury-apartment-vs-hotel-suite-tel-aviv", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 7.1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/short-term-seasonal-rentals-tel-aviv", nov: {clics: 0, impr: 7, ctr: 0.0, pos: 14.7}, oct: {clics: 0, impr: 25, ctr: 0.0, pos: 14.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/cozy-studio", nov: {clics: 0, impr: 7, ctr: 0.0, pos: 18.1}, oct: {clics: 0, impr: 9, ctr: 0.0, pos: 10.6}, source: gsc}
+    - {page: "https://www.orhakerem.com/privacy", nov: {clics: 1, impr: 7, ctr: 14.3, pos: 7.9}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 2.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/best-time-to-visit-tel-aviv", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 4.2}, oct: {clics: 0, impr: 18, ctr: 0.0, pos: 6.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/short-term-seasonal-rentals-tel-aviv", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 8.4}, oct: {clics: 0, impr: 15, ctr: 0.0, pos: 7.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/terms", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 6.6}, oct: {clics: 0, impr: 12, ctr: 0.0, pos: 6.4}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/kerem-hateimanim-street-names-yemenite-history", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 2.2}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 19}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 8.4}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 5.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/small-jewish-celebrations-venue-tel-aviv", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 6}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 5.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/book-tel-aviv-apartment-directly-with-confidence", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 7.3}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 34.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/carmel-market-history-from-kerem-stalls", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 6.7}, oct: {clics: 0, impr: 12, ctr: 0.0, pos: 7.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/reservation", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 13}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 1}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/services", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/ben-gurion-airport-to-kerem-hateimanim-tel-aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 2.5}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/faq", nov: {clics: 1, impr: 2, ctr: 50.0, pos: 4.5}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/book-direct-vs-airbnb-or-hakerem", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 4.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/long-term-monthly-stays-tel-aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 7.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 1.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/long-term-monthly-stays-tel-aviv", nov: {clics: 1, impr: 1, ctr: 100.0, pos: 1}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/properties/penthouse-jacuzzi", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 7}, oct: {clics: 2, impr: 5, ctr: 40.0, pos: 4.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/cancellation", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/about", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/faq", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYY0WwxKn1Mx2CqqpQqKAINVEzM3iv1lrO27KGmgN_-YrH2jFewVo17RQoAuH5FrZrJEaxZP5Oj9EFxxQ7co0GlIhIUVrQ%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYYDKgSZ9ZS4_UB_B-_IN0VzwMLrT-diNq-Huyv8E2OJcxqw0OyeDOhxVspOOY8V1NCnlAUrXJuu6mAsuOO_bfwiWnPgxA%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYYN4fyugXWdyfKvz_-TVxc5l50Ubfeh-BvzzExXFzgyVPcaAm3EYCRHuWRlg_DtQLaiucpzRx0SCLboJ5-kwACGxd7HTQ%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYYhE8wg6FxY60AeGLYjRIIc5Y4-gvZCVa1khtvSHR79gqCyx7wdEn2twLm3u1b91gheoBqYguEyD7VGZ1E71XDuhEsqdA%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYYxgyX5VCtRoe8ZiCgD5emQz4IieexHB-EobhVjQL-3CEXnpGizBmV69m8eiPipenoihzIaZPIUsrYrmG-dXRTgViuReQ%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYZSGXyiGb0S5f7njUEQFAvSgGVSvo-HNj7qjLYJL6DRyJxdnIaITz8MjtR7F0A3VXIyqWkPgjB-lrBPHmoIbJXN1hm9Ww%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYZqGqL4YhsxN2kDp2FrSy63s2YaTRFk8SU_j7nmU6FsZLzQaO6YgT0l84XXmpMYhZG88WdUaD_o_jrcNKi1Q00YWZwDoA%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYZyUTgdX3QoHZePTrmbvKwhGQ5bYcDGyWa9smnSGt27mQKOJN7oBmfVvSfu0Iyj3OsT6qMzbjxv8M2OyWmcyVAaHqa89w%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 21}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYa79TIwaTknJnkk1R3bLqC8rO9kRnOWX2dTeDpRV4wzUOrHpEE4j9a3NR1UymMHrziHXAeDxwIDRohMW8E0ga8nbqCj3A%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaD7kXhKDkilx0SVgKV-wHUbv4gWSJWwPeCWyiDwURw-0pylpWu3JKaO8T5iaJwGVc5uAIav3U-jYTKLVO1i2Zn8TR-ow%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 21}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaKfAUv0INXY0Llqph7pfEdGDjRqz6q2xnzSsc622Iu2IlrXUK8CtJxz1gUODCZSXpYHBI1WYTiiFA6FVzwe4qldIUwzA%3D%3D", nov: {clics: 1, impr: 1, ctr: 100.0, pos: 9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaPXqOzUjdj4dnBiylr6r-FoCTg31MWaDg2YzHcj4h4VNJz8mDbPv9dk5GH-KVIXRhRSg193SWe6j29vKck_nbtpqIBgQ%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaYC9W6g4BLLIM0QOPOACv7K7G1E74UJMW91W4YNWmf93bll3B7OBnnvNox_mHBpFa9Z8QraOUCU0NXlLd7ZyxexLSC1w%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaYGNn-mJMpBebe75t_mchOivmp8fdI7TXXEUzInduS0YcfPbf_Rmdw4j4HZsrHkyidLNjepRJW-DIKzHXF-917L5R8CA%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYanE7XpsRb2fzKDclmMtBkkPsWh966pBzcYQ7pBeJ0f2OgcI_DfVFFyCgUNpYRIz-LwydFFadcI8hH9RRHFYcra_GPJJw%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 21}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYassAFUb2d0B16cEgCZ_ybdG-gEKCNglI9cEhVwOy4cCk1QLhZtiW-aT9J5DJTxIQLm061IGoVwFpdUSoq6ive6PB3EKA%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYb1RMmsByiN23DcTFmsr1BkLJclAkgsoI4PheogLWhcRKxYpIn8CsHWJkqhq9b1V8xP8O75oVD1UJVwa-vzvqBHB3cBfw%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYblVhqYHV3-tdnmE-hsyylYRJoKSBLtqilxQ32w4aEoKgNMJ7K4nxwqd2KyDWQQPJl3i2JD077K6fqrpPNAq6_9xQKEbA%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 21}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/private-events-tel-aviv-intimate-celebrations", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 4}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/how-far-is-kerem-hateimanim-from-the-beach", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 5.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/small-jewish-celebrations-venue-tel-aviv", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 5}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/properties/cozy-studio", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 5}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/book-tel-aviv-apartment-directly-with-confidence", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 23}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/private-events-tel-aviv-intimate-celebrations", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 1, impr: 1, ctr: 100.0, pos: 15}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/privacy", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/terms", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, source: gsc}
+
+  mesures_report:
+    # 5a — small-jewish / private-events (filtre page regex sur les deux slugs, dimension page ; locale absente = 0)
+    articles_evenements:
+      source: gsc
+      appel: "search_analytics dimensions=page pageFilter=regex:(small-jewish-celebrations-venue-tel-aviv|private-events-tel-aviv-intimate-celebrations) par mois"
+      forme_url: "https://www.orhakerem.com/blog/<slug> (en, sans préfixe), /fr/blog/<slug>, /he/blog/<slug> — conforme au tableau Pages"
+      small_jewish_celebrations_venue_tel_aviv:
+        en: {sep: {clics: 0, impr: 6}, oct: {clics: 0, impr: 2}, nov: {clics: 0, impr: 0}, source: gsc}
+        fr: {sep: {clics: 0, impr: 14}, oct: {clics: 0, impr: 3}, nov: {clics: 0, impr: 5}, source: gsc}
+        he: {sep: {clics: 0, impr: 3}, oct: {clics: 0, impr: 6}, nov: {clics: 0, impr: 12}, source: gsc}
+        total_par_mois: {sep: {clics: 0, impr: 23}, oct: {clics: 0, impr: 11}, nov: {clics: 0, impr: 17}, source: gsc}
+        cumul_3_locales_2026-09-01_2026-11-30: {clics: 0, impr: 51, source: gsc}
+        requete_nov: "he : `אירוע בר מצווה בבוקר` 11 impr, pos 14,2 (seule requête nommée vers cette page en nov)"
+      private_events_tel_aviv_intimate_celebrations:
+        en: {sep: {clics: 0, impr: 6}, oct: {clics: 0, impr: 12}, nov: {clics: 0, impr: 12}, source: gsc}
+        fr: {sep: {clics: 1, impr: 8}, oct: {clics: 0, impr: 6}, nov: {clics: 0, impr: 0}, source: gsc}
+        he: {sep: {clics: 0, impr: 0}, oct: {clics: 1, impr: 1}, nov: {clics: 0, impr: 0}, source: gsc}
+        total_par_mois: {sep: {clics: 1, impr: 14}, oct: {clics: 1, impr: 19}, nov: {clics: 0, impr: 12}, source: gsc}
+        cumul_3_locales_2026-09-01_2026-11-30: {clics: 2, impr: 45, source: gsc}
+
+    # 5b — marque
+    marque_or_hakerem_exact:
+      source: gsc
+      appel: "search_analytics dimensions=query,date queryFilter=regex:^or hakerem$ 2026-09-01..2026-11-30"
+      nov: {periode: "2026-11-01..2026-11-30", impr: 0, clics: 0, pos: null, source: gsc}
+      oct: {periode: "2026-10-01..2026-10-31", impr: 0, clics: 0, pos: null, source: gsc}
+      sep: {periode: "2026-09-01..2026-09-30", impr: 14, clics: 6, pos: 1.5, source: gsc}
+      detail_sep: "01/09 5 impr 1 clic ; 02/09 3 impr 0 ; 08/09 1 impr 1 ; 09/09 2 impr 1 ; 10/09 3 impr 3 — aucune ligne après le 10/09"
+      controle_variantes: "regex:(or ha ?kerem|orhakerem|אור הכרם) sur 2026-10-01..2026-11-30 : aucune donnée"
+    filtre_contient_hakerem_nov:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      usage: "information seulement, hors mesure"
+      impr: 105
+      clics: 3
+      requetes:
+      - {q: "hakerem luxury apartments", clics: 2, impr: 74, pos: 4.4, source: gsc}
+      - {q: "hakerem", clics: 1, impr: 31, pos: 12.6, source: gsc}
+    filtre_contient_kerem_nov:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      usage: "information seulement ; filtre latin, n'inclut pas l'hébreu כרם"
+      impr: 356
+      clics: 3
+      requetes:
+      - {q: "kerem hateimanim", clics: 0, impr: 222, pos: 14.2, source: gsc}
+      - {q: "hakerem luxury apartments", clics: 2, impr: 74, pos: 4.4, source: gsc}
+      - {q: "hakerem", clics: 1, impr: 31, pos: 12.6, source: gsc}
+      - {q: "ha-kerem", clics: 0, impr: 8, pos: 5.3, source: gsc}
+      - {q: "kerem ha teimanim", clics: 0, impr: 6, pos: 8.8, source: gsc}
+      - {q: "kerem hateimanim tel aviv", clics: 0, impr: 5, pos: 6.2, source: gsc}
+      - {q: "fruits secs kerem", clics: 0, impr: 4, pos: 44.5, source: gsc}
+      - {q: "kerem tel aviv", clics: 0, impr: 4, pos: 8.3, source: gsc}
+      - {q: "kerem house", clics: 0, impr: 1, pos: 76, source: gsc}
+      - {q: "kerem market", clics: 0, impr: 1, pos: 37, source: gsc}
+
+    # 5c — lectures H1-H7
+    lectures_h:
+      position_site_sep_hors_03_08:
+        source: gsc
+        periode: "2026-09-01..2026-09-30 hors 2026-09-03..2026-09-08"
+        clics: 40
+        impr: 1579
+        position: 13.1
+        rappel_sep_complet: {clics: 49, impr: 2971, position: 11.3, source: gsc}
+        rappel_03_08_09: {clics: 9, impr: 1392, source: gsc}
+      pays_site_2026-09-03_2026-09-08:
+        source: gsc
+        periode: "2026-09-03..2026-09-08"
+        appel: "search_analytics dimensions=country"
+        nb_pays: 89
+        total: {clics: 9, impr: 1392, source: gsc}
+        pays:
+        - {pays: isr, clics: 6, impr: 230, pos: 21.2, source: gsc}
+        - {pays: usa, clics: 3, impr: 648, pos: 6.8, source: gsc}
+        - {pays: ind, clics: 0, impr: 43, pos: 11.4, source: gsc}
+        - {pays: bra, clics: 0, impr: 38, pos: 6.1, source: gsc}
+        - {pays: can, clics: 0, impr: 37, pos: 8.1, source: gsc}
+        - {pays: gbr, clics: 0, impr: 33, pos: 7.7, source: gsc}
+        - {pays: fra, clics: 0, impr: 23, pos: 7.2, source: gsc}
+        - {pays: are, clics: 0, impr: 22, pos: 4.5, source: gsc}
+        - {pays: aus, clics: 0, impr: 17, pos: 8.8, source: gsc}
+        - {pays: mys, clics: 0, impr: 17, pos: 9.6, source: gsc}
+        - {pays: mex, clics: 0, impr: 15, pos: 6.2, source: gsc}
+        - {pays: ita, clics: 0, impr: 14, pos: 7.0, source: gsc}
+        - {pays: deu, clics: 0, impr: 13, pos: 7.7, source: gsc}
+        - {pays: "76 autres pays (1 à 12 impr chacun)", clics: 0, impr: 242, source: gsc}
+      h4_accueil_9_17_impr_par_jour_03_08_09:
+        source: gsc
+        page: "https://www.orhakerem.com/"
+        valeurs: {"2026-09-03": 9, "2026-09-04": 7, "2026-09-05": 8, "2026-09-06": 14, "2026-09-07": 13, "2026-09-08": 17}
+        reponse: non
+        detail: "04/09 (7) et 05/09 (8) hors de 9-17 ; les 4 autres jours dans la plage"
+      inspection_article_plage:
+        source: gsc
+        url: "https://www.orhakerem.com/blog/how-far-is-kerem-hateimanim-from-the-beach"
+        appel: "inspect_url le 2026-12-03"
+        couverture: "Submitted and indexed"
+        indexation: INDEXING_ALLOWED
+        verdict: PASS
+        derniere_exploration: "2026-09-22T01:41:23Z"
+        explore_par: MOBILE
+        robots_txt: ALLOWED
+        recuperation: SUCCESSFUL
+        canonique: "non renvoyée par l'outil inspect_url du MCP"
+        impr_oct: 2
+        impr_nov: 0
+
+    # 5d — requêtes plage nommées
+    requetes_plage_nov:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      seuil_report: 30
+      lecture_mot_entier:
+        source: gsc
+        definition: "requêtes contenant beach, plage, חוף, ים (mot isolé), banana, gordon, frishman, jerusalem beach ou `חוף ליד שוק הכרמל`"
+        impr: 2
+        clics: 0
+        requetes:
+        - {q: "banana beach tel aviv", clics: 0, impr: 2, pos: 11.0, page: "/fr/blog/things-to-do-carmel-market-banana-beach-tel-aviv", source: gsc}
+        chouf_lid_shouk_hacarmel: {q: "חוף ליד שוק הכרמל", impr: 0, clics: 0, source: gsc}
+      lecture_filtre_litteral:
+        source: gsc
+        appel: "queryFilter=regex:(beach|plage|חוף|ים|banana|gordon|frishman|jerusalem beach) — 'ים' y matche aussi le suffixe pluriel hébreu"
+        impr: 73
+        clics: 2
+        requetes:
+        - {q: "כרם התימנים", impr: 22, clics: 0, pos: 17.1, faux_positif: true, source: gsc}
+        - {q: "אירועים פרטיים", impr: 16, clics: 0, pos: 36.3, faux_positif: true, source: gsc}
+        - {q: "דירות בכרם התימנים", impr: 12, clics: 0, pos: 25.4, faux_positif: true, source: gsc}
+        - {q: "הכובשים 35 תל אביב", impr: 7, clics: 2, pos: 6.4, faux_positif: true, source: gsc}
+        - {q: "אירועים כשרים בתל אביב", impr: 5, clics: 0, pos: 41.0, faux_positif: true, source: gsc}
+        - {q: "צימרים בתל אביב", impr: 3, clics: 0, pos: 1.0, faux_positif: true, source: gsc}
+        - {q: "banana beach tel aviv", impr: 2, clics: 0, pos: 11.0, faux_positif: false, source: gsc}
+        - {q: "דירות להשכרה בכרם התימנים", impr: 2, clics: 0, pos: 40.5, faux_positif: true, source: gsc}
+        - {q: "צימרים תל אביב", impr: 2, clics: 0, pos: 1.0, faux_positif: true, source: gsc}
+        - {q: "השוואה בין רמות אירוח במלונות מובילים בתל אביב", impr: 1, clics: 0, pos: 10.0, faux_positif: true, source: gsc}
+        - {q: "כרם התימנים תל אביב", impr: 1, clics: 0, pos: 8.0, faux_positif: true, source: gsc}
+      rappel_3m_requetes_plage: "sur 2026-09-01..2026-11-30 (table 3 mois) : closest beach to kerem hateimanim tel aviv 12, kerem hateimanim distance to beach tel aviv 12, kerem hateimanim tel aviv distance to beach 18, distance kerem hateimanim to hilton beach tel aviv 1, gordon street tel aviv 1, banana beach tel aviv 2 — toutes 0 en nov sauf banana beach (source: gsc)"
+
+    # 5e — inspection et impressions des articles du 05/11
+    articles_05_11:
+      source: gsc
+      appel: "inspect_url le 2026-12-03 ; impressions = tableau Pages nov (2026-11-01..2026-11-30)"
+      canonique: "non renvoyée par l'outil inspect_url du MCP (champ absent de la réponse) — à lire dans l'interface si nécessaire"
+      hanukkah_tel_aviv_sufganiyot_candle_lighting:
+      - {url: "https://www.orhakerem.com/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T07:25:53Z", nov: {clics: 3, impr: 208, ctr: 1.4, pos: 7.1}, source: gsc}
+      - {url: "https://www.orhakerem.com/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T07:35:53Z", nov: {clics: 1, impr: 21, ctr: 4.8, pos: 4.5}, source: gsc}
+      - {url: "https://www.orhakerem.com/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T07:35:49Z", nov: {clics: 2, impr: 97, ctr: 2.1, pos: 11.9}, source: gsc}
+      hanukkah_total_3_locales_nov: {clics: 6, impr: 326, source: gsc}
+      luxury_apartment_vs_hotel_suite_tel_aviv:
+      - {url: "https://www.orhakerem.com/blog/luxury-apartment-vs-hotel-suite-tel-aviv", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T13:43:07Z", nov: {clics: 0, impr: 8, ctr: 0, pos: 7.1}, source: gsc}
+      - {url: "https://www.orhakerem.com/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T13:39:43Z", nov: {clics: 0, impr: 4, ctr: 0, pos: 34.5}, source: gsc}
+      - {url: "https://www.orhakerem.com/he/blog/luxury-apartment-vs-hotel-suite-tel-aviv", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T07:35:31Z", nov: {clics: 0, impr: 11, ctr: 0, pos: 9.2}, source: gsc}
+      luxury_total_3_locales_nov: {clics: 0, impr: 23, source: gsc}
+
+    # 5f — URL modifiées le 05/11 (le brief annonce 12 URL, en liste 8 : relevé sur les 8)
+    baselines_05_11:
+      source: gsc
+      appel: "search_analytics dimensions=page, filtre page regex exact sur les 8 URL"
+      apres_mep: "2026-11-06..2026-11-30"
+      nov_entier: "2026-11-01..2026-11-30"
+      lignes:
+      - {page: "https://www.orhakerem.com/", apres: {clics: 11, impr: 231, ctr: 4.8, pos: 5.3}, nov: {clics: 12, impr: 291, ctr: 4.1, pos: 5.2}, source: gsc}
+      - {page: "https://www.orhakerem.com/he", apres: {clics: 16, impr: 138, ctr: 11.6, pos: 8.1}, nov: {clics: 16, impr: 156, ctr: 10.3, pos: 7.8}, source: gsc}
+      - {page: "https://www.orhakerem.com/he/properties", apres: {clics: 0, impr: 221, ctr: 0, pos: 44.2}, nov: {clics: 0, impr: 269, ctr: 0, pos: 46.8}, source: gsc}
+      - {page: "https://www.orhakerem.com/properties", apres: {clics: 1, impr: 56, ctr: 1.8, pos: 9.2}, nov: {clics: 1, impr: 79, ctr: 1.3, pos: 9.0}, source: gsc}
+      - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi", apres: {clics: 1, impr: 10, ctr: 10.0, pos: 25.3}, nov: {clics: 1, impr: 16, ctr: 6.3, pos: 20.2}, source: gsc}
+      - {page: "https://www.orhakerem.com/he/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", apres: {clics: 0, impr: 94, ctr: 0, pos: 5.7}, nov: {clics: 0, impr: 106, ctr: 0, pos: 5.8}, source: gsc}
+      - {page: "https://www.orhakerem.com/fr/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", apres: {clics: 1, impr: 18, ctr: 5.6, pos: 7.5}, nov: {clics: 1, impr: 22, ctr: 4.5, pos: 7.1}, source: gsc}
+      - {page: "https://www.orhakerem.com/blog/kerem-hateimanim-neighborhood-guide", apres: {clics: 5, impr: 402, ctr: 1.2, pos: 8.2}, nov: {clics: 5, impr: 481, ctr: 1.0, pos: 7.9}, source: gsc}
+      accueil_28_jours:
+        source: gsc
+        page: "https://www.orhakerem.com/ (URL exacte, hors variantes ?utm_…)"
+        apres: {periode: "2026-11-03..2026-11-30", clics: 11, impr: 267, ctr: 4.1, pos: 5.3, source: gsc}
+        avant: {periode: "2026-10-06..2026-11-02", clics: 13, impr: 315, ctr: 4.1, pos: 5.7, source: gsc}
+        variante_gbp_nov: {page: "https://www.orhakerem.com/?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=website_button", periode: "2026-11-01..2026-11-30", clics: 5, impr: 193, ctr: 2.6, pos: 8.6, oct_impr: 0, source: gsc}
+
+    # 5g — guide de réservation directe (ba593ed, 23/11) et /events, par semaine de novembre
+    slug_guide_reservation_directe: "book-tel-aviv-apartment-directly-with-confidence (git show --stat ba593ed)"
+    serie_site_2026-08-25_2026-09-20:
+      source: gsc
+      periode: "2026-08-25..2026-09-20"
+      appel: "search_analytics dimensions=date type=web"
+      jours:
+      - {date: "2026-08-25", clics: 4, impr: 74, pos: 13.7, source: gsc}
+      - {date: "2026-08-26", clics: 2, impr: 84, pos: 15.5, source: gsc}
+      - {date: "2026-08-27", clics: 1, impr: 80, pos: 18.7, source: gsc}
+      - {date: "2026-08-28", clics: 0, impr: 66, pos: 18.9, source: gsc}
+      - {date: "2026-08-29", clics: 1, impr: 64, pos: 17.6, source: gsc}
+      - {date: "2026-08-30", clics: 1, impr: 72, pos: 18.7, source: gsc}
+      - {date: "2026-08-31", clics: 3, impr: 64, pos: 24.2, source: gsc}
+      - {date: "2026-09-01", clics: 1, impr: 80, pos: 14.9, source: gsc}
+      - {date: "2026-09-02", clics: 2, impr: 76, pos: 11.8, source: gsc}
+      - {date: "2026-09-03", clics: 1, impr: 190, pos: 10.3, source: gsc}
+      - {date: "2026-09-04", clics: 2, impr: 259, pos: 8.7, source: gsc}
+      - {date: "2026-09-05", clics: 0, impr: 212, pos: 9.2, source: gsc}
+      - {date: "2026-09-06", clics: 4, impr: 257, pos: 9, source: gsc}
+      - {date: "2026-09-07", clics: 1, impr: 248, pos: 9.7, source: gsc}
+      - {date: "2026-09-08", clics: 1, impr: 226, pos: 8.9, source: gsc}
+      - {date: "2026-09-09", clics: 1, impr: 58, pos: 19.4, source: gsc}
+      - {date: "2026-09-10", clics: 4, impr: 52, pos: 19.5, source: gsc}
+      - {date: "2026-09-11", clics: 0, impr: 42, pos: 19.8, source: gsc}
+      - {date: "2026-09-12", clics: 1, impr: 87, pos: 15.9, source: gsc}
+      - {date: "2026-09-13", clics: 1, impr: 63, pos: 15.4, source: gsc}
+      - {date: "2026-09-14", clics: 2, impr: 67, pos: 20.7, source: gsc}
+      - {date: "2026-09-15", clics: 1, impr: 66, pos: 17.9, source: gsc}
+      - {date: "2026-09-16", clics: 0, impr: 81, pos: 13.7, source: gsc}
+      - {date: "2026-09-17", clics: 0, impr: 61, pos: 12.8, source: gsc}
+      - {date: "2026-09-18", clics: 2, impr: 65, pos: 12.2, source: gsc}
+      - {date: "2026-09-19", clics: 3, impr: 66, pos: 9.6, source: gsc}
+      - {date: "2026-09-20", clics: 1, impr: 36, pos: 11.6, source: gsc}
+    serie_article_plage_2026-08-25_2026-09-20:
+      source: gsc
+      page: "https://www.orhakerem.com/blog/how-far-is-kerem-hateimanim-from-the-beach"
+      periode: "2026-08-25..2026-09-20"
+      appel: "search_analytics dimensions=date,page, filtre page regex exact ^...$ ; jour absent de la réponse = 0 impression, pos null"
+      jours:
+      - {date: "2026-08-25", clics: 0, impr: 5, pos: 4.8, source: gsc}
+      - {date: "2026-08-26", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-08-27", clics: 0, impr: 6, pos: 5.2, source: gsc}
+      - {date: "2026-08-28", clics: 0, impr: 1, pos: 4, source: gsc}
+      - {date: "2026-08-29", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-08-30", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-08-31", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-01", clics: 0, impr: 1, pos: 8, source: gsc}
+      - {date: "2026-09-02", clics: 0, impr: 5, pos: 4.2, source: gsc}
+      - {date: "2026-09-03", clics: 0, impr: 38, pos: 5.1, source: gsc}
+      - {date: "2026-09-04", clics: 0, impr: 112, pos: 4.6, source: gsc}
+      - {date: "2026-09-05", clics: 0, impr: 88, pos: 5.2, source: gsc}
+      - {date: "2026-09-06", clics: 0, impr: 99, pos: 5.3, source: gsc}
+      - {date: "2026-09-07", clics: 0, impr: 97, pos: 5.3, source: gsc}
+      - {date: "2026-09-08", clics: 0, impr: 86, pos: 5.3, source: gsc}
+      - {date: "2026-09-09", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-10", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-11", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-12", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-13", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-14", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-15", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-16", clics: 0, impr: 1, pos: 4, source: gsc}
+      - {date: "2026-09-17", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-18", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-19", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-20", clics: 0, impr: 0, pos: null, source: gsc}
+      total: {clics: 0, impr: 539, source: gsc}
+    serie_blog_2026-08-25_2026-09-20:
+      source: gsc
+      page: "https://www.orhakerem.com/blog"
+      periode: "2026-08-25..2026-09-20"
+      appel: "search_analytics dimensions=date,page, filtre page regex exact ^...$ ; jour absent de la réponse = 0 impression, pos null"
+      jours:
+      - {date: "2026-08-25", clics: 0, impr: 3, pos: 41.7, source: gsc}
+      - {date: "2026-08-26", clics: 0, impr: 1, pos: 40, source: gsc}
+      - {date: "2026-08-27", clics: 0, impr: 7, pos: 17.7, source: gsc}
+      - {date: "2026-08-28", clics: 0, impr: 2, pos: 43.5, source: gsc}
+      - {date: "2026-08-29", clics: 0, impr: 1, pos: 38, source: gsc}
+      - {date: "2026-08-30", clics: 0, impr: 2, pos: 22.5, source: gsc}
+      - {date: "2026-08-31", clics: 0, impr: 2, pos: 38, source: gsc}
+      - {date: "2026-09-01", clics: 0, impr: 6, pos: 24.8, source: gsc}
+      - {date: "2026-09-02", clics: 0, impr: 4, pos: 14, source: gsc}
+      - {date: "2026-09-03", clics: 0, impr: 19, pos: 7.8, source: gsc}
+      - {date: "2026-09-04", clics: 0, impr: 49, pos: 9.1, source: gsc}
+      - {date: "2026-09-05", clics: 0, impr: 25, pos: 8.9, source: gsc}
+      - {date: "2026-09-06", clics: 0, impr: 50, pos: 8.9, source: gsc}
+      - {date: "2026-09-07", clics: 0, impr: 44, pos: 8, source: gsc}
+      - {date: "2026-09-08", clics: 0, impr: 38, pos: 8.1, source: gsc}
+      - {date: "2026-09-09", clics: 0, impr: 2, pos: 19, source: gsc}
+      - {date: "2026-09-10", clics: 0, impr: 2, pos: 17.5, source: gsc}
+      - {date: "2026-09-11", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-12", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-13", clics: 0, impr: 1, pos: 32, source: gsc}
+      - {date: "2026-09-14", clics: 0, impr: 1, pos: 10, source: gsc}
+      - {date: "2026-09-15", clics: 0, impr: 3, pos: 19, source: gsc}
+      - {date: "2026-09-16", clics: 0, impr: 2, pos: 7.5, source: gsc}
+      - {date: "2026-09-17", clics: 0, impr: 3, pos: 9, source: gsc}
+      - {date: "2026-09-18", clics: 0, impr: 4, pos: 10.5, source: gsc}
+      - {date: "2026-09-19", clics: 0, impr: 1, pos: 37, source: gsc}
+      - {date: "2026-09-20", clics: 0, impr: 2, pos: 9.5, source: gsc}
+      total: {clics: 0, impr: 274, source: gsc}
+    serie_accueil_2026-08-25_2026-09-20:
+      source: gsc
+      page: "https://www.orhakerem.com/"
+      periode: "2026-08-25..2026-09-20"
+      appel: "search_analytics dimensions=date,page, filtre page regex exact ^...$ ; jour absent de la réponse = 0 impression, pos null"
+      jours:
+      - {date: "2026-08-25", clics: 1, impr: 11, pos: 6.5, source: gsc}
+      - {date: "2026-08-26", clics: 0, impr: 24, pos: 7, source: gsc}
+      - {date: "2026-08-27", clics: 1, impr: 16, pos: 10.4, source: gsc}
+      - {date: "2026-08-28", clics: 0, impr: 8, pos: 27.6, source: gsc}
+      - {date: "2026-08-29", clics: 0, impr: 13, pos: 6.9, source: gsc}
+      - {date: "2026-08-30", clics: 0, impr: 18, pos: 7.9, source: gsc}
+      - {date: "2026-08-31", clics: 3, impr: 14, pos: 7.6, source: gsc}
+      - {date: "2026-09-01", clics: 0, impr: 21, pos: 5, source: gsc}
+      - {date: "2026-09-02", clics: 1, impr: 32, pos: 3.4, source: gsc}
+      - {date: "2026-09-03", clics: 0, impr: 9, pos: 13.1, source: gsc}
+      - {date: "2026-09-04", clics: 1, impr: 7, pos: 3.4, source: gsc}
+      - {date: "2026-09-05", clics: 0, impr: 8, pos: 5, source: gsc}
+      - {date: "2026-09-06", clics: 2, impr: 14, pos: 12.1, source: gsc}
+      - {date: "2026-09-07", clics: 0, impr: 13, pos: 3.5, source: gsc}
+      - {date: "2026-09-08", clics: 0, impr: 17, pos: 4.6, source: gsc}
+      - {date: "2026-09-09", clics: 1, impr: 10, pos: 5.6, source: gsc}
+      - {date: "2026-09-10", clics: 2, impr: 8, pos: 5.6, source: gsc}
+      - {date: "2026-09-11", clics: 0, impr: 6, pos: 3.7, source: gsc}
+      - {date: "2026-09-12", clics: 1, impr: 16, pos: 10.9, source: gsc}
+      - {date: "2026-09-13", clics: 1, impr: 9, pos: 5.4, source: gsc}
+      - {date: "2026-09-14", clics: 1, impr: 19, pos: 6.8, source: gsc}
+      - {date: "2026-09-15", clics: 0, impr: 12, pos: 5.3, source: gsc}
+      - {date: "2026-09-16", clics: 0, impr: 20, pos: 5.4, source: gsc}
+      - {date: "2026-09-17", clics: 0, impr: 11, pos: 3.5, source: gsc}
+      - {date: "2026-09-18", clics: 1, impr: 20, pos: 9.8, source: gsc}
+      - {date: "2026-09-19", clics: 1, impr: 15, pos: 7.7, source: gsc}
+      - {date: "2026-09-20", clics: 0, impr: 5, pos: 6.6, source: gsc}
+      total: {clics: 17, impr: 376, source: gsc}
+    guide_reservation_directe_par_semaine_nov:
+      source: gsc
+      page: "https://www.orhakerem.com/blog/book-tel-aviv-apartment-directly-with-confidence"
+      appel: "search_analytics dimensions=date,page 2026-11-01..2026-11-30, filtre page regex exact ; position hebdo = moyenne des positions journalières pondérée par les impressions"
+      semaines:
+      - {semaine: "S1", periode: "2026-11-01..2026-11-07", clics: 0, impr: 0, pos: null, source: gsc}
+      - {semaine: "S2", periode: "2026-11-08..2026-11-14", clics: 0, impr: 0, pos: null, source: gsc}
+      - {semaine: "S3", periode: "2026-11-15..2026-11-21", clics: 0, impr: 0, pos: null, source: gsc}
+      - {semaine: "S4", periode: "2026-11-22..2026-11-28", clics: 0, impr: 3, pos: 6.7, source: gsc}
+      - {semaine: "S5", periode: "2026-11-29..2026-11-30", clics: 0, impr: 1, pos: 9, source: gsc}
+      total_nov: {clics: 0, impr: 4, source: gsc}
+    events_par_semaine_nov:
+      source: gsc
+      page: "https://www.orhakerem.com/events"
+      appel: "search_analytics dimensions=date,page 2026-11-01..2026-11-30, filtre page regex exact ; position hebdo = moyenne des positions journalières pondérée par les impressions"
+      semaines:
+      - {semaine: "S1", periode: "2026-11-01..2026-11-07", clics: 1, impr: 31, pos: 5.2, source: gsc}
+      - {semaine: "S2", periode: "2026-11-08..2026-11-14", clics: 0, impr: 23, pos: 7.4, source: gsc}
+      - {semaine: "S3", periode: "2026-11-15..2026-11-21", clics: 0, impr: 27, pos: 12.1, source: gsc}
+      - {semaine: "S4", periode: "2026-11-22..2026-11-28", clics: 0, impr: 24, pos: 16.5, source: gsc}
+      - {semaine: "S5", periode: "2026-11-29..2026-11-30", clics: 1, impr: 11, pos: 22.7, source: gsc}
+      total_nov: {clics: 2, impr: 116, source: gsc}
+
+anomalies:
+  - "Aucun retard de publication : 29/11 (154 impr) et 30/11 (156 impr) présents, données disponibles jusqu'au 02/12 (source: gsc)."
+  - "Marque : `or hakerem` en requête exacte = 0 impression en novembre, après 0 en octobre (deux mois de suite) ; dernière impression le 10/09/2026 (source: gsc)."
+  - "H4 non confirmé : accueil à 7 impr le 04/09 et 8 le 05/09, hors de 9-17 (valeurs 9, 7, 8, 14, 13, 17 du 03 au 08/09) (source: gsc)."
+  - "Requêtes plage nommées en novembre : 2 impressions en lecture mot entier (`banana beach tel aviv`), sous le seuil de 30 ; le filtre littéral `ים` remonte 73 impressions dont 71 de faux positifs (suffixe pluriel hébreu, כרם התימנים) (source: gsc)."
+  - "Article plage how-far-is-kerem-hateimanim-from-the-beach : 0 impression en novembre (absent du tableau Pages), 2 en octobre ; dernière exploration 22/09/2026 (source: gsc)."
+  - "small-jewish-celebrations-venue-tel-aviv : cumul 3 locales du 01/09 au 30/11 = 51 impressions, 0 clic (23 + 11 + 17) (source: gsc)."
+  - "Le brief 5f annonce 12 URL modifiées le 05/11 mais n'en liste que 8 : relevé fait sur les 8 listées."
+  - "Accueil scindé : l'URL d'accueil avec UTM de la fiche GBP (/?utm_source=google_business_profile…&utm_content=website_button) est comptée comme page distincte : 193 impressions et 5 clics en novembre (0 en octobre) (source: gsc)."
+  - "18 URL /properties/penthouse-jacuzzi?utm…&utm_content=booking_link&rwg_token=… apparaissent comme pages distinctes en novembre (1 impression chacune, 0 en octobre) (source: gsc)."
+  - "blog/tel-aviv-on-shabbat-what-is-open-getting-around passe de 159 à 1256 impressions (oct → nov) et 4 → 15 clics (source: gsc)."
+  - "Guide de réservation directe (book-tel-aviv-apartment-directly-with-confidence) : premières impressions de novembre le 27/11 (4 impr, 0 clic sur le mois) (source: gsc)."
+  - "Requête `term` : 67 impressions en novembre, dont 59 sur la variante GBP de l'accueil et 7 sur des URL rwg_token (source: gsc)."
+
+limites:
+  - "Le MCP gsc-mcp ne renvoie pas de ligne de total sans dimension : totaux mensuels et 3 mois recalculés depuis la série journalière (position pondérée par les impressions) ; contrôle exact sur sept. et oct. du relevé 2026-11."
+  - "inspect_url du MCP ne renvoie ni la canonique déclarée ni celle retenue par Google : champ canonique non relevé (7 URL inspectées)."
+  - "Filtres requête et page passés en regex (^…$ pour l'égalité stricte) : la sémantique du filtre non-regex du MCP n'est pas documentée."
+  - "Requêtes anonymisées : 92,1 % des clics et 68,3 % des impressions de novembre n'apparaissent dans aucune ligne requête ; les filtres par requête (marque, plage, kerem) n'en voient rien."
+  - "Tableau Requête × Page : 192 lignes reçues ; les 7 lignes `term` sur URL rwg_token sont regroupées en une seule dans le fichier de travail ; le YAML ne détaille que les requêtes taguées nouvelle ou hausse, comme demandé (source: gsc)."
+  - "Tag hausse appliqué seulement si oct > 0 (sinon nouvelle) ; tags adresse et conversationnelle par règle lexicale (voir regles_tags)."
+  - "Semaines de novembre : S1 = 01-07/11 (le 01/11 est un dimanche), S2 08-14, S3 15-21, S4 22-28, S5 29-30."
+  - "Tableau Pages : agrégation par URL ; la somme des impressions par page dépasse le total propriété (plusieurs URL par requête)."
