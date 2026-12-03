@@ -24,7 +24,7 @@ actions:
     etat: bloque
     ouvert_depuis: 2026-10-26
     derniere_relance: 2026-12-03
-    echeance: 2026-11-30
+    echeance: 2027-01-31
     impact: moyen
     note: >-
       Les 3 avis positifs ont reçu une réponse le 27/10, chacun dans la langue
@@ -43,7 +43,9 @@ actions:
       SEO-RAPPORT-2026-11-04.md.
       03/12 (cycle 2026-12) : relevé gbp — 4 avis, note 4,0, aucun nouvel
       avis en novembre, aucun avis positif sans réponse ; Daniel T non
-      touché. Le choix du signalement reste ouvert.
+      touché. Le choix du signalement reste ouvert. Échéance du 30/11
+      dépassée sans arbitrage : reportée au 31/01/2027, sans relance au
+      rapport (point arrêté, rappelé au registre seulement).
   - id: gbp-publications
     action: Tenir un rythme de 2 à 4 publications par mois sur la fiche
     document: docs/google-business-profile-publication-plan.md
@@ -51,7 +53,7 @@ actions:
     etat: en-cours
     ouvert_depuis: 2026-08-25
     derniere_relance: 2026-12-03
-    echeance: 2026-11-30
+    echeance: 2026-12-31
     impact: eleve
     note: >-
       Une seule publication, d'il y a environ trois mois, jusqu'au 03/11 (relevé gbp).
@@ -71,6 +73,18 @@ actions:
       publication en novembre : le bas de la cible (2) est tenu de
       justesse. Les publications du cycle 2026-12 ne sont pas faites :
       cycle interrompu à l'étape 2, avant l'étape GBP.
+      03/12, après la reprise : 3 brouillons « Nouveauté » prêts dans
+      seo/brouillons/gbp-publications-2026-12.md, AUCUN PUBLIÉ faute
+      d'accès (sitekept n'est pas gestionnaire de la fiche ; profil « Or
+      Hakerem » interdit par la tâche). (1) Hanoukka, hébreu, vers
+      /he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting (200), à
+      publier au plus vite et abandonné après le 11/12 ; (2) Shabbat,
+      anglais, vers /blog/tel-aviv-on-shabbat-what-is-open-getting-around
+      (200), le 17/12 ; (3) Tou Bichvat, français, vers
+      /fr/blog/tu-bishvat-tel-aviv-dried-fruit-carmel-market (404 tant que
+      dev n'est pas fusionné), vers le 10/01/2027 après contrôle 200.
+      Échéance du 30/11 dépassée : reportée au 31/12/2026, la cible de
+      décembre (2 publications) dépendant de l'accès.
   - id: utm
     action: Poser les liens UTM (bio Instagram, WhatsApp, signature e-mail, QR, fiche Google)
     document: docs/utm-links.md
@@ -78,7 +92,7 @@ actions:
     etat: bloque
     ouvert_depuis: 2026-08-25
     derniere_relance: 2026-12-03
-    echeance: 2026-11-30
+    echeance: 2027-01-31
     impact: eleve
     note: >-
       45,9 % du trafic est « Direct » et en hausse de 211 %. Provenance
@@ -92,7 +106,10 @@ actions:
       27,1 % (42,4 % en octobre), sous le seuil de 40 % (ga4, relevé non
       figé). google_business_profile / referral : 10 sessions (ga4).
       Aucune session WhatsApp identifiable. Instagram, signature et QR :
-      rien de signalé comme posé.
+      rien de signalé comme posé. Relevé figé : chiffres confirmés (ga4
+      part_direct 27,08 %). Diagnostic : seuil non atteint, rien à
+      instruire. Échéance du 30/11 dépassée : reportée au 31/01/2027, point
+      arrêté non relancé au rapport.
   - id: citations-annuaires
     action: Créer les comptes et soumettre les citations d'annuaires locaux
     document: docs/local-citations.md
@@ -203,6 +220,15 @@ actions:
       45Beach), sortent sur « Or Hakerem » — question posée au
       propriétaire. Instruction à poursuivre à la reprise du cycle (étape
       6).
+      03/12, diagnostic validé (seo/releves/2026-12.diagnostic.md,
+      décisions dues) : « perte probable » retenue selon le critère, à
+      instruire ici ; élément nouveau : collision avec les fiches OTA «
+      Or Hakerem Seaside Studios » (HaYarkon 45, 45Beach), Booking 2e et
+      Agoda 4e et 10e sur « Or Hakerem » (serp, indicatif), en plus du
+      concurrent homonyme. Décision maintenue : pas d'optimisation sur
+      `hakerem` ni `hakerem luxury apartments`. Suite : réponse du
+      propriétaire sur les studios HaYarkon (question du rapport), puis
+      relire `or hakerem` au relevé 2027-01.
   - id: gbp-categories
     action: Relever les libellés exacts des catégories dans le sélecteur et les poser
     document: docs/google-business-profile-publication-plan.md
@@ -210,7 +236,7 @@ actions:
     etat: en-cours
     ouvert_depuis: 2026-10-26
     derniere_relance: 2026-12-03
-    echeance: 2026-11-30
+    echeance: 2026-12-31
     impact: moyen
     note: >-
       Google ne publie pas la liste des catégories ; les listes tierces sont
@@ -229,6 +255,12 @@ actions:
       fermé par « Annuler » : AUCUNE catégorie secondaire. L'espace
       événementiel manque. L'ajouter est une modification de fiche :
       question posée en tête du rapport SEO-RAPPORT-2026-12-03.md.
+      03/12, après la reprise : libellé en brouillon
+      (seo/brouillons/gbp-publications-2026-12.md) : « Espace événementiel
+      » (EN Event venue) ; à défaut « Salle de réception », puis « Salle
+      polyvalente » ; relever le libellé exact retenu. Non posé : accord
+      et accès d'un gestionnaire nécessaires. Échéance du 30/11 dépassée :
+      reportée au 31/12/2026.
   - id: gbp-attribution
     action: Persister les paramètres UTM sur la ligne de réservation Supabase
     document: docs/google-business-profile-publication-plan.md
@@ -259,7 +291,7 @@ actions:
     action: Vérifier l'UTM réel du bouton « Site web » et du lien de réservation de la fiche, et les aligner sur docs/utm-links.md
     document: docs/utm-links.md
     responsable: claude
-    etat: en-cours
+    etat: fait
     ouvert_depuis: 2026-11-05
     derniere_relance: 2026-12-03
     echeance: 2026-11-30
@@ -295,6 +327,15 @@ actions:
       passer à fait. 10 sessions google_business_profile / referral en
       novembre (ga4). GSC voit la variante d'accueil ?utm_…website_button
       (193 impressions) : canonique à vérifier.
+      FAIT le 03/12 (relevé figé) : les deux UTM sont en ligne. Bouton «
+      Site web » relevé dans l'éditeur et dans le panneau public
+      (offsite.gbp.editeur_lecture_seule.site_web, en_ligne: true, gbp) ;
+      lien de réservation vu par GSC sur 19 URL
+      /properties/penthouse-jacuzzi?…utm_content=booking_link (1 clic, 20
+      impressions en novembre, gsc pages). Le canonical des variantes
+      UTM n'est pas une suite de cette action : il est porté par les
+      verdicts du 04/01 (additionner URL canonique et variantes,
+      diagnostic X1 et X2). Entrée à supprimer au cycle 2027-01.
   - id: allegations-15pct-studio
     action: Retirer les allégations « 15 % », « studio » et « up to 6 » du code et des articles
     document: src/lib/property-seo.ts
@@ -318,11 +359,22 @@ actions:
       performe (seo/baselines.yml) ; renommer le slug cozy-studio est hors
       sujet (URL indexée).
       03/12 (cycle 2026-12) : non traité, cycle interrompu à l'étape 2.
+      03/12, après la reprise : toujours non traité (l'étape 7 n'a touché
+      que les 5 pages du diagnostic ; « up to 15% cheaper » de
+      shabbat-friendly, l. 85, laissé tel quel et non étendu). Le
+      diagnostic ajoute deux allégations au périmètre : « Hosting dozens
+      of guests weekly, Or Hakerem is one of the few venues in Tel Aviv…
+      » (src/i18n/messages/events.ts l. 26, et l. 170 et 312 en fr et he),
+      invérifiable ; note « 4.9/5 » affichée (src/i18n/messages/
+      properties.ts l. 33, 125, 215) contre 4,0 sur 4 avis Google (gbp).
+      /events est sous baseline jusqu'au 04/01 : rien avant. Retirer une
+      allégation publiée = écraser un contenu publié : question posée au
+      rapport SEO-RAPPORT-2026-12-03.md.
   - id: ga4-page-destination
     action: Diagnostiquer pourquoi la dimension « page de destination » de GA4 diverge de GSC
     document: seo/releves/2026-11.yml
     responsable: claude
-    etat: en-cours
+    etat: fait
     ouvert_depuis: 2026-11-05
     derniere_relance: 2026-12-03
     echeance: 2026-12-31
@@ -346,6 +398,13 @@ actions:
       filtrée (vraies arrivées Google), jamais comparée en absolu aux
       clics GSC. À passer à fait quand le relevé 2026-12 sera figé.
       Échéance reportée au 31/12.
+      FAIT le 03/12 : cause trouvée (ci-dessus) et relevé figé. L'étape 4
+      a tranché : la répartition par page des arrivées Google reste
+      écartée MÊME FILTRÉE sur le référent Google (14 pages = 37 clics gsc
+      pour 9 arrivées ga4, ×4,1 en novembre ; ×4,75 en octobre ; reste à
+      ×1,27) — sources_ecartees de seo/releves/2026-12.yml. Le trafic
+      Google par page se lit sur les clics gsc par URL ; les événements
+      par pagePath restent valides. Entrée à supprimer au cycle 2027-01.
   - id: gbp-photo-exterieure
     action: Prendre et ajouter à la fiche une photo de l'extérieur de l'immeuble, enseigne visible
     document: docs/google-business-profile-publication-plan.md
@@ -353,7 +412,7 @@ actions:
     etat: bloque
     ouvert_depuis: 2026-10-26
     derniere_relance: 2026-12-03
-    echeance: 2026-11-30
+    echeance: 2027-01-31
     impact: moyen
     note: >-
       Google demande une photo de l'extérieur (« une photo de l'extérieur aide
@@ -366,12 +425,13 @@ actions:
       propriétaire sur la fiche au 04/11 (gbp), aucune photo d'enseigne
       signalée. Rappelée au registre reconduit du rapport.
       03/12 (cycle 2026-12) : toujours 9 médias propriétaire, aucun ajout
-      en novembre (gbp).
+      en novembre (gbp). Échéance du 30/11 dépassée : reportée au
+      31/01/2027 (prise de vue sur place, hors de mon périmètre).
   - id: article-restaurants-reprise
     action: Reprendre l'article kerem-hateimanim-yemenite-restaurants avec des sources récentes
     document: seo/brouillons/kerem-hateimanim-yemenite-restaurants/MOTIFS.md
     responsable: claude
-    etat: en-cours
+    etat: fait
     ouvert_depuis: 2026-11-05
     derniere_relance: 2026-12-03
     echeance: 2026-12-04
@@ -391,6 +451,13 @@ actions:
       03/12 (cycle 2026-12) : non traité, cycle interrompu à l'étape 2,
       avant le brief (étape 8). Le critère (au moins 4 des 7 adresses
       confirmées par une source 2025-2026) reste à appliquer à la reprise.
+      FAIT le 03/12 (étape 8) : DÉCISION = ÉCARTÉ. 2 adresses confirmées
+      sur 7 avec une source 2025-2026 (Shimon, Yehya Kapah 28 ; Shlomo &
+      Doron, Yishkon 29) ; Café Yom Tov ouvert mais sans numéro confirmé
+      (17 ou 30) : 3 au mieux, sous le seuil de 4. Motifs consignés dans
+      MOTIFS.md. Le sujet est à inscrire dans `ecartes` de
+      seo/prochain-cycle.yml par l'étape 12 ; ne pas le recycler en «
+      cuisine yéménite du Kerem ». Entrée à supprimer au cycle 2027-01.
 
   # --- Ajoutée au cycle 2026-12 (03/12) ---------------------------------
 
