@@ -142,7 +142,7 @@ Totaux recalculés depuis la série journalière (le MCP ne renvoie pas de total
 | Direct | 56 (42,4 %) | 52 (27,1 %) |
 | AI Assistant (ChatGPT) | 16 | 34 |
 | Referral | 0 | 22 (dont 10 `google_business_profile`) |
-| Événements clés | 7 (2 réels) | 23 (13 réels présumés, 1 douteux, 9 tests) |
+| Événements clés | 7 (2 réels) | 23 (13 réels présumés, 1 douteux, 9 tests ou tests probables) |
 
 Aucune conclusion par page n'est tirée de la page de destination GA4 (écartée). Les événements sont lus par page d'émission (`pagePath`), dimension valide : `/events` 8, `/he/events` 1, `/` 1, `/fr` 1, `/contact` 1, `/he/properties/penthouse-jacuzzi` 1.
 
