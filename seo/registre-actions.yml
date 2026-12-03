@@ -478,3 +478,22 @@ actions:
       événements clés. Changer la balise d'un autre site ou poser un
       filtre de données GA4 est un réglage : il faut l'accord du
       propriétaire (question du rapport SEO-RAPPORT-2026-12-03.md).
+
+  - id: indexation-2026-12
+    action: Demander dans GSC l'indexation des URL mises en production le 03/12 (fusion 01c8860)
+    document: SEO-RAPPORT-2026-12-03.md
+    responsable: claude
+    etat: en-cours
+    ouvert_depuis: 2026-12-03
+    derniere_relance: 2026-12-03
+    echeance: 2026-12-10
+    impact: moyen
+    note: >-
+      03/12 : demandée pour /blog/tu-bishvat-tel-aviv-dried-fruit-carmel-market
+      (Chrome, profil Sitekept), puis quota quotidien dépassé dès la 2e
+      demande. Restent : /fr/blog/tu-bishvat-…, /he/blog/tu-bishvat-…, puis
+      /blog/where-to-stay-in-tel-aviv-neighborhoods-guide,
+      /blog/shabbat-friendly-stays-tel-aviv et les 3 locales de
+      small-jewish-celebrations-venue-tel-aviv. Une session de tâche
+      planifiée ne peut pas se relancer elle-même : à faire à la prochaine
+      session, ou par le propriétaire.

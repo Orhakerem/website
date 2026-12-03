@@ -11,13 +11,11 @@
 
 ## Ce sur quoi j'ai besoin de toi
 
-### a. Je fusionne `dev` → `main` ?
+### ✅ a. Fusion `dev` → `main` : faite le 03/12, avec ton accord
 
-| | |
-|---|---|
-| **Ce qui est bloqué** | La mise en ligne de tout le travail du mois : 5 pages modifiées (e27adf2), l'article Tou Bichvat en 3 langues et ses liens entrants (8b309a3). Aussi la publication GBP Tou Bichvat, dont la page répond 404 tant que ce n'est pas fusionné. |
-| **Ce qui a été fait en attendant** | Lint, tests (208/208) et build de production vérifiés en local, avec contrôle HTML de chaque page modifiée (200, un H1, hreflang, canonical, liens 200). Push sur `origin/dev`. Le build preview Vercel est « success ». **Je n'ai pas lu le HTML du preview** : il est protégé par l'authentification Vercel (302 vers le SSO). |
-| **Ce que je recommande** | Fusionner. Le build du preview est le même commit que le build local vérifié. Si tu veux le contrôle sur le preview d'abord : ouvre-le connecté au compte Vercel de l'équipe, ou active un jeton « Protection Bypass for Automation ». Après la fusion, je demande l'indexation des 3 URL Tou Bichvat. |
+Fusion `01c8860`, poussée sur `origin/main`. Déploiement Vercel « success ». **J'ai vérifié la production sur les pages elles-mêmes**, pas seulement sur le statut du build. Les 11 URL touchées répondent 200 : Tou Bichvat en 3 langues, les 5 pages enrichies et la page source des liens entrants en 3 langues. Chacune a un seul H1, aucun saut de niveau, un canonical sur elle-même et des hreflang complets (en, fr, he, x-default ; l'article Shabbat n'existe qu'en anglais). Le RTL est en place en hébreu. Les descriptions de Tou Bichvat font 115, 125 et 100 caractères. Les textes ajoutés sont bien servis, l'article est dans le sitemap et ses 19 liens internes répondent 200. Le brouillon he du guide de quartier n'est pas servi (404).
+
+**Indexation demandée dans GSC (Chrome, profil Sitekept) :** `/blog/tu-bishvat-tel-aviv-dried-fruit-carmel-market` seulement. Le quota quotidien a été atteint dès la 2e demande. **Restent à soumettre à partir du 04/12** : `/fr/blog/tu-bishvat-…` et `/he/blog/tu-bishvat-…`. Viennent ensuite les 5 pages enrichies, qui sont moins urgentes. Action `indexation-2026-12` au registre.
 
 ### b. Quel compte Chrome pour Ahrefs et la fiche Google ?
 
