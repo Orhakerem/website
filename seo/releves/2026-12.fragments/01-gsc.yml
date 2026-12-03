@@ -96,12 +96,12 @@ donnees:
     oct: {periode: "2026-10-01..2026-10-31", clics_total: 50, clics_lignes: 2, clics_anonymises: 48, part_clics_anonymises_pct: 96.0, impr_total: 2196, impr_lignes: 862, impr_anonymisees: 1334, part_impr_anonymisees_pct: 60.7, source: gsc}
 
   requetes:
-    source: gsc
     periode: "2026-11-01..2026-11-30"
     periode_comparaison: "2026-10-01..2026-10-31"
     appel: "search_analytics dimensions=query rowLimit=25000 type=web (nov : 152 lignes ; oct : 93 lignes)"
     nb_lignes_total: 198
     nb_lignes_avec_impr_nov: 152
+    source: gsc
     somme_clics_lignes_nov: 7
     somme_impr_lignes_nov: 1271
     somme_clics_lignes_oct: 2
@@ -892,7 +892,8 @@ anomalies:
   - "Article plage how-far-is-kerem-hateimanim-from-the-beach : 0 impression en novembre (absent du tableau Pages), 2 en octobre ; dernière exploration 22/09/2026 (source: gsc)."
   - "small-jewish-celebrations-venue-tel-aviv : cumul 3 locales du 01/09 au 30/11 = 51 impressions, 0 clic (23 + 11 + 17) (source: gsc)."
   - "Le brief 5f annonce 12 URL modifiées le 05/11 mais n'en liste que 8 : relevé fait sur les 8 listées."
-  - "Accueil scindé : la variante GBP /?utm_source=google_business_profile…&utm_content=website_button reçoit 193 impressions et 5 clics en novembre (0 en octobre) ; s'y ajoutent 18 URL /properties/penthouse-jacuzzi?utm…&rwg_token=… (1-2 impr chacune) (source: gsc)."
+  - "Accueil scindé : l'URL d'accueil avec UTM de la fiche GBP (/?utm_source=google_business_profile…&utm_content=website_button) est comptée comme page distincte : 193 impressions et 5 clics en novembre (0 en octobre) (source: gsc)."
+  - "18 URL /properties/penthouse-jacuzzi?utm…&utm_content=booking_link&rwg_token=… apparaissent comme pages distinctes en novembre (1 impression chacune, 0 en octobre) (source: gsc)."
   - "blog/tel-aviv-on-shabbat-what-is-open-getting-around passe de 159 à 1256 impressions (oct → nov) et 4 → 15 clics (source: gsc)."
   - "Guide de réservation directe (book-tel-aviv-apartment-directly-with-confidence) : premières impressions de novembre le 27/11 (4 impr, 0 clic sur le mois) (source: gsc)."
   - "Requête `term` : 67 impressions en novembre, dont 59 sur la variante GBP de l'accueil et 7 sur des URL rwg_token (source: gsc)."
@@ -902,7 +903,7 @@ limites:
   - "inspect_url du MCP ne renvoie ni la canonique déclarée ni celle retenue par Google : champ canonique non relevé (7 URL inspectées)."
   - "Filtres requête et page passés en regex (^…$ pour l'égalité stricte) : la sémantique du filtre non-regex du MCP n'est pas documentée."
   - "Requêtes anonymisées : 92,1 % des clics et 68,3 % des impressions de novembre n'apparaissent dans aucune ligne requête ; les filtres par requête (marque, plage, kerem) n'en voient rien."
-  - "Tableau Requête × Page : 192 lignes reçues ; les 7 lignes `term` sur URL rwg_token sont regroupées en une seule dans le fichier de travail ; le YAML ne détaille que les requêtes taguées nouvelle ou hausse, comme demandé."
+  - "Tableau Requête × Page : 192 lignes reçues ; les 7 lignes `term` sur URL rwg_token sont regroupées en une seule dans le fichier de travail ; le YAML ne détaille que les requêtes taguées nouvelle ou hausse, comme demandé (source: gsc)."
   - "Tag hausse appliqué seulement si oct > 0 (sinon nouvelle) ; tags adresse et conversationnelle par règle lexicale (voir regles_tags)."
   - "Semaines de novembre : S1 = 01-07/11 (le 01/11 est un dimanche), S2 08-14, S3 15-21, S4 22-28, S5 29-30."
   - "Tableau Pages : agrégation par URL ; la somme des impressions par page dépasse le total propriété (plusieurs URL par requête)."
