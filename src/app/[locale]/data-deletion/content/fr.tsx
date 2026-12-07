@@ -13,7 +13,7 @@ export default function DataDeletionContentFr({ privacyHref }: { privacyHref: st
       <section className="mb-10" data-animate="fade-up" data-delay="1">
         <div className="rounded-2xl border border-primary/10 bg-cream/50 p-6 md:p-8">
           <p className="text-black/80 leading-relaxed">
-            Or Hakerem est gérée par 45Beach, exploitant du site orhakerem.com et responsable du traitement. Or Hakerem utilise les informations que vous nous transmettez via Facebook Messenger, Instagram Direct et WhatsApp uniquement pour répondre à vos messages et conserver l’historique de nos échanges. Vous pouvez nous demander de les supprimer à tout moment.
+            La conciergerie Or Hakerem appartient à et est gérée par M.E.D Global Holdings Ltd (société israélienne n° 514113711), qui exploite le site orhakerem.com sous la marque 45Beach et est le responsable du traitement. Or Hakerem utilise les informations que vous nous transmettez via Facebook Messenger, Instagram Direct et WhatsApp uniquement pour répondre à vos messages et conserver l’historique de nos échanges. Vous pouvez nous demander de les supprimer à tout moment.
           </p>
         </div>
       </section>

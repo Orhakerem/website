@@ -133,10 +133,12 @@ export default function PrivacyContentEn({
           <div className="space-y-4 text-black/80 leading-relaxed">
             <p>
               Or Hakerem (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;the company&rdquo;) provides short-term
-              luxury accommodation in Tel Aviv. Or Hakerem is managed by 45Beach (45beach.com, 45
-              HaYarkon Street, Tel Aviv-Yafo), which operates the website at orhakerem.com and handles
-              bookings and requests on its behalf. 45Beach is the operator of the website and the
-              controller responsible for the personal data described in this policy.
+              luxury accommodation in Tel Aviv. The Or Hakerem concierge is owned and managed by
+              M.E.D Global Holdings Ltd (Israeli company no. 514113711, registered office: 7 Menachem
+              Begin Road, Ramat Gan 5268102, Israel), which also operates the 45Beach brand
+              (45beach.com, 45 HaYarkon Street, Tel Aviv-Yafo) and, through it, the website at
+              orhakerem.com, bookings and requests. M.E.D Global Holdings Ltd is the controller
+              responsible for the personal data described in this policy.
             </p>
             <p>
               You can reach us about any privacy matter at{' '}
