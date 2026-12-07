@@ -1,0 +1,145 @@
+etape: collecte-offsite
+statut: ok
+cycle: "2026-12"
+mois_analyse: "2026-11"
+releve_le: "2026-12-03"
+navigateurs:
+  sitekept: "Browser 1 (deviceId 2bcbd8af-03b4-49ea-91e5-d8e0dd8f63e7) = sitekept@gmail.com : SERP de marque. Non connecté à Ahrefs (page de login) et non gestionnaire de la fiche GBP."
+  or_hakerem: "Browser 2 (deviceId 6906a03c-f222-4edc-b25a-bc2e12dc58c6) = profil « Or Hakerem » (keremliving@gmail.com) : utilisé en lecture seule pour Ahrefs (seul profil connecté, workspace « Or Hakerem's workspace ») et pour la fiche GBP (propriétaire)."
+
+donnees:
+  ahrefs:
+    source: ahrefs
+    date_releve: "2026-12-03"
+    cible: "orhakerem.com"
+    mode: subdomains
+    dr: 2.8
+    domaines_referents: 924
+    backlinks: 1660
+    repartition: {domaines_referents_dofollow: 339, domaines_referents_nofollow: 585, backlinks_dofollow: 694, backlinks_nofollow: 966, ugc: 0, sponsored: 0, source: ahrefs}
+    backlinks_all_time: "2K (arrondi interface)"
+    domaines_referents_all_time: "1.1K (arrondi interface)"
+    variation_vs_2026_11_04:
+      source: ahrefs
+      domaines_referents: -12        # 924 vs 936
+      domaines_referents_dofollow: +2  # 339 vs 337
+      domaines_referents_nofollow: -14 # 585 vs 599
+      backlinks: -8                  # 1660 vs 1668
+      backlinks_dofollow: +13        # 694 vs 681
+      backlinks_nofollow: -21        # 966 vs 987
+      dr: "2.8 = 2.8"
+    nouveaux_domaines_novembre:
+      source: ahrefs
+      methode: "onglet New/historique verrouillé (« Upgrade to see full history ») ; liste live triée par First seen desc"
+      liste:
+        - {domaine: "45beach.com", premier_vu: "2026-11-27", dr: 0, liens_vers_cible: 9, dofollow: 9, spam: false, note: "site du gestionnaire 45Beach", source: ahrefs}
+        - {domaine: "tehranwebseo.com", premier_vu: "2026-11-12", dr: 8, liens_vers_cible: 2, spam: true, source: ahrefs}
+        - {domaine: "freebacklinkgenerator.store", premier_vu: "2026-11-06", dr: 30, liens_vers_cible: 2, spam: true, source: ahrefs}
+        - {domaine: "bestbacklink.site", premier_vu: "2026-11-02", dr: 30, liens_vers_cible: 2, spam: true, source: ahrefs}
+      total_nouveaux_encore_live: 4
+      dont_spam: 3
+
+  gbp:
+    source: gbp
+    perimetre: "Métriques propres à la fiche. Hors table d'autorité : ne remplacent jamais gsc ni ga4."
+    date_releve: "2026-12-03"
+    acces: "profil Chrome « Or Hakerem » (propriétaire, « Vous gérez cette fiche d'établissement ») ; sitekept@gmail.com n'a PAS accès (panneau public « Vous êtes le propriétaire de cet établissement ? »)"
+    csv: "seo/releves/gbp-stats-2026-11.csv (recopie manuelle, pas d'export téléchargé)"
+    stats_nov:
+      source: gbp
+      periode: "2026-11-01..2026-11-30"
+      vues_utilisateurs_uniques: 223
+      vues_detail: {recherche_mobile: 101, maps_mobile: 55, recherche_ordinateur: 40, maps_ordinateur: 27, source: gbp}
+      recherches: null   # « Vos recherches seront bientôt disponibles »
+      interactions: {total: 43, appels: 1, clics_chat: 0, reservations: 0, itineraires: 38, clics_site: 4, source: gbp}
+      variation_vs_oct: {vues: "+40 (223 vs 183)", interactions: "+2 (43 vs 41)", itineraires: "+7 (38 vs 31)", clics_site: "-6 (4 vs 10)", appels: "+1", source: gbp}
+    interactions_juil_dec_2026: {valeur: 273, source: gbp, comparable: false}
+    avis:
+      source: gbp
+      total: 4
+      note_moyenne: 4.0
+      nouveaux_nov: 0
+      sans_reponse_hors_daniel_t: 0
+      exclu_volontaire: "Daniel T (1★, en, il y a 17 semaines) — seul avis de l'onglet « Sans réponse », non compté"
+    publications:
+      source: gbp
+      posts_nov: 2
+      total_posts: 3
+      liste:
+        - {post: "événements privés (HE), bouton Réserver -> /he/blog/private-events-tel-aviv-intimate-celebrations, utm_content=post_2026-11_private-events-tel-aviv-intimate-celebrations", publie: "il y a 4 semaines", statut: "en ligne (visible dans le panneau public)", vues_clics: "non affichés", source: gbp}
+        - {post: "guide des quartiers (EN), bouton En savoir plus", publie: "il y a 4 semaines", statut: "en ligne (visible dans le panneau public)", vues_clics: "non affichés", source: gbp}
+        - {post: "ancien post photo, bouton Appeler", publie: "il y a 4 mois", source: gbp}
+    photos:
+      source: gbp
+      medias_proprietaire: 9   # couverture + logo + 7 photos
+      photos_ajoutees_nov: 0   # 6 datées févr. 2026, 1 « il y a 5 mois »
+    editeur_lecture_seule:
+      source: gbp
+      site_web: {url: "https://www.orhakerem.com/?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=website_button", en_ligne: true, preuve: "éditeur (Contact) + lien « Site Web » du panneau public", source: gbp}
+      lien_reservation: {url: "www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link", en_ligne: true, preuve: "lien orhakerem.com du panneau public (panneau Réservations non ouvert)", source: gbp}
+      categorie_principale: "Agence de location d'appartements à court terme"
+      categories_secondaires: []   # éditeur ouvert puis « Annuler », aucune secondaire
+      chat: "SMS +972585778891 (principal) + WhatsApp wa.me/972585778891"
+      reseaux: ["linkedin.com/company/orhakerem", "facebook.com/profile.php?id=61583829025542", "instagram.com/or_hakerem"]
+    nap:
+      source: gbp
+      nom: "Or Hakerem = BUSINESS_NAME"
+      adresse_publique: "HaKovshim St 35, Tel Aviv-Yafo, 6329302"
+      adresse_editeur: "hakovshim 35, tel aviv, 6329302 (saisie en minuscules, localité « tel aviv »)"
+      telephone: "058-577-8891 = +972585778891"
+      site: "orhakerem.com"
+      reference: "src/lib/business-schema.ts (BUSINESS_NAP : 35 HaKovshim St / Tel Aviv-Yafo / 6329302 / +972585778891)"
+      nap_coherente: true
+      hors_fiche: "telephoneFr +33651179925 et email (CONTACT_EMAIL, 45Beach) dans le schéma, absents de la fiche"
+    mention_45beach: {presente: false, detail: "nom, description (EN), catégories et posts ne mentionnent ni 45Beach ni changement de gestion", source: gbp}
+
+  serp:
+    source: serp
+    ecarte: true
+    motif_ecart: "Position réservée à gsc ; observation qualitative uniquement (session connectée sitekept, personnalisation possible)."
+    date_releve: "2026-12-03"
+    moteur: "google.com hl=fr, session sitekept connectée"
+    or_hakerem:
+      source: serp
+      panneau_connaissance: "oui — Or Hakerem, 4,0★ (4 avis), Agence de location d'appartements à court terme, HaKovshim St 35, 058-577-8891 ; pas de pack local"
+      organiques:
+        - {rang: 1, domaine: "orhakerem.com", titre: "Appartements de luxe à Tel Aviv", source: serp}
+        - {rang: 2, domaine: "booking.com", titre: "Or Hakerem Seaside Studios, Tel Aviv (updated prices 2027)", source: serp}
+        - {rang: 3, domaine: "easy.co.il", titre: "Or Hakerem - הכובשים 35", source: serp}
+        - {rang: 4, domaine: "agoda.com", titre: "Or Hakerem Seaside Studios, Tel Aviv, Israel (HaYarkon Street 45)", source: serp}
+        - {rang: 5, domaine: "instagram.com", titre: "Or Hakerem (@or_hakerem)", source: serp}
+        - {rang: 6, domaine: "booking.com", titre: "Hakerem apartment, תל אביב (6,2/10, 18)", source: serp}
+        - {rang: 7, domaine: "telaviv-israelhotels.com", titre: "Penthouse With Jacuzzi,Bbq 2Mn From Sea Or Hakerem", source: serp}
+        - {rang: 8, domaine: "hakeremluxuryapartments.co.il", titre: "HaKerem new luxury 3 rooms apartments", source: serp}
+        - {rang: 9, domaine: "telavivhotelsisrael.com", titre: "Penthouse With Jacuzzi,bbq 2mn From Sea Or Hakerem", source: serp}
+        - {rang: 10, domaine: "agoda.com", titre: "Best Price on Or Hakerem Seaside Studios", source: serp}
+      note: "ordre légèrement différent entre sessions sitekept et Or Hakerem ; « Or Hakerem Seaside Studios » (HaYarkon 45 = 45Beach) occupe 3 places OTA"
+    hakerem:
+      source: serp
+      pack_local: "carte unique « HaKerem, Tel Aviv-Jaffa » (lieu), pas de pack 3 ni de panneau de connaissance"
+      organiques:
+        - {rang: 1, domaine: "orhakerem.com", titre: "Appartements de luxe à Tel Aviv", source: serp}
+        - {rang: 2, domaine: "booking.com", titre: "Hakerem apartment - Tel Aviv-Jaffa (6,2/10)", source: serp}
+        - {rang: 3, domaine: "hakeremluxuryapartments.co.il", titre: "Hakerem: עמוד הבית", source: serp}
+        - {rang: 4, domaine: "ha-kerem.co.il", titre: "הכרם – הכרויות לדתיים", source: serp}
+        - {rang: 5, domaine: "tripadvisor.fr", titre: "SHIPUDEY HAKEREM, Tel Aviv", source: serp}
+        - {rang: 6, domaine: "fr.wikipedia.org", titre: "Beit Hakerem", source: serp}
+        - {rang: 7, domaine: "orhakerem.com", titre: "Appartements de luxe à Tel Aviv | Les biens Or Hakerem (/properties)", source: serp}
+        - {rang: 8, domaine: "gov-nadlan.co.il", titre: "HAKEREM RESIDENCES", source: serp}
+        - {rang: 9, domaine: "agoda.com", titre: "HaKerem Luxury Apartments Entire apartment (9,5/10, 166)", source: serp}
+      evolution_qualitative: "orhakerem.com passe de 3e (04/11) à 1er + 7e ; hakeremluxuryapartments.co.il de 2e à 3e"
+
+anomalies:
+  - "ahrefs : domaines référents 936 -> 924 (-12) ; la baisse porte sur le nofollow (-14), le dofollow monte (+2). Bandeau Ahrefs : nouveau modèle de DR en cours de déploiement (DR inchangé à 2.8 pour l'instant)."
+  - "ahrefs : 3 des 4 nouveaux domaines de novembre sont marqués SPAM (fermes de backlinks) ; seul 45beach.com (9 liens dofollow, 27/11) est un lien légitime."
+  - "gbp : la fiche ne mentionne pas 45Beach (gestion depuis le 24/11)."
+  - "serp/ota : des fiches Booking et Agoda « Or Hakerem Seaside Studios » situées HaYarkon Street 45 (adresse 45Beach) se positionnent sur « Or Hakerem » : possible confusion de NAP avec la fiche HaKovshim 35."
+  - "gbp : clics vers le site 4 en novembre contre 10 en octobre, alors que les vues montent (+22 %)."
+  - "gbp : sitekept@gmail.com n'est pas gestionnaire de la fiche ; accès uniquement via le profil « Or Hakerem »."
+limites:
+  - "Ahrefs consulté via le profil Chrome « Or Hakerem » (sitekept non connecté à Ahrefs)."
+  - "Ahrefs : historique New/Lost verrouillé par le plan ; les nouveaux domaines listés sont ceux encore live, perdus en cours de mois non visibles."
+  - "GBP : pas d'export téléchargé (téléchargement non autorisé sans accord) ; CSV recopié à la main."
+  - "GBP : recherches non disponibles ; vues/clics par post non affichés ; dates d'ajout des photos approximatives."
+  - "GBP : lien de réservation constaté sur le panneau public, panneau Réservations de l'éditeur non ouvert."
+  - "SERP : session connectée, personnalisation possible ; écartée comme source de position."

@@ -1,0 +1,172 @@
+import type { BookablePropertyId } from '@/lib/bookable-properties';
+import { compareIsoDates } from '@/lib/booking-dates';
+import { parseBlockedDatesFromCalendar } from '@/lib/calendar-ical';
+
+/**
+ * Pure (no `server-only`) so it can be unit-tested with a fake fetch. `airbnb-calendar.ts` wires it
+ * to the real fetch, the cache and the old back-office blocks.
+ */
+
+export const CRM_ICAL_ENV_VARS: Record<BookablePropertyId, string> = {
+  'penthouse-jacuzzi': 'CRM_ICAL_URL_PENTHOUSE_JACUZZI',
+  'cozy-studio': 'CRM_ICAL_URL_COZY_STUDIO',
+};
+
+export type CalendarSourceKind = 'ota' | 'crm';
+
+export interface CalendarSource {
+  kind: CalendarSourceKind;
+  url: string;
+}
+
+export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
+
+export const CALENDAR_FETCH_TIMEOUT_MS = 15 * 1000;
+
+/** The CRM feed address is a private capability: https only, anything else is ignored. */
+export function getCrmIcalUrl(
+  propertyId: BookablePropertyId,
+  env: Record<string, string | undefined> = process.env,
+): string | null {
+  const raw = env[CRM_ICAL_ENV_VARS[propertyId]]?.trim();
+
+  if (!raw) {
+    return null;
+  }
+
+  try {
+    const parsed = new URL(raw);
+
+    return parsed.protocol === 'https:' && parsed.hostname ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function getCalendarSources(
+  propertyId: BookablePropertyId,
+  otaUrls: readonly string[],
+  env: Record<string, string | undefined> = process.env,
+): CalendarSource[] {
+  const sources: CalendarSource[] = otaUrls.map((url) => ({ kind: 'ota', url }));
+  const crmUrl = getCrmIcalUrl(propertyId, env);
+
+  if (crmUrl) {
+    sources.push({ kind: 'crm', url: crmUrl });
+  }
+
+  return sources;
+}
+
+/** Safe label for logs: the source's kind and host, never its path or query (private tokens). */
+export function describeCalendarSource(source: CalendarSource) {
+  let host = 'invalid-url';
+
+  try {
+    host = new URL(source.url).host;
+  } catch {
+    // keep the placeholder
+  }
+
+  return `${source.kind}@${host}`;
+}
+
+/** An error message with any URL removed, so a failing fetch cannot leak a feed address. */
+export function describeErrorSafely(error: unknown) {
+  const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+
+  return message.replace(/https?:\/\/\S+/gi, '[url]');
+}
+
+export async function fetchBlockedDatesFromUrl(icalUrl: string, fetchImpl: FetchLike = fetch) {
+  const response = await fetchImpl(icalUrl, {
+    cache: 'no-store',
+    headers: {
+      Accept: 'text/calendar, text/plain;q=0.9, */*;q=0.1',
+      'Accept-Language': 'en-US,en;q=0.9',
+      'User-Agent': 'OrHakeremCalendarSync/1.0 (+https://www.orhakerem.com)',
+    },
+    signal: AbortSignal.timeout(CALENDAR_FETCH_TIMEOUT_MS),
+  });
+
+  if (!response.ok) {
+    throw new Error(`iCal request failed with status ${response.status}`);
+  }
+
+  const calendarText = await response.text();
+
+  if (!calendarText.includes('BEGIN:VCALENDAR')) {
+    throw new Error('iCal response did not contain a VCALENDAR payload');
+  }
+
+  return parseBlockedDatesFromCalendar(calendarText);
+}
+
+/**
+ * Thrown when every iCal source for a property is unreachable. It carries the internal blocks so
+ * the degraded response can still close dates the owner deliberately blocked.
+ */
+export class AllCalendarSourcesFailedError extends Error {
+  readonly internalBlockedDates: string[];
+
+  constructor(propertyId: BookablePropertyId, internalBlockedDates: string[]) {
+    super(`All iCal sources failed for ${propertyId}`);
+    this.name = 'AllCalendarSourcesFailedError';
+    this.internalBlockedDates = internalBlockedDates;
+  }
+}
+
+export async function mergeCalendarSources(options: {
+  propertyId: BookablePropertyId;
+  sources: readonly CalendarSource[];
+  internalBlockedDates: readonly string[] | Promise<readonly string[]>;
+  fetchImpl?: FetchLike;
+  warn?: (message: string) => void;
+}) {
+  const { propertyId, sources } = options;
+  const warn = options.warn ?? ((message: string) => console.warn(message));
+  const [results, internalBlockedDates] = await Promise.all([
+    Promise.allSettled(sources.map((source) => fetchBlockedDatesFromUrl(source.url, options.fetchImpl))),
+    options.internalBlockedDates,
+  ]);
+
+  const mergedBlockedDates = new Set<string>();
+  let hasFailure = false;
+  let channelFailed = false;
+
+  for (const [index, result] of results.entries()) {
+    if (result.status === 'fulfilled') {
+      for (const blockedDate of result.value) {
+        mergedBlockedDates.add(blockedDate);
+      }
+    } else {
+      hasFailure = true;
+      if (sources[index].kind === 'ota') {
+        channelFailed = true;
+      }
+      warn(
+        `iCal sync failed for ${propertyId} (${describeCalendarSource(sources[index])}): ${describeErrorSafely(result.reason)}`,
+      );
+    }
+  }
+
+  // The CRM feed is an addition, never a substitute: when every channel feed (Airbnb, Booking.com)
+  // failed, the old path applies whatever the CRM returned. A unit with no channel feed at all
+  // keeps its previous behaviour too (it threw, since `every` over an empty list is true).
+  const channelResults = results.filter((_, index) => sources[index].kind === 'ota');
+
+  if (channelResults.every((result) => result.status === 'rejected')) {
+    throw new AllCalendarSourcesFailedError(propertyId, [...internalBlockedDates]);
+  }
+
+  for (const blockedDate of internalBlockedDates) {
+    mergedBlockedDates.add(blockedDate);
+  }
+
+  return {
+    blockedDates: Array.from(mergedBlockedDates).sort(compareIsoDates),
+    /** True when at least one channel feed (not the CRM) is missing from this result. */
+    missingChannel: channelFailed,
+    status: hasFailure ? ('stale' as const) : ('ready' as const),
+  };
+}

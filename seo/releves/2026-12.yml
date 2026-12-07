@@ -1,0 +1,1655 @@
+# Relevé SEO du cycle 2026-12 — figé par l'agent integrite (étape 4)
+# Fusion sans perte des fragments 00-sentinelle, 01-gsc, 02-ga4, 03-offsite (seo/releves/2026-12.fragments/).
+# 00-sentinelle : repris intégralement dans le bloc « sentinelle: » (controles, donnees, anomalies,
+# limites), une clé source: ajoutée par bloc chiffré ; SEULE exception, son bloc report_de_cycle,
+# copie identique de seo/prochain-cycle.yml, est remplacé par une référence (sentinelle.report_de_cycle_ref).
+# 01-gsc, 02-ga4, 03-offsite : le niveau « donnees: » est remonté d'un cran (comme au relevé 2026-11) ;
+# aucune valeur supprimée. Ajouts de l'agent integrite : en-tête, marques ecarte/indicatif,
+# clés source: de la sentinelle, recoupements, reserves_verification.
+cycle: 2026-12
+periode: 2026-11-01 → 2026-11-30 vs 2026-10-01 → 2026-10-31
+fige_le: 2026-12-03
+integrite_donnees: true
+sources_ecartees:
+  - {source: serp, statut: indicatif, perimetre: "rangs organiques (offsite.serp.or_hakerem.organiques, offsite.serp.hakerem.organiques, evolution_qualitative)", motif: "position réservée à gsc par la table d'autorité ; SERP relevée en session connectée sitekept (personnalisation possible) : indicative seulement"}
+  - {source: ga4, perimetre: "répartition par page des arrivées Google : ga4.pages_entree_google_nettoyees, ga4.pages_destination_google_organic, ga4.signalements_moins_15s.google_organic, et la ventilation des clés par landingPage google / organic (pages_destination_google_organic.note_cles)", motif: "même filtrée (référent google), la répartition par page diverge de gsc d'un facteur > 2 sur un périmètre comparable : 14 pages = 37 clics gsc pour 9 arrivées ga4 (×4,1) en novembre, 19 pour 4 (×4,75) en octobre, alors que le reste est à ×1,27 ; voir recoupements gsc-clics-page_vs_ga4-arrivees-google-page. Totaux, canaux, sources/supports, engagement global, événements (par pagePath) et pages_nov (vues par pagePath) restent valides"}
+table_autorite_appliquee:
+  clics_impressions_ctr_position: "gsc — conforme. Autres valeurs du même type présentes : rangs SERP (écartés, indicatif) ; clics_site gbp (hors table, source: gbp). Les arrivées Google par page de ga4 ne remplacent pas les clics gsc par URL (écartées)."
+  sessions_engagement_conversions: "ga4 — conforme (12 sessions de hosts de test et 5 internes probables incluses dans les totaux, voir réserves ga4)"
+  domaines_referents_dr: "ahrefs — conforme (relevé via le profil Chrome « Or Hakerem », lecture seule, déclaré)"
+  volumes_difficulte: "aucune source ; aucune valeur de volume de recherche ni de difficulté dans les fragments, rien estimé (le champ volume_faible de ga4 désigne un effectif de sessions < 3, pas un volume de recherche)"
+  gbp: "hors table (métriques de fiche) ; conservées avec source: gbp, utilisées seulement en recoupement"
+
+# ── Contrôles de la sentinelle (fragment 00-sentinelle.yml, 03/12/2026 10:44-10:45 IST) ──
+# Reprise sans perte du fragment (controles, donnees, anomalies, limites), avec une clé source:
+# ajoutée à chaque bloc chiffré. Seul report_de_cycle n'est pas recopié : voir report_de_cycle_ref.
+sentinelle:
+  source: "gsc + ga4 + curl (fragment 00-sentinelle)"
+  etape: 00-sentinelle
+  statut: ok
+  alerte_interruptive: false
+  execute_le: "2026-12-03 10:44-10:45 IST"
+  controles:
+    - id: 1-gsc-securite-actions-manuelles
+      source: gsc
+      date: "2026-12-03 10:44 IST"
+      acces_mcp: "gsc-mcp list_sites OK : sc-domain:orhakerem.com listé (siteFullUser)"
+      navigateur: "Chrome « Browser 1 », profil vérifié sitekept@gmail.com sur myaccount.google.com (Browser 3 = autre profil, écarté)"
+      actions_manuelles: "Aucun problème détecté (source : GSC, Chrome)"
+      problemes_securite: "Aucun problème détecté (source : GSC, Chrome)"
+      alerte: false
+
+    - id: 2-gsc-indexation-pages
+      date: "2026-12-03 10:45 IST"
+      source: "gsc — GSC > Indexation > Pages (Chrome), « Toutes les pages connues »"
+      dernier_releve_google: 2026-11-27
+      indexees: 93
+      non_indexees: 40
+      motifs_non_indexation:
+        source: gsc
+        introuvable_404: 17
+        page_avec_redirection: 10
+        exploree_non_indexee: 9
+        bloquee_robots_txt: 4
+        double_sans_canonique: 0
+        detectee_non_indexee: 0
+      serie_graphique:
+        source: "gsc (graphique lu au survol des barres, voir limites)"
+        2026-09-04: {indexees: 62, non_indexees: 33, note: "premier point visible", source: gsc}
+        2026-10-31: {indexees: 90, non_indexees: 41, source: gsc}
+        2026-11-02: {indexees: 90, non_indexees: 41, note: "valeur début novembre", source: gsc}
+        2026-11-25: {indexees: 93, non_indexees: 40, source: gsc}
+        2026-11-27: {indexees: 93, non_indexees: 40, note: "dernière valeur", source: gsc}
+      variation_debut_nov_vs_fin: "+3 indexées (+3,3 %) ; aucune baisse (source: gsc)"
+      reference_pour_cycles_suivants: "93 indexées / 40 non indexées au 27/11/2026 (source: gsc)"
+      alerte: false
+
+    - id: 3-ga4-evenements-cles
+      date: "2026-12-03 10:44 IST"
+      acces_mcp: "analytics-mcp get_account_summaries OK : propriété 521216501 (orhakerem) visible, can_edit true"
+      source: "ga4 run_report, dimension eventName, métrique eventCount"
+      evenements_cles:
+        ads_conversion_Demande_de_devis_1: {j30_2026-11-03_2026-12-02: 7, origine_2025-01-01_2026-12-02: 101, source: ga4}
+        contact_outbound:                  {j30_2026-11-03_2026-12-02: 8, origine_2025-01-01_2026-12-02: 25, source: ga4}
+        generate_lead:                     {j30_2026-11-03_2026-12-02: 6, origine_2025-01-01_2026-12-02: 11, source: ga4}
+        purchase:                          {j30_2026-11-03_2026-12-02: 0, origine_2025-01-01_2026-12-02: 0, source: ga4}
+      alerte: false
+      note: "purchase jamais déclenché : anomalie connue (non émis par le site, verrouillé GA4, décision du 04/11/2026), pas une alerte"
+
+    - id: 4-http
+      date: "2026-12-03 10:44 IST"
+      source: "curl -sS (sans -L puis avec -L)"
+      resultats:
+        "https://www.orhakerem.com/":            {premier_code: 200, final: 200, redirections: 0, source: curl}
+        "https://www.orhakerem.com/properties":  {premier_code: 200, final: 200, redirections: 0, source: curl}
+        "https://www.orhakerem.com/reservation": {premier_code: 200, final: 200, redirections: 0, source: curl}
+        "https://www.orhakerem.com/events":      {premier_code: 200, final: 200, redirections: 0, source: curl}
+        "https://www.orhakerem.com/fr":          {premier_code: 200, final: 200, redirections: 0, source: curl}
+        "https://www.orhakerem.com/he":          {premier_code: 200, final: 200, redirections: 0, source: curl}
+      alerte: false
+
+    - id: 5-gsc-sitemaps
+      date: "2026-12-03 10:44 IST (MCP) / 10:45 IST (vérification Chrome)"
+      sitemap: https://www.orhakerem.com/sitemap.xml
+      mcp_brut: "2026-09-22T09:24:51.067Z | errors: 0 | warnings: 0"
+      date_envoi: 2026-09-22
+      derniere_lecture: 2026-11-30   # lu dans l'interface GSC, colonne « Dernière lecture »
+      etat: "Opération effectuée"
+      source: "gsc — gsc-mcp list_sitemaps + GSC > Sitemaps (Chrome)"
+      pages_decouvertes: 97
+      erreurs: 0
+      avertissements: 0
+      alerte: false
+
+  donnees:
+    resume: "5 contrôles sur 5 sans alerte"
+
+  anomalies:
+    - "Le MCP gsc-mcp list_sitemaps renvoie une date non étiquetée (2026-09-22) qui est la date d'ENVOI, pas lastDownloaded : prise au pied de la lettre, elle déclencherait à tort l'alerte > 30 jours. La dernière lecture réelle (30/11/2026) n'est visible que dans l'interface GSC. À corriger dans la procédure (vérifier dans Chrome, ou faire exposer lastDownloaded par le MCP). (source: gsc)"
+    - "purchase : événement clé jamais déclenché (0 depuis l'origine), anomalie connue et assumée (décision du 04/11/2026). (source: ga4)"
+    - "Indexation : 17 URL en 404 et 10 pages avec redirection dans les non indexées ; motif « Bloquée par robots.txt » (4) validé « Réussi ». Pour information, pas une alerte. (source: gsc)"
+    - "Sitemap : 97 pages découvertes contre 93 indexées. (source: gsc)"
+
+  limites:
+    - "Le rapport d'indexation GSC s'arrête au 27/11/2026 (dernière mise à jour Google). (source: gsc)"
+    - "Valeurs du graphique lues au survol des barres (02/11 retenu comme début novembre, le 01/11 n'a pas été isolé ; 31/10 et 02/11 identiques : 90/41). (source: gsc)"
+    - "GA4 : eventCount brut par nom d'événement, sans filtrer les tests internes. (source: ga4)"
+
+  report_de_cycle_ref: "seo/prochain-cycle.yml — le bloc report_de_cycle du fragment (l. 89-229) en est une copie identique (diff vide au 03/12/2026) ; non recopié ici, il vit dans ce fichier."
+
+gsc:
+# ── Fragment 01-gsc (collecte-gsc) ──
+  # Fragment collecte-gsc — cycle SEO 2026-12 (étape 1)
+  etape: collecte-gsc
+  statut: ok
+  cycle: "2026-12"
+  propriete: "sc-domain:orhakerem.com"
+  type_recherche: web
+  releve_le: "2026-12-03"
+  ctr_unite: pct
+  outil: "MCP gsc-mcp (search_analytics, inspect_url) ; ni GA4 ni Ahrefs"
+  verification_fraicheur:
+    source: gsc
+    periode: "2026-11-01..2026-12-02"
+    appel: "search_analytics dimensions=date"
+    jour_2026-11-29: {clics: 1, impr: 154, ctr: 0.65, pos: 14.3, source: gsc}
+    jour_2026-11-30: {clics: 4, impr: 156, ctr: 2.56, pos: 11.8, source: gsc}
+    dernier_jour_disponible: "2026-12-02"
+    conclusion: "29 et 30/11 présents ; fenêtre complète"
+
+  methode_totaux: "Le MCP ne renvoie pas de total sans dimension : totaux = somme de la série journalière (dimension date, agrégat propriété) ; position = moyenne des positions journalières pondérée par les impressions. Contrôle : sept. (49 / 2971 / 11,3) et oct. (50 / 2196 / 16,2) identiques au relevé 2026-11."
+
+  totaux_nov:
+    source: gsc
+    periode: "2026-11-01..2026-11-30"
+    clics: 89
+    impressions: 4013
+    ctr: 2.2
+    position: 13.0
+
+  totaux_oct:
+    source: gsc
+    periode: "2026-10-01..2026-10-31"
+    clics: 50
+    impressions: 2196
+    ctr: 2.3
+    position: 16.2
+
+  totaux_sep:
+    source: gsc
+    periode: "2026-09-01..2026-09-30"
+    clics: 49
+    impressions: 2971
+    ctr: 1.6
+    position: 11.3
+
+  totaux_3m:
+    source: gsc
+    periode: "2026-09-01..2026-11-30"
+    clics: 188
+    impressions: 9180
+    ctr: 2.0
+    position: 13.2
+    requetes: 258
+    note_requetes: "nombre de lignes de search_analytics dimensions=query rowLimit=25000 sur la période (requêtes anonymisées exclues)"
+
+  serie_journaliere_nov:
+    source: gsc
+    periode: "2026-11-01..2026-12-02"
+    jours:
+      - {date: "2026-11-01", clics: 3, impr: 106, ctr: 2.83, pos: 13.3, source: gsc}
+      - {date: "2026-11-02", clics: 6, impr: 86, ctr: 6.98, pos: 16.1, source: gsc}
+      - {date: "2026-11-03", clics: 2, impr: 119, ctr: 1.68, pos: 15.9, source: gsc}
+      - {date: "2026-11-04", clics: 1, impr: 75, ctr: 1.33, pos: 12.3, source: gsc}
+      - {date: "2026-11-05", clics: 2, impr: 111, ctr: 1.80, pos: 13.7, source: gsc}
+      - {date: "2026-11-06", clics: 3, impr: 157, ctr: 1.91, pos: 14.1, source: gsc}
+      - {date: "2026-11-07", clics: 2, impr: 141, ctr: 1.42, pos: 15.4, source: gsc}
+      - {date: "2026-11-08", clics: 2, impr: 129, ctr: 1.55, pos: 14.8, source: gsc}
+      - {date: "2026-11-09", clics: 2, impr: 129, ctr: 1.55, pos: 14.6, source: gsc}
+      - {date: "2026-11-10", clics: 2, impr: 86, ctr: 2.33, pos: 12.0, source: gsc}
+      - {date: "2026-11-11", clics: 3, impr: 131, ctr: 2.29, pos: 13.0, source: gsc}
+      - {date: "2026-11-12", clics: 4, impr: 143, ctr: 2.80, pos: 11.4, source: gsc}
+      - {date: "2026-11-13", clics: 5, impr: 147, ctr: 3.40, pos: 14.0, source: gsc}
+      - {date: "2026-11-14", clics: 3, impr: 111, ctr: 2.70, pos: 14.3, source: gsc}
+      - {date: "2026-11-15", clics: 4, impr: 102, ctr: 3.92, pos: 13.4, source: gsc}
+      - {date: "2026-11-16", clics: 6, impr: 128, ctr: 4.69, pos: 12.3, source: gsc}
+      - {date: "2026-11-17", clics: 2, impr: 93, ctr: 2.15, pos: 11.9, source: gsc}
+      - {date: "2026-11-18", clics: 2, impr: 134, ctr: 1.49, pos: 11.7, source: gsc}
+      - {date: "2026-11-19", clics: 5, impr: 124, ctr: 4.03, pos: 11.4, source: gsc}
+      - {date: "2026-11-20", clics: 0, impr: 143, ctr: 0.00, pos: 12.9, source: gsc}
+      - {date: "2026-11-21", clics: 6, impr: 164, ctr: 3.66, pos: 12.5, source: gsc}
+      - {date: "2026-11-22", clics: 2, impr: 137, ctr: 1.46, pos: 9.9, source: gsc}
+      - {date: "2026-11-23", clics: 2, impr: 133, ctr: 1.50, pos: 13.9, source: gsc}
+      - {date: "2026-11-24", clics: 4, impr: 157, ctr: 2.55, pos: 11.2, source: gsc}
+      - {date: "2026-11-25", clics: 5, impr: 171, ctr: 2.92, pos: 12.8, source: gsc}
+      - {date: "2026-11-26", clics: 3, impr: 159, ctr: 1.89, pos: 12.4, source: gsc}
+      - {date: "2026-11-27", clics: 2, impr: 203, ctr: 0.99, pos: 10.7, source: gsc}
+      - {date: "2026-11-28", clics: 1, impr: 184, ctr: 0.54, pos: 13.0, source: gsc}
+      - {date: "2026-11-29", clics: 1, impr: 154, ctr: 0.65, pos: 14.3, source: gsc}
+      - {date: "2026-11-30", clics: 4, impr: 156, ctr: 2.56, pos: 11.8, source: gsc}
+      - {date: "2026-12-01", clics: 3, impr: 131, ctr: 2.29, pos: 13.9, source: gsc}
+      - {date: "2026-12-02", clics: 4, impr: 131, ctr: 3.05, pos: 10.5, source: gsc}
+
+  anonymisation:
+    source: gsc
+    nov: {periode: "2026-11-01..2026-11-30", clics_total: 89, clics_lignes: 7, clics_anonymises: 82, part_clics_anonymises_pct: 92.1, impr_total: 4013, impr_lignes: 1271, impr_anonymisees: 2742, part_impr_anonymisees_pct: 68.3, source: gsc}
+    oct: {periode: "2026-10-01..2026-10-31", clics_total: 50, clics_lignes: 2, clics_anonymises: 48, part_clics_anonymises_pct: 96.0, impr_total: 2196, impr_lignes: 862, impr_anonymisees: 1334, part_impr_anonymisees_pct: 60.7, source: gsc}
+
+  requetes:
+    periode: "2026-11-01..2026-11-30"
+    periode_comparaison: "2026-10-01..2026-10-31"
+    appel: "search_analytics dimensions=query rowLimit=25000 type=web (nov : 152 lignes ; oct : 93 lignes)"
+    nb_lignes_total: 198
+    nb_lignes_avec_impr_nov: 152
+    source: gsc
+    somme_clics_lignes_nov: 7
+    somme_impr_lignes_nov: 1271
+    somme_clics_lignes_oct: 2
+    somme_impr_lignes_oct: 862
+    compte_tags: {pos_4_15_ctr_nul: 54, nouvelle: 105, hausse: 11, adresse: 5, conversationnelle: 20}
+    regles_tags: "pos_4_15_ctr_nul = pos nov dans [4;15] et 0 clic nov ; nouvelle = 0 impr oct et >0 nov ; hausse = impr nov >= 2x oct (oct > 0) et >= 5 ; adresse = numéro 1-3 chiffres hors durées/années ; conversationnelle = '?' ou >= 9 mots ou début how/what/which/does/why/can/איך/איזה/איפה/אם/מגיע/מה"
+    note: "Lignes absentes d'une période notées {impr: 0, pos: null}. Tri par impressions nov décroissantes puis oct."
+    lignes:
+    - {q: "kerem hateimanim", nov: {clics: 0, impr: 222, ctr: 0.0, pos: 14.2}, oct: {clics: 2, impr: 183, ctr: 1.1, pos: 11.3}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "דירות יוקרה בתל אביב", nov: {clics: 0, impr: 140, ctr: 0.0, pos: 51.5}, oct: {clics: 0, impr: 138, ctr: 0.0, pos: 44.7}, tags: [], source: gsc}
+    - {q: "best area to stay in tel aviv", nov: {clics: 0, impr: 80, ctr: 0.0, pos: 63.1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "hakerem luxury apartments", nov: {clics: 2, impr: 74, ctr: 2.7, pos: 4.4}, oct: {clics: 0, impr: 36, ctr: 0.0, pos: 5.9}, tags: [hausse], source: gsc}
+    - {q: "shabbat tel aviv", nov: {clics: 0, impr: 69, ctr: 0.0, pos: 9.1}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 4}, tags: [pos_4_15_ctr_nul, hausse], source: gsc}
+    - {q: "term", nov: {clics: 0, impr: 67, ctr: 0.0, pos: 17.2}, oct: {clics: 0, impr: 52, ctr: 0.0, pos: 10.2}, tags: [], source: gsc}
+    - {q: "hakerem", nov: {clics: 1, impr: 31, ctr: 3.2, pos: 12.6}, oct: {clics: 0, impr: 88, ctr: 0.0, pos: 9.3}, tags: [], source: gsc}
+    - {q: "דירת יוקרה בתל אביב", nov: {clics: 0, impr: 29, ctr: 0.0, pos: 48.3}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 65.3}, tags: [hausse], source: gsc}
+    - {q: "yemenite quarter tel aviv", nov: {clics: 0, impr: 27, ctr: 0.0, pos: 7.7}, oct: {clics: 0, impr: 26, ctr: 0.0, pos: 8.2}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "חנוכה בתל אביב", nov: {clics: 1, impr: 26, ctr: 3.8, pos: 17}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "כרם התימנים", nov: {clics: 0, impr: 22, ctr: 0.0, pos: 17.1}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 28}, tags: [hausse], source: gsc}
+    - {q: "where to stay in tel aviv", nov: {clics: 0, impr: 22, ctr: 0.0, pos: 15.9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "משדרי יוקרה בתל אביב", nov: {clics: 0, impr: 21, ctr: 0.0, pos: 43.5}, oct: {clics: 0, impr: 26, ctr: 0.0, pos: 43.2}, tags: [], source: gsc}
+    - {q: "אירוע פרטי", nov: {clics: 0, impr: 21, ctr: 0.0, pos: 91.4}, oct: {clics: 0, impr: 19, ctr: 0.0, pos: 84.3}, tags: [], source: gsc}
+    - {q: "how to get from jerusalem to tel aviv on shabbat", nov: {clics: 0, impr: 19, ctr: 0.0, pos: 7.4}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, tags: [pos_4_15_ctr_nul, hausse, conversationnelle], source: gsc}
+    - {q: "אירועים פרטיים", nov: {clics: 0, impr: 16, ctr: 0.0, pos: 36.3}, oct: {clics: 0, impr: 10, ctr: 0.0, pos: 39.9}, tags: [], source: gsc}
+    - {q: "luxury venue israel", nov: {clics: 0, impr: 16, ctr: 0.0, pos: 16.1}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 35.4}, tags: [hausse], source: gsc}
+    - {q: "דירות יוקרה להשכרה", nov: {clics: 0, impr: 16, ctr: 0.0, pos: 32.5}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 46}, tags: [hausse], source: gsc}
+    - {q: "what to do in tel aviv on shabbat", nov: {clics: 0, impr: 14, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "דירות יוקרה", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 54.6}, oct: {clics: 0, impr: 33, ctr: 0.0, pos: 47.3}, tags: [], source: gsc}
+    - {q: "דירות בכרם התימנים", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 25.4}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 23}, tags: [hausse], source: gsc}
+    - {q: "where to stay in tel aviv? comparison", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 3.3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "location courte durée tel aviv", nov: {clics: 0, impr: 11, ctr: 0.0, pos: 7.3}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 11}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "אירוע בר מצווה בבוקר", nov: {clics: 0, impr: 11, ctr: 0.0, pos: 14.2}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 24}, tags: [pos_4_15_ctr_nul, hausse], source: gsc}
+    - {q: "חופשת חנוכה בתל אביב", nov: {clics: 0, impr: 10, ctr: 0.0, pos: 18.2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "que faire 3 jours tel-aviv", nov: {clics: 0, impr: 9, ctr: 0.0, pos: 10.9}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 9}, tags: [pos_4_15_ctr_nul, hausse], source: gsc}
+    - {q: "דירות יוקרה להשכרה בתל אביב", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 47.9}, oct: {clics: 0, impr: 34, ctr: 0.0, pos: 77.9}, tags: [], source: gsc}
+    - {q: "ha-kerem", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 5.3}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 7.7}, tags: [pos_4_15_ctr_nul, hausse], source: gsc}
+    - {q: "hanukkah in tel aviv", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 17.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "shabbat in tel aviv", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 4.4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "tel aviv on shabbat", nov: {clics: 0, impr: 7, ctr: 0.0, pos: 12.4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "הכובשים 35 תל אביב", nov: {clics: 2, impr: 7, ctr: 28.6, pos: 6.4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, adresse], source: gsc}
+    - {q: "carmel market", nov: {clics: 1, impr: 6, ctr: 16.7, pos: 6}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 9.4}, tags: [], source: gsc}
+    - {q: "kerem ha teimanim", nov: {clics: 0, impr: 6, ctr: 0.0, pos: 8.8}, oct: {clics: 0, impr: 7, ctr: 0.0, pos: 8.3}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "הכרם תל אביב", nov: {clics: 0, impr: 6, ctr: 0.0, pos: 8.2}, oct: {clics: 0, impr: 5, ctr: 0.0, pos: 31.6}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "tel aviv weekend break", nov: {clics: 0, impr: 6, ctr: 0.0, pos: 16}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "צימר תל אביב", nov: {clics: 0, impr: 6, ctr: 0.0, pos: 1.2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "kerem hateimanim tel aviv", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 6.2}, oct: {clics: 0, impr: 10, ctr: 0.0, pos: 8.3}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "how to get from tel aviv to jerusalem on shabbat", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 7.6}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "אירועים כשרים בתל אביב", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 41}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "does hacarem.com have a blog", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 9}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 8.4}, tags: [pos_4_15_ctr_nul, conversationnelle], source: gsc}
+    - {q: "kerem tel aviv", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 8.3}, oct: {clics: 0, impr: 5, ctr: 0.0, pos: 11.6}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "דירות לטווח קצר בתל אביב", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 18.8}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 14.3}, tags: [], source: gsc}
+    - {q: "פרויקטי יוקרה בתל אביב", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 90}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 91.3}, tags: [], source: gsc}
+    - {q: "entrata shabbat tel aviv", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 10.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "fruits secs kerem", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 44.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "מגיע לתל אביב לשלושה ימי עבודה, מחפש מלון נקי ושקט עם ארוחת בוקר טובה וקרוב לרכבת. מה מומלץ?", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 7.3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "דירות יוקרה תל אביב", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 43.3}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 46.3}, tags: [], source: gsc}
+    - {q: "penthouse with pool tel aviv", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 67.7}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 57}, tags: [], source: gsc}
+    - {q: "שירותי קונסיירז", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 28.3}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 19}, tags: [], source: gsc}
+    - {q: "location de vacances tel aviv", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 16}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "sav ohara", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 22.7}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "tel aviv eruv", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 32.3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "tel aviv shabbat", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "things to do in tel aviv on shabbat", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 3.7}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "מגדלי יוקרה", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 94}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "מגורי יוקרה בתל אביב", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 27}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "צימרים בתל אביב", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "דירת יוקרה", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 47}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 59}, tags: [], source: gsc}
+    - {q: "אור בכרם", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 6.5}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 9}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "what is the best cheap version of a luxury event venue for birthdays and anniversaries in israel?", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, tags: [conversationnelle], source: gsc}
+    - {q: "קונסיירז", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 45}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 43}, tags: [], source: gsc}
+    - {q: "banana beach tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "end shabbat tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 18.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "hanukkah tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "restaurants open on shabbat in tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat bus tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat observant hotel jerusalem", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 45.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "shabbat time tel aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "what is open in tel aviv on shabbat", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 5.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "what's better for tel aviv - hotel or serviced apartment?", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle, conversationnelle], source: gsc}
+    - {q: "דירות להשכרה בכרם התימנים", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 40.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "צימרים תל אביב", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "קונסיירז'", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 46}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "דירות יוקרה בתל אביב למכירה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 96}, oct: {clics: 0, impr: 16, ctr: 0.0, pos: 94.3}, tags: [], source: gsc}
+    - {q: "מגדלי יוקרה בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 93}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 80}, tags: [], source: gsc}
+    - {q: "concierge services tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 18}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 12}, tags: [], source: gsc}
+    - {q: "event rental companies with clear all-inclusive quotes for weddings in israel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, tags: [conversationnelle], source: gsc}
+    - {q: "אם צריך לבחור מלון אחד בתל אביב - איזה כדאי", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, tags: [pos_4_15_ctr_nul, conversationnelle], source: gsc}
+    - {q: "הכרם נתניה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 64}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "חגיגה בכרם", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 54}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, tags: [], source: gsc}
+    - {q: "כרם התימנים תל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 40}, tags: [pos_4_15_ctr_nul], source: gsc}
+    - {q: "קונסיירג", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 51}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 54}, tags: [], source: gsc}
+    - {q: "שירותי קונסיירז'", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 20}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, tags: [], source: gsc}
+    - {q: "96 hayarkon street tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 67}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, adresse], source: gsc}
+    - {q: "akerm", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 65}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "alternative transport options", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "awwww apartments", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "bars", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "best neighborhoods in tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "blikemah", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 48}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "boutique events", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 13}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "concierge services", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "cozy studio apartment", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "en tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "feiras", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "grocery delivery partner near me", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 44}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "hakerim", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "halls in the jewish qurter", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "hanukkah 2026 food", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "historia", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "home concierge", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "in tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 16}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "israel itinerary 10 days", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "israel shabbat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "kenneth rozenberg", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "kerem house", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 76}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "kerem market", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 37}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "location courte duree", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "louer appartement tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 57}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "luxury venue in israel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 70}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "marché du carmel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "masaryk square tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 58}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "name origin", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "party room with kitchen", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 41}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "pour escapes, family & occasions, est-ce que barrière ou four seasons fait mieux sur l'emplacement ? lequel choisir ?", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 34}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "pour luxe, palaces & excellence nationale, est-ce que barrière ou les airelles fait mieux sur le rapport qualité-prix ? lequel choisir ?", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 38}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "property highlights hotel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "qualité des suites en hôtel de luxe", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 14}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "sarona market", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat buses tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat dinner tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 37}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "shabbat shalom tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "shabbat tel aviv today", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "shabbat times ashkelon", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "studio now tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 17}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "tel aviv", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 7}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "tel aviv long term vacation rentals", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 31}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "travel", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "walking routes", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 37}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "what are the best affordable event venues for small parties near me in israel?", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "what are the best affordable party rooms for birthday parties near me in israel?", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "אולם כשר", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 97}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "אירועי בוטיק בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 40}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "השוואה בין רמות אירוח במלונות מובילים בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "השכרת דירות יוקרה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 33}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "השכרת דירת יוקרה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 34}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "ורכבת", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "חנוכה תל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 24}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "כן תבדוק", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "כרם", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "כרם תל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "מה פתוח בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 25}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle, conversationnelle], source: gsc}
+    - {q: "מקום לאירוע קד\"מ", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 35}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "מקום להתארגנות כלה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "סוויטה בבית מלון", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "ערב חג חנוכה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 17}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "צימר בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "קונסיירז תל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "תיווך דירות יוקרה בתל אביב", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 95}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [nouvelle], source: gsc}
+    - {q: "תל אביב חנוכה", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "תמונות", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, tags: [pos_4_15_ctr_nul, nouvelle], source: gsc}
+    - {q: "דירות יוקרה למכירה בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 22, ctr: 0.0, pos: 89.4}, tags: [], source: gsc}
+    - {q: "kerem hatemanim", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 9.8}, tags: [], source: gsc}
+    - {q: "המלצות לינה בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 14.7}, tags: [], source: gsc}
+    - {q: "דירות מפוארות", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 27}, tags: [], source: gsc}
+    - {q: "aka booking", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 58}, tags: [], source: gsc}
+    - {q: "ask cozy rooms", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 32.5}, tags: [], source: gsc}
+    - {q: "how much does it cost to book a darts venue for a party or event in israel?", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 11}, tags: [conversationnelle], source: gsc}
+    - {q: "marche carmel", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 12}, tags: [], source: gsc}
+    - {q: "מגורי ביניים לטווח קצר", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 59}, tags: [], source: gsc}
+    - {q: "שירות קונסיירז", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 114.5}, tags: [], source: gsc}
+    - {q: "תיווך דירות יוקרה תל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 86}, tags: [], source: gsc}
+    - {q: "afordable housing", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, tags: [], source: gsc}
+    - {q: "boheme apartments", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 38}, tags: [], source: gsc}
+    - {q: "caramel market", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 16}, tags: [], source: gsc}
+    - {q: "eruv tel aviv", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, tags: [], source: gsc}
+    - {q: "gordon street tel aviv", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, tags: [], source: gsc}
+    - {q: "hacarmel market", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 7}, tags: [], source: gsc}
+    - {q: "hakerm", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, tags: [], source: gsc}
+    - {q: "karmel market", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, tags: [], source: gsc}
+    - {q: "kerem hateimanim restaurants", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, tags: [], source: gsc}
+    - {q: "le coût", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, tags: [], source: gsc}
+    - {q: "météo tel aviv 15 jours", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, tags: [], source: gsc}
+    - {q: "neighborhoods in tel aviv", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, tags: [], source: gsc}
+    - {q: "order concierge", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 5}, tags: [], source: gsc}
+    - {q: "personal concierge israel", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 28}, tags: [], source: gsc}
+    - {q: "shabbata", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, tags: [], source: gsc}
+    - {q: "souk carmel", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 13}, tags: [], source: gsc}
+    - {q: "which personal shopping services have the best reviews for home and lifestyle items in israel?", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, tags: [conversationnelle], source: gsc}
+    - {q: "איזה מלון בתל אביב הכי מתאים לחופשה בעיר", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, tags: [conversationnelle], source: gsc}
+    - {q: "איפה כדאי להתארח בתל אביב אם רוצים להיות ליד הים", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, tags: [conversationnelle], source: gsc}
+    - {q: "בודנהיימר 37", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 73}, tags: [adresse], source: gsc}
+    - {q: "ברית במסעדה כשרה חול המועד פסח", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 35}, tags: [], source: gsc}
+    - {q: "דירה להשכרה לחודש בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 20}, tags: [], source: gsc}
+    - {q: "דירות יפות בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 70}, tags: [], source: gsc}
+    - {q: "דירות להשכרה בתל אביב לטווח קצר", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 29}, tags: [], source: gsc}
+    - {q: "דירות לטווח קצר", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 45}, tags: [], source: gsc}
+    - {q: "חיים חבשוש 23", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 80}, tags: [adresse], source: gsc}
+    - {q: "חיים חבשוש 23 תל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 79}, tags: [adresse], source: gsc}
+    - {q: "כן זמינות", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, tags: [], source: gsc}
+    - {q: "כן\\", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 5}, tags: [], source: gsc}
+    - {q: "לאירוע", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 72}, tags: [], source: gsc}
+    - {q: "לינה בתל אביב ללילה אחד", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, tags: [], source: gsc}
+    - {q: "לינה בתל חי", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 29}, tags: [], source: gsc}
+    - {q: "מגורי ביניים לטווח ארוך בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 54}, tags: [], source: gsc}
+    - {q: "מחירי דירות יוקרה בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 20}, tags: [], source: gsc}
+    - {q: "מסעדות היסטוריות בתל אביב", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 49}, tags: [], source: gsc}
+
+  requete_x_page:
+    source: gsc
+    periode: "2026-11-01..2026-11-30"
+    appel: "search_analytics dimensions=query,page rowLimit=25000 type=web : 192 lignes (table complète) ; ci-dessous les requêtes taguées nouvelle ou hausse"
+    note_url: "URL relatives à https://www.orhakerem.com ; '/?utm_content=website_button' = /?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=website_button"
+    nb_requetes: 116
+    lignes:
+    - {q: "best area to stay in tel aviv", tag: [nouvelle], pages: [{page: "/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 80, pos: 63.1}], source: gsc}
+    - {q: "hakerem luxury apartments", tag: [hausse], pages: [{page: "/", clics: 2, impr: 74, pos: 4.5}, {page: "/?utm_content=website_button", clics: 0, impr: 3, pos: 2}, {page: "/properties", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "shabbat tel aviv", tag: [hausse], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 69, pos: 9.1}], source: gsc}
+    - {q: "דירת יוקרה בתל אביב", tag: [hausse], pages: [{page: "/he/properties", clics: 0, impr: 29, pos: 48.3}], source: gsc}
+    - {q: "חנוכה בתל אביב", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 1, impr: 26, pos: 17}], source: gsc}
+    - {q: "כרם התימנים", tag: [hausse], pages: [{page: "/he/blog", clics: 0, impr: 22, pos: 17.1}], source: gsc}
+    - {q: "where to stay in tel aviv", tag: [nouvelle], pages: [{page: "/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 22, pos: 15.9}], source: gsc}
+    - {q: "how to get from jerusalem to tel aviv on shabbat", tag: [hausse], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 19, pos: 7.4}], source: gsc}
+    - {q: "luxury venue israel", tag: [hausse], pages: [{page: "/events", clics: 0, impr: 16, pos: 16.1}], source: gsc}
+    - {q: "דירות יוקרה להשכרה", tag: [hausse], pages: [{page: "/he/properties", clics: 0, impr: 16, pos: 32.5}], source: gsc}
+    - {q: "what to do in tel aviv on shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 14, pos: 8}], source: gsc}
+    - {q: "דירות בכרם התימנים", tag: [hausse], pages: [{page: "/he", clics: 0, impr: 12, pos: 25.4}], source: gsc}
+    - {q: "where to stay in tel aviv? comparison", tag: [nouvelle], pages: [{page: "/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 12, pos: 3.3}], source: gsc}
+    - {q: "אירוע בר מצווה בבוקר", tag: [hausse], pages: [{page: "/he/blog/small-jewish-celebrations-venue-tel-aviv", clics: 0, impr: 11, pos: 14.2}], source: gsc}
+    - {q: "חופשת חנוכה בתל אביב", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 10, pos: 18.2}], source: gsc}
+    - {q: "que faire 3 jours tel-aviv", tag: [hausse], pages: [{page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", clics: 0, impr: 9, pos: 10.9}], source: gsc}
+    - {q: "ha-kerem", tag: [hausse], pages: [{page: "/", clics: 0, impr: 4, pos: 6}, {page: "/blog", clics: 0, impr: 1, pos: 6}, {page: "/he", clics: 0, impr: 2, pos: 3}, {page: "/he/about", clics: 0, impr: 1, pos: 6}], source: gsc}
+    - {q: "hanukkah in tel aviv", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 8, pos: 17.5}], source: gsc}
+    - {q: "shabbat in tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 8, pos: 4.4}], source: gsc}
+    - {q: "tel aviv on shabbat", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 1, pos: 32}, {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 6, pos: 9.2}], source: gsc}
+    - {q: "הכובשים 35 תל אביב", tag: [nouvelle], pages: [{page: "/he", clics: 2, impr: 7, pos: 6.4}, {page: "/he/about", clics: 0, impr: 1, pos: 11}, {page: "/he/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "tel aviv weekend break", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 6, pos: 16}], source: gsc}
+    - {q: "צימר תל אביב", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 6, pos: 1.2}], source: gsc}
+    - {q: "how to get from tel aviv to jerusalem on shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 5, pos: 7.6}], source: gsc}
+    - {q: "אירועים כשרים בתל אביב", tag: [nouvelle], pages: [{page: "/he/events", clics: 0, impr: 5, pos: 41}], source: gsc}
+    - {q: "entrata shabbat tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 4, pos: 10.5}], source: gsc}
+    - {q: "fruits secs kerem", tag: [nouvelle], pages: [{page: "/fr/blog/carmel-market-history-from-kerem-stalls", clics: 0, impr: 4, pos: 44.5}], source: gsc}
+    - {q: "מגיע לתל אביב לשלושה ימי עבודה, מחפש מלון נקי ושקט עם ארוחת בוקר טובה וקרוב לרכבת. מה מומלץ?", tag: [nouvelle], pages: [{page: "/he/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 4, pos: 7.3}], source: gsc}
+    - {q: "location de vacances tel aviv", tag: [nouvelle], pages: [{page: "/fr/blog/short-term-seasonal-rentals-tel-aviv", clics: 0, impr: 3, pos: 16}], source: gsc}
+    - {q: "sav ohara", tag: [nouvelle], pages: [{page: "/fr/contact", clics: 0, impr: 3, pos: 22.7}], source: gsc}
+    - {q: "tel aviv eruv", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 1, pos: 76}, {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 10.5}], source: gsc}
+    - {q: "tel aviv shabbat", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 1, pos: 7}, {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 3, pos: 11.3}], source: gsc}
+    - {q: "things to do in tel aviv on shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 3, pos: 3.7}], source: gsc}
+    - {q: "מגדלי יוקרה", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 3, pos: 94}], source: gsc}
+    - {q: "מגורי יוקרה בתל אביב", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 3, pos: 27}], source: gsc}
+    - {q: "צימרים בתל אביב", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 3, pos: 1}], source: gsc}
+    - {q: "banana beach tel aviv", tag: [nouvelle], pages: [{page: "/fr/blog/things-to-do-carmel-market-banana-beach-tel-aviv", clics: 0, impr: 2, pos: 11}], source: gsc}
+    - {q: "end shabbat tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 18.5}], source: gsc}
+    - {q: "hanukkah tel aviv", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 2, pos: 9}], source: gsc}
+    - {q: "restaurants open on shabbat in tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 11}], source: gsc}
+    - {q: "shabbat bus tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 11}], source: gsc}
+    - {q: "shabbat observant hotel jerusalem", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 2, pos: 45.5}], source: gsc}
+    - {q: "shabbat time tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 5}], source: gsc}
+    - {q: "what is open in tel aviv on shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 2, pos: 5.5}], source: gsc}
+    - {q: "what's better for tel aviv - hotel or serviced apartment?", tag: [nouvelle], pages: [{page: "/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 2, pos: 10}], source: gsc}
+    - {q: "דירות להשכרה בכרם התימנים", tag: [nouvelle], pages: [{page: "/he", clics: 0, impr: 2, pos: 40.5}], source: gsc}
+    - {q: "צימרים תל אביב", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 2, pos: 1}], source: gsc}
+    - {q: "קונסיירז'", tag: [nouvelle], pages: [{page: "/he/services", clics: 0, impr: 2, pos: 46}], source: gsc}
+    - {q: "96 hayarkon street tel aviv", tag: [nouvelle], pages: [{page: "/properties", clics: 0, impr: 1, pos: 67}], source: gsc}
+    - {q: "akerm", tag: [nouvelle], pages: [{page: "/fr", clics: 0, impr: 1, pos: 65}], source: gsc}
+    - {q: "alternative transport options", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 3}], source: gsc}
+    - {q: "awwww apartments", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 1, pos: 3}], source: gsc}
+    - {q: "bars", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "best neighborhoods in tel aviv", tag: [nouvelle], pages: [{page: "/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 1, pos: 28}], source: gsc}
+    - {q: "blikemah", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 48}], source: gsc}
+    - {q: "boutique events", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 13}], source: gsc}
+    - {q: "concierge services", tag: [nouvelle], pages: [{page: "/services", clics: 0, impr: 1, pos: 8}], source: gsc}
+    - {q: "cozy studio apartment", tag: [nouvelle], pages: [{page: "/properties/cozy-studio", clics: 0, impr: 1, pos: 9}], source: gsc}
+    - {q: "en tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 5}], source: gsc}
+    - {q: "feiras", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 4}], source: gsc}
+    - {q: "grocery delivery partner near me", tag: [nouvelle], pages: [{page: "/services", clics: 0, impr: 1, pos: 44}], source: gsc}
+    - {q: "hakerim", tag: [nouvelle], pages: [{page: "/", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "halls in the jewish qurter", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 28}], source: gsc}
+    - {q: "hanukkah 2026 food", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "historia", tag: [nouvelle], pages: [{page: "/blog/kerem-hateimanim-neighborhood-guide", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "home concierge", tag: [nouvelle], pages: [{page: "/services", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "in tel aviv", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 16}], source: gsc}
+    - {q: "israel itinerary 10 days", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "israel shabbat", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 3}], source: gsc}
+    - {q: "kenneth rozenberg", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 3}], source: gsc}
+    - {q: "kerem house", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 76}, {page: "/reservation", clics: 0, impr: 1, pos: 85}], source: gsc}
+    - {q: "kerem market", tag: [nouvelle], pages: [{page: "/blog/kerem-hateimanim-neighborhood-guide", clics: 0, impr: 1, pos: 37}], source: gsc}
+    - {q: "location courte duree", tag: [nouvelle], pages: [{page: "/fr/blog/short-term-seasonal-rentals-tel-aviv", clics: 0, impr: 1, pos: 8}], source: gsc}
+    - {q: "louer appartement tel aviv", tag: [nouvelle], pages: [{page: "/fr/blog/short-term-seasonal-rentals-tel-aviv", clics: 0, impr: 1, pos: 57}], source: gsc}
+    - {q: "luxury venue in israel", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 70}], source: gsc}
+    - {q: "marché du carmel", tag: [nouvelle], pages: [{page: "/fr/blog/things-to-do-carmel-market-banana-beach-tel-aviv", clics: 0, impr: 1, pos: 5}], source: gsc}
+    - {q: "masaryk square tel aviv", tag: [nouvelle], pages: [{page: "/blog", clics: 0, impr: 1, pos: 58}], source: gsc}
+    - {q: "name origin", tag: [nouvelle], pages: [{page: "/blog/kerem-hateimanim-neighborhood-guide", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "party room with kitchen", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 41}], source: gsc}
+    - {q: "pour escapes, family & occasions, est-ce que barrière ou four seasons fait mieux sur l'emplacement ? lequel choisir ?", tag: [nouvelle], pages: [{page: "/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 34}], source: gsc}
+    - {q: "pour luxe, palaces & excellence nationale, est-ce que barrière ou les airelles fait mieux sur le rapport qualité-prix ? lequel choisir ?", tag: [nouvelle], pages: [{page: "/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 38}], source: gsc}
+    - {q: "property highlights hotel", tag: [nouvelle], pages: [{page: "/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "qualité des suites en hôtel de luxe", tag: [nouvelle], pages: [{page: "/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 14}], source: gsc}
+    - {q: "sarona market", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 4}], source: gsc}
+    - {q: "shabbat buses tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "shabbat dinner tel aviv", tag: [nouvelle], pages: [{page: "/blog/shabbat-friendly-stays-tel-aviv", clics: 0, impr: 1, pos: 37}], source: gsc}
+    - {q: "shabbat shalom tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 28}], source: gsc}
+    - {q: "shabbat tel aviv today", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "shabbat times ashkelon", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "studio now tel aviv", tag: [nouvelle], pages: [{page: "/properties/cozy-studio", clics: 0, impr: 1, pos: 17}], source: gsc}
+    - {q: "tel aviv", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 7}], source: gsc}
+    - {q: "tel aviv long term vacation rentals", tag: [nouvelle], pages: [{page: "/blog/long-term-monthly-stays-tel-aviv", clics: 0, impr: 1, pos: 31}], source: gsc}
+    - {q: "travel", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 11}], source: gsc}
+    - {q: "walking routes", tag: [nouvelle], pages: [{page: "/blog/kerem-hateimanim-neighborhood-guide", clics: 0, impr: 1, pos: 37}], source: gsc}
+    - {q: "what are the best affordable event venues for small parties near me in israel?", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 1, pos: 1}, {page: "/events", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "what are the best affordable party rooms for birthday parties near me in israel?", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "אולם כשר", tag: [nouvelle], pages: [{page: "/events", clics: 0, impr: 1, pos: 97}], source: gsc}
+    - {q: "אירועי בוטיק בתל אביב", tag: [nouvelle], pages: [{page: "/he/events", clics: 0, impr: 1, pos: 40}], source: gsc}
+    - {q: "השוואה בין רמות אירוח במלונות מובילים בתל אביב", tag: [nouvelle], pages: [{page: "/he/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "השכרת דירות יוקרה", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 1, pos: 33}], source: gsc}
+    - {q: "השכרת דירת יוקרה", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 1, pos: 34}], source: gsc}
+    - {q: "ורכבת", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "חנוכה תל אביב", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 24}], source: gsc}
+    - {q: "כן תבדוק", tag: [nouvelle], pages: [{page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 4}], source: gsc}
+    - {q: "כרם", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 1, pos: 2}], source: gsc}
+    - {q: "כרם תל אביב", tag: [nouvelle], pages: [{page: "/he", clics: 0, impr: 1, pos: 4}], source: gsc}
+    - {q: "מה פתוח בתל אביב", tag: [nouvelle], pages: [{page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", clics: 0, impr: 1, pos: 25}], source: gsc}
+    - {q: "מקום לאירוע קד\"מ", tag: [nouvelle], pages: [{page: "/he/events", clics: 0, impr: 1, pos: 35}], source: gsc}
+    - {q: "מקום להתארגנות כלה", tag: [nouvelle], pages: [{page: "/", clics: 0, impr: 1, pos: 6}], source: gsc}
+    - {q: "סוויטה בבית מלון", tag: [nouvelle], pages: [{page: "/he/blog/luxury-apartment-vs-hotel-suite-tel-aviv", clics: 0, impr: 1, pos: 10}], source: gsc}
+    - {q: "ערב חג חנוכה", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 17}], source: gsc}
+    - {q: "צימר בתל אביב", tag: [nouvelle], pages: [{page: "/?utm_content=website_button", clics: 0, impr: 1, pos: 1}], source: gsc}
+    - {q: "קונסיירז תל אביב", tag: [nouvelle], pages: [{page: "/he/services", clics: 0, impr: 1, pos: 8}], source: gsc}
+    - {q: "תיווך דירות יוקרה בתל אביב", tag: [nouvelle], pages: [{page: "/he/properties", clics: 0, impr: 1, pos: 95}], source: gsc}
+    - {q: "תל אביב חנוכה", tag: [nouvelle], pages: [{page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", clics: 0, impr: 1, pos: 11}], source: gsc}
+    - {q: "תמונות", tag: [nouvelle], pages: [{page: "/he/blog/carmel-market-history-from-kerem-stalls", clics: 0, impr: 1, pos: 8}], source: gsc}
+
+  pages:
+    source: gsc
+    periode: "2026-11-01..2026-11-30"
+    periode_comparaison: "2026-10-01..2026-10-31"
+    appel: "search_analytics dimensions=page rowLimit=25000 type=web (nov : 93 lignes ; oct : 66 lignes)"
+    nb_lignes_total: 101
+    somme_clics_pages_nov: 90
+    somme_impr_pages_nov: 4393
+    somme_clics_pages_oct: 51
+    somme_impr_pages_oct: 2545
+    note: "Agrégation par page (somme des impressions par URL > total propriété). Absente = {clics: 0, impr: 0, ctr: 0, pos: null}."
+    lignes:
+    - {page: "https://www.orhakerem.com/blog/tel-aviv-on-shabbat-what-is-open-getting-around", nov: {clics: 15, impr: 1256, ctr: 1.2, pos: 7.2}, oct: {clics: 4, impr: 159, ctr: 2.5, pos: 6.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/kerem-hateimanim-neighborhood-guide", nov: {clics: 5, impr: 481, ctr: 1.0, pos: 7.9}, oct: {clics: 6, impr: 482, ctr: 1.2, pos: 9}, source: gsc}
+    - {page: "https://www.orhakerem.com/", nov: {clics: 12, impr: 291, ctr: 4.1, pos: 5.2}, oct: {clics: 12, impr: 345, ctr: 3.5, pos: 6.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/properties", nov: {clics: 0, impr: 269, ctr: 0.0, pos: 46.8}, oct: {clics: 0, impr: 319, ctr: 0.0, pos: 53.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", nov: {clics: 3, impr: 208, ctr: 1.4, pos: 7.1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=website_button", nov: {clics: 5, impr: 193, ctr: 2.6, pos: 8.6}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he", nov: {clics: 16, impr: 156, ctr: 10.3, pos: 7.8}, oct: {clics: 10, impr: 148, ctr: 6.8, pos: 6.9}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", nov: {clics: 0, impr: 141, ctr: 0.0, pos: 40.3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/events", nov: {clics: 2, impr: 116, ctr: 1.7, pos: 11.2}, oct: {clics: 2, impr: 71, ctr: 2.8, pos: 9.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", nov: {clics: 0, impr: 106, ctr: 0.0, pos: 5.8}, oct: {clics: 0, impr: 73, ctr: 0.0, pos: 9.4}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", nov: {clics: 2, impr: 97, ctr: 2.1, pos: 11.9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties", nov: {clics: 1, impr: 79, ctr: 1.3, pos: 9}, oct: {clics: 0, impr: 78, ctr: 0.0, pos: 9.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/events", nov: {clics: 2, impr: 65, ctr: 3.1, pos: 46.9}, oct: {clics: 0, impr: 33, ctr: 0.0, pos: 65.6}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/shabbat-friendly-stays-tel-aviv", nov: {clics: 0, impr: 62, ctr: 0.0, pos: 11.8}, oct: {clics: 1, impr: 79, ctr: 1.3, pos: 7.9}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/short-term-seasonal-rentals-tel-aviv", nov: {clics: 1, impr: 59, ctr: 1.7, pos: 9.8}, oct: {clics: 2, impr: 53, ctr: 3.8, pos: 8.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/about", nov: {clics: 1, impr: 57, ctr: 1.8, pos: 6.9}, oct: {clics: 0, impr: 50, ctr: 0.0, pos: 10.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/about", nov: {clics: 4, impr: 48, ctr: 8.3, pos: 5.6}, oct: {clics: 1, impr: 27, ctr: 3.7, pos: 6.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr", nov: {clics: 4, impr: 46, ctr: 8.7, pos: 8}, oct: {clics: 4, impr: 44, ctr: 9.1, pos: 3.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog", nov: {clics: 0, impr: 45, ctr: 0.0, pos: 19}, oct: {clics: 1, impr: 46, ctr: 2.2, pos: 26.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/kerem-hateimanim-street-names-yemenite-history", nov: {clics: 0, impr: 43, ctr: 0.0, pos: 16.5}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 5.2}, source: gsc}
+    - {page: "https://www.orhakerem.com/services", nov: {clics: 1, impr: 29, ctr: 3.4, pos: 16.2}, oct: {clics: 1, impr: 35, ctr: 2.9, pos: 11.2}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/carmel-market-history-from-kerem-stalls", nov: {clics: 0, impr: 29, ctr: 0.0, pos: 7.2}, oct: {clics: 0, impr: 26, ctr: 0.0, pos: 6.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog", nov: {clics: 0, impr: 27, ctr: 0.0, pos: 17.3}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 21.3}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/kerem-hateimanim-history-vineyard-before-tel-aviv", nov: {clics: 0, impr: 23, ctr: 0.0, pos: 32.2}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 10}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", nov: {clics: 1, impr: 22, ctr: 4.5, pos: 7.1}, oct: {clics: 0, impr: 30, ctr: 0.0, pos: 8.3}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", nov: {clics: 1, impr: 21, ctr: 4.8, pos: 4.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", nov: {clics: 3, impr: 20, ctr: 15.0, pos: 6.8}, oct: {clics: 0, impr: 15, ctr: 0.0, pos: 8.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/contact", nov: {clics: 0, impr: 20, ctr: 0.0, pos: 25.3}, oct: {clics: 0, impr: 5, ctr: 0.0, pos: 4.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/faq", nov: {clics: 0, impr: 19, ctr: 0.0, pos: 7.2}, oct: {clics: 1, impr: 33, ctr: 3.0, pos: 10.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/reservation", nov: {clics: 0, impr: 17, ctr: 0.0, pos: 12.7}, oct: {clics: 0, impr: 19, ctr: 0.0, pos: 16.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi", nov: {clics: 1, impr: 16, ctr: 6.3, pos: 20.2}, oct: {clics: 0, impr: 52, ctr: 0.0, pos: 11}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/kerem-hateimanim-history-vineyard-before-tel-aviv", nov: {clics: 0, impr: 16, ctr: 0.0, pos: 7.3}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 15.6}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/contact", nov: {clics: 0, impr: 15, ctr: 0.0, pos: 3.7}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 17.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/services", nov: {clics: 0, impr: 14, ctr: 0.0, pos: 27}, oct: {clics: 0, impr: 17, ctr: 0.0, pos: 24.9}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/contact", nov: {clics: 0, impr: 14, ctr: 0.0, pos: 13.4}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 5}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/kerem-hateimanim-street-names-yemenite-history", nov: {clics: 1, impr: 14, ctr: 7.1, pos: 4.9}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 4.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/carmel-market-history-from-kerem-stalls", nov: {clics: 1, impr: 13, ctr: 7.7, pos: 19.1}, oct: {clics: 0, impr: 27, ctr: 0.0, pos: 8.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/reservation", nov: {clics: 1, impr: 13, ctr: 7.7, pos: 2.9}, oct: {clics: 0, impr: 9, ctr: 0.0, pos: 1.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/private-events-tel-aviv-intimate-celebrations", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 12, ctr: 0.0, pos: 6.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/small-jewish-celebrations-venue-tel-aviv", nov: {clics: 0, impr: 12, ctr: 0.0, pos: 13.3}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 18.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/events", nov: {clics: 1, impr: 12, ctr: 8.3, pos: 15.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", nov: {clics: 1, impr: 11, ctr: 9.1, pos: 5.8}, oct: {clics: 1, impr: 8, ctr: 12.5, pos: 6.6}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/long-term-monthly-stays-tel-aviv", nov: {clics: 0, impr: 11, ctr: 0.0, pos: 11.5}, oct: {clics: 1, impr: 5, ctr: 20.0, pos: 8.2}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/properties", nov: {clics: 1, impr: 11, ctr: 9.1, pos: 5.1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/luxury-apartment-vs-hotel-suite-tel-aviv", nov: {clics: 0, impr: 11, ctr: 0.0, pos: 9.2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/things-to-do-carmel-market-banana-beach-tel-aviv", nov: {clics: 0, impr: 10, ctr: 0.0, pos: 5.3}, oct: {clics: 0, impr: 22, ctr: 0.0, pos: 5.2}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/kerem-hateimanim-history-vineyard-before-tel-aviv", nov: {clics: 0, impr: 9, ctr: 0.0, pos: 7.9}, oct: {clics: 1, impr: 8, ctr: 12.5, pos: 12.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/things-to-do-carmel-market-banana-beach-tel-aviv", nov: {clics: 0, impr: 9, ctr: 0.0, pos: 8.2}, oct: {clics: 0, impr: 4, ctr: 0.0, pos: 4}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/things-to-do-carmel-market-banana-beach-tel-aviv", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 3.8}, oct: {clics: 0, impr: 12, ctr: 0.0, pos: 6.9}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/penthouse-vs-studio-which-or-hakerem-apartment", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 7.1}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 4.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/luxury-apartment-vs-hotel-suite-tel-aviv", nov: {clics: 0, impr: 8, ctr: 0.0, pos: 7.1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/short-term-seasonal-rentals-tel-aviv", nov: {clics: 0, impr: 7, ctr: 0.0, pos: 14.7}, oct: {clics: 0, impr: 25, ctr: 0.0, pos: 14.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/cozy-studio", nov: {clics: 0, impr: 7, ctr: 0.0, pos: 18.1}, oct: {clics: 0, impr: 9, ctr: 0.0, pos: 10.6}, source: gsc}
+    - {page: "https://www.orhakerem.com/privacy", nov: {clics: 1, impr: 7, ctr: 14.3, pos: 7.9}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 2.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/best-time-to-visit-tel-aviv", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 4.2}, oct: {clics: 0, impr: 18, ctr: 0.0, pos: 6.1}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/short-term-seasonal-rentals-tel-aviv", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 8.4}, oct: {clics: 0, impr: 15, ctr: 0.0, pos: 7.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/terms", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 6.6}, oct: {clics: 0, impr: 12, ctr: 0.0, pos: 6.4}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/kerem-hateimanim-street-names-yemenite-history", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 2.2}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 19}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 8.4}, oct: {clics: 0, impr: 8, ctr: 0.0, pos: 5.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/small-jewish-celebrations-venue-tel-aviv", nov: {clics: 0, impr: 5, ctr: 0.0, pos: 6}, oct: {clics: 0, impr: 3, ctr: 0.0, pos: 5.7}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/book-tel-aviv-apartment-directly-with-confidence", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 7.3}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", nov: {clics: 0, impr: 4, ctr: 0.0, pos: 34.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/carmel-market-history-from-kerem-stalls", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 6.7}, oct: {clics: 0, impr: 12, ctr: 0.0, pos: 7.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/reservation", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 13}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 1}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/services", nov: {clics: 0, impr: 3, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/ben-gurion-airport-to-kerem-hateimanim-tel-aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 2.5}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/faq", nov: {clics: 1, impr: 2, ctr: 50.0, pos: 4.5}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/book-direct-vs-airbnb-or-hakerem", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 4.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/long-term-monthly-stays-tel-aviv", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 7.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link", nov: {clics: 0, impr: 2, ctr: 0.0, pos: 1.5}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/long-term-monthly-stays-tel-aviv", nov: {clics: 1, impr: 1, ctr: 100.0, pos: 1}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/properties/penthouse-jacuzzi", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 7}, oct: {clics: 2, impr: 5, ctr: 40.0, pos: 4.8}, source: gsc}
+    - {page: "https://www.orhakerem.com/cancellation", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/about", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 6}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/faq", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYY0WwxKn1Mx2CqqpQqKAINVEzM3iv1lrO27KGmgN_-YrH2jFewVo17RQoAuH5FrZrJEaxZP5Oj9EFxxQ7co0GlIhIUVrQ%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 2}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYYDKgSZ9ZS4_UB_B-_IN0VzwMLrT-diNq-Huyv8E2OJcxqw0OyeDOhxVspOOY8V1NCnlAUrXJuu6mAsuOO_bfwiWnPgxA%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYYN4fyugXWdyfKvz_-TVxc5l50Ubfeh-BvzzExXFzgyVPcaAm3EYCRHuWRlg_DtQLaiucpzRx0SCLboJ5-kwACGxd7HTQ%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYYhE8wg6FxY60AeGLYjRIIc5Y4-gvZCVa1khtvSHR79gqCyx7wdEn2twLm3u1b91gheoBqYguEyD7VGZ1E71XDuhEsqdA%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYYxgyX5VCtRoe8ZiCgD5emQz4IieexHB-EobhVjQL-3CEXnpGizBmV69m8eiPipenoihzIaZPIUsrYrmG-dXRTgViuReQ%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYZSGXyiGb0S5f7njUEQFAvSgGVSvo-HNj7qjLYJL6DRyJxdnIaITz8MjtR7F0A3VXIyqWkPgjB-lrBPHmoIbJXN1hm9Ww%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYZqGqL4YhsxN2kDp2FrSy63s2YaTRFk8SU_j7nmU6FsZLzQaO6YgT0l84XXmpMYhZG88WdUaD_o_jrcNKi1Q00YWZwDoA%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 3}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYZyUTgdX3QoHZePTrmbvKwhGQ5bYcDGyWa9smnSGt27mQKOJN7oBmfVvSfu0Iyj3OsT6qMzbjxv8M2OyWmcyVAaHqa89w%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 21}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYa79TIwaTknJnkk1R3bLqC8rO9kRnOWX2dTeDpRV4wzUOrHpEE4j9a3NR1UymMHrziHXAeDxwIDRohMW8E0ga8nbqCj3A%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaD7kXhKDkilx0SVgKV-wHUbv4gWSJWwPeCWyiDwURw-0pylpWu3JKaO8T5iaJwGVc5uAIav3U-jYTKLVO1i2Zn8TR-ow%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 21}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaKfAUv0INXY0Llqph7pfEdGDjRqz6q2xnzSsc622Iu2IlrXUK8CtJxz1gUODCZSXpYHBI1WYTiiFA6FVzwe4qldIUwzA%3D%3D", nov: {clics: 1, impr: 1, ctr: 100.0, pos: 9}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaPXqOzUjdj4dnBiylr6r-FoCTg31MWaDg2YzHcj4h4VNJz8mDbPv9dk5GH-KVIXRhRSg193SWe6j29vKck_nbtpqIBgQ%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaYC9W6g4BLLIM0QOPOACv7K7G1E74UJMW91W4YNWmf93bll3B7OBnnvNox_mHBpFa9Z8QraOUCU0NXlLd7ZyxexLSC1w%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYaYGNn-mJMpBebe75t_mchOivmp8fdI7TXXEUzInduS0YcfPbf_Rmdw4j4HZsrHkyidLNjepRJW-DIKzHXF-917L5R8CA%3D%3D", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 11}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYanE7XpsRb2fzKDclmMtBkkPsWh966pBzcYQ7pBeJ0f2OgcI_DfVFFyCgUNpYRIz-LwydFFadcI8hH9RRHFYcra_GPJJw%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 21}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYassAFUb2d0B16cEgCZ_ybdG-gEKCNglI9cEhVwOy4cCk1QLhZtiW-aT9J5DJTxIQLm061IGoVwFpdUSoq6ive6PB3EKA%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 1}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYb1RMmsByiN23DcTFmsr1BkLJclAkgsoI4PheogLWhcRKxYpIn8CsHWJkqhq9b1V8xP8O75oVD1UJVwa-vzvqBHB3cBfw%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 4}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link&rwg_token=ALcMQYblVhqYHV3-tdnmE-hsyylYRJoKSBLtqilxQ32w4aEoKgNMJ7K4nxwqd2KyDWQQPJl3i2JD077K6fqrpPNAq6_9xQKEbA%3D%3D&source=cat", nov: {clics: 0, impr: 1, ctr: 0.0, pos: 21}, oct: {clics: 0, impr: 0, ctr: 0, pos: null}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/private-events-tel-aviv-intimate-celebrations", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 6, ctr: 0.0, pos: 4}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/how-far-is-kerem-hateimanim-from-the-beach", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 5.5}, source: gsc}
+    - {page: "https://www.orhakerem.com/blog/small-jewish-celebrations-venue-tel-aviv", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 5}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/properties/cozy-studio", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 2, ctr: 0.0, pos: 5}, source: gsc}
+    - {page: "https://www.orhakerem.com/fr/blog/book-tel-aviv-apartment-directly-with-confidence", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 23}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/blog/private-events-tel-aviv-intimate-celebrations", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 1, impr: 1, ctr: 100.0, pos: 15}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/privacy", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, source: gsc}
+    - {page: "https://www.orhakerem.com/he/terms", nov: {clics: 0, impr: 0, ctr: 0, pos: null}, oct: {clics: 0, impr: 1, ctr: 0.0, pos: 8}, source: gsc}
+
+  mesures_report:
+    # 5a — small-jewish / private-events (filtre page regex sur les deux slugs, dimension page ; locale absente = 0)
+    articles_evenements:
+      source: gsc
+      appel: "search_analytics dimensions=page pageFilter=regex:(small-jewish-celebrations-venue-tel-aviv|private-events-tel-aviv-intimate-celebrations) par mois"
+      forme_url: "https://www.orhakerem.com/blog/<slug> (en, sans préfixe), /fr/blog/<slug>, /he/blog/<slug> — conforme au tableau Pages"
+      small_jewish_celebrations_venue_tel_aviv:
+        en: {sep: {clics: 0, impr: 6}, oct: {clics: 0, impr: 2}, nov: {clics: 0, impr: 0}, source: gsc}
+        fr: {sep: {clics: 0, impr: 14}, oct: {clics: 0, impr: 3}, nov: {clics: 0, impr: 5}, source: gsc}
+        he: {sep: {clics: 0, impr: 3}, oct: {clics: 0, impr: 6}, nov: {clics: 0, impr: 12}, source: gsc}
+        total_par_mois: {sep: {clics: 0, impr: 23}, oct: {clics: 0, impr: 11}, nov: {clics: 0, impr: 17}, source: gsc}
+        cumul_3_locales_2026-09-01_2026-11-30: {clics: 0, impr: 51, source: gsc}
+        requete_nov: "he : `אירוע בר מצווה בבוקר` 11 impr, pos 14,2 (seule requête nommée vers cette page en nov)"
+      private_events_tel_aviv_intimate_celebrations:
+        en: {sep: {clics: 0, impr: 6}, oct: {clics: 0, impr: 12}, nov: {clics: 0, impr: 12}, source: gsc}
+        fr: {sep: {clics: 1, impr: 8}, oct: {clics: 0, impr: 6}, nov: {clics: 0, impr: 0}, source: gsc}
+        he: {sep: {clics: 0, impr: 0}, oct: {clics: 1, impr: 1}, nov: {clics: 0, impr: 0}, source: gsc}
+        total_par_mois: {sep: {clics: 1, impr: 14}, oct: {clics: 1, impr: 19}, nov: {clics: 0, impr: 12}, source: gsc}
+        cumul_3_locales_2026-09-01_2026-11-30: {clics: 2, impr: 45, source: gsc}
+
+    # 5b — marque
+    marque_or_hakerem_exact:
+      source: gsc
+      appel: "search_analytics dimensions=query,date queryFilter=regex:^or hakerem$ 2026-09-01..2026-11-30"
+      nov: {periode: "2026-11-01..2026-11-30", impr: 0, clics: 0, pos: null, source: gsc}
+      oct: {periode: "2026-10-01..2026-10-31", impr: 0, clics: 0, pos: null, source: gsc}
+      sep: {periode: "2026-09-01..2026-09-30", impr: 14, clics: 6, pos: 1.5, source: gsc}
+      detail_sep: "01/09 5 impr 1 clic ; 02/09 3 impr 0 ; 08/09 1 impr 1 ; 09/09 2 impr 1 ; 10/09 3 impr 3 — aucune ligne après le 10/09"
+      controle_variantes: "regex:(or ha ?kerem|orhakerem|אור הכרם) sur 2026-10-01..2026-11-30 : aucune donnée"
+    filtre_contient_hakerem_nov:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      usage: "information seulement, hors mesure"
+      impr: 105
+      clics: 3
+      requetes:
+      - {q: "hakerem luxury apartments", clics: 2, impr: 74, pos: 4.4, source: gsc}
+      - {q: "hakerem", clics: 1, impr: 31, pos: 12.6, source: gsc}
+    filtre_contient_kerem_nov:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      usage: "information seulement ; filtre latin, n'inclut pas l'hébreu כרם"
+      impr: 356
+      clics: 3
+      requetes:
+      - {q: "kerem hateimanim", clics: 0, impr: 222, pos: 14.2, source: gsc}
+      - {q: "hakerem luxury apartments", clics: 2, impr: 74, pos: 4.4, source: gsc}
+      - {q: "hakerem", clics: 1, impr: 31, pos: 12.6, source: gsc}
+      - {q: "ha-kerem", clics: 0, impr: 8, pos: 5.3, source: gsc}
+      - {q: "kerem ha teimanim", clics: 0, impr: 6, pos: 8.8, source: gsc}
+      - {q: "kerem hateimanim tel aviv", clics: 0, impr: 5, pos: 6.2, source: gsc}
+      - {q: "fruits secs kerem", clics: 0, impr: 4, pos: 44.5, source: gsc}
+      - {q: "kerem tel aviv", clics: 0, impr: 4, pos: 8.3, source: gsc}
+      - {q: "kerem house", clics: 0, impr: 1, pos: 76, source: gsc}
+      - {q: "kerem market", clics: 0, impr: 1, pos: 37, source: gsc}
+
+    # 5c — lectures H1-H7
+    lectures_h:
+      position_site_sep_hors_03_08:
+        source: gsc
+        periode: "2026-09-01..2026-09-30 hors 2026-09-03..2026-09-08"
+        clics: 40
+        impr: 1579
+        position: 13.1
+        rappel_sep_complet: {clics: 49, impr: 2971, position: 11.3, source: gsc}
+        rappel_03_08_09: {clics: 9, impr: 1392, source: gsc}
+      pays_site_2026-09-03_2026-09-08:
+        source: gsc
+        periode: "2026-09-03..2026-09-08"
+        appel: "search_analytics dimensions=country"
+        nb_pays: 89
+        total: {clics: 9, impr: 1392, source: gsc}
+        pays:
+        - {pays: isr, clics: 6, impr: 230, pos: 21.2, source: gsc}
+        - {pays: usa, clics: 3, impr: 648, pos: 6.8, source: gsc}
+        - {pays: ind, clics: 0, impr: 43, pos: 11.4, source: gsc}
+        - {pays: bra, clics: 0, impr: 38, pos: 6.1, source: gsc}
+        - {pays: can, clics: 0, impr: 37, pos: 8.1, source: gsc}
+        - {pays: gbr, clics: 0, impr: 33, pos: 7.7, source: gsc}
+        - {pays: fra, clics: 0, impr: 23, pos: 7.2, source: gsc}
+        - {pays: are, clics: 0, impr: 22, pos: 4.5, source: gsc}
+        - {pays: aus, clics: 0, impr: 17, pos: 8.8, source: gsc}
+        - {pays: mys, clics: 0, impr: 17, pos: 9.6, source: gsc}
+        - {pays: mex, clics: 0, impr: 15, pos: 6.2, source: gsc}
+        - {pays: ita, clics: 0, impr: 14, pos: 7.0, source: gsc}
+        - {pays: deu, clics: 0, impr: 13, pos: 7.7, source: gsc}
+        - {pays: "76 autres pays (1 à 12 impr chacun)", clics: 0, impr: 242, source: gsc}
+      h4_accueil_9_17_impr_par_jour_03_08_09:
+        source: gsc
+        page: "https://www.orhakerem.com/"
+        valeurs: {"2026-09-03": 9, "2026-09-04": 7, "2026-09-05": 8, "2026-09-06": 14, "2026-09-07": 13, "2026-09-08": 17}
+        reponse: non
+        detail: "04/09 (7) et 05/09 (8) hors de 9-17 ; les 4 autres jours dans la plage"
+      inspection_article_plage:
+        source: gsc
+        url: "https://www.orhakerem.com/blog/how-far-is-kerem-hateimanim-from-the-beach"
+        appel: "inspect_url le 2026-12-03"
+        couverture: "Submitted and indexed"
+        indexation: INDEXING_ALLOWED
+        verdict: PASS
+        derniere_exploration: "2026-09-22T01:41:23Z"
+        explore_par: MOBILE
+        robots_txt: ALLOWED
+        recuperation: SUCCESSFUL
+        canonique: "non renvoyée par l'outil inspect_url du MCP"
+        impr_oct: 2
+        impr_nov: 0
+
+    # 5d — requêtes plage nommées
+    requetes_plage_nov:
+      source: gsc
+      periode: "2026-11-01..2026-11-30"
+      seuil_report: 30
+      lecture_mot_entier:
+        source: gsc
+        definition: "requêtes contenant beach, plage, חוף, ים (mot isolé), banana, gordon, frishman, jerusalem beach ou `חוף ליד שוק הכרמל`"
+        impr: 2
+        clics: 0
+        requetes:
+        - {q: "banana beach tel aviv", clics: 0, impr: 2, pos: 11.0, page: "/fr/blog/things-to-do-carmel-market-banana-beach-tel-aviv", source: gsc}
+        chouf_lid_shouk_hacarmel: {q: "חוף ליד שוק הכרמל", impr: 0, clics: 0, source: gsc}
+      lecture_filtre_litteral:
+        source: gsc
+        appel: "queryFilter=regex:(beach|plage|חוף|ים|banana|gordon|frishman|jerusalem beach) — 'ים' y matche aussi le suffixe pluriel hébreu"
+        impr: 73
+        clics: 2
+        requetes:
+        - {q: "כרם התימנים", impr: 22, clics: 0, pos: 17.1, faux_positif: true, source: gsc}
+        - {q: "אירועים פרטיים", impr: 16, clics: 0, pos: 36.3, faux_positif: true, source: gsc}
+        - {q: "דירות בכרם התימנים", impr: 12, clics: 0, pos: 25.4, faux_positif: true, source: gsc}
+        - {q: "הכובשים 35 תל אביב", impr: 7, clics: 2, pos: 6.4, faux_positif: true, source: gsc}
+        - {q: "אירועים כשרים בתל אביב", impr: 5, clics: 0, pos: 41.0, faux_positif: true, source: gsc}
+        - {q: "צימרים בתל אביב", impr: 3, clics: 0, pos: 1.0, faux_positif: true, source: gsc}
+        - {q: "banana beach tel aviv", impr: 2, clics: 0, pos: 11.0, faux_positif: false, source: gsc}
+        - {q: "דירות להשכרה בכרם התימנים", impr: 2, clics: 0, pos: 40.5, faux_positif: true, source: gsc}
+        - {q: "צימרים תל אביב", impr: 2, clics: 0, pos: 1.0, faux_positif: true, source: gsc}
+        - {q: "השוואה בין רמות אירוח במלונות מובילים בתל אביב", impr: 1, clics: 0, pos: 10.0, faux_positif: true, source: gsc}
+        - {q: "כרם התימנים תל אביב", impr: 1, clics: 0, pos: 8.0, faux_positif: true, source: gsc}
+      rappel_3m_requetes_plage: "sur 2026-09-01..2026-11-30 (table 3 mois) : closest beach to kerem hateimanim tel aviv 12, kerem hateimanim distance to beach tel aviv 12, kerem hateimanim tel aviv distance to beach 18, distance kerem hateimanim to hilton beach tel aviv 1, gordon street tel aviv 1, banana beach tel aviv 2 — toutes 0 en nov sauf banana beach (source: gsc)"
+
+    # 5e — inspection et impressions des articles du 05/11
+    articles_05_11:
+      source: gsc
+      appel: "inspect_url le 2026-12-03 ; impressions = tableau Pages nov (2026-11-01..2026-11-30)"
+      canonique: "non renvoyée par l'outil inspect_url du MCP (champ absent de la réponse) — à lire dans l'interface si nécessaire"
+      hanukkah_tel_aviv_sufganiyot_candle_lighting:
+      - {url: "https://www.orhakerem.com/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T07:25:53Z", nov: {clics: 3, impr: 208, ctr: 1.4, pos: 7.1}, source: gsc}
+      - {url: "https://www.orhakerem.com/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T07:35:53Z", nov: {clics: 1, impr: 21, ctr: 4.8, pos: 4.5}, source: gsc}
+      - {url: "https://www.orhakerem.com/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T07:35:49Z", nov: {clics: 2, impr: 97, ctr: 2.1, pos: 11.9}, source: gsc}
+      hanukkah_total_3_locales_nov: {clics: 6, impr: 326, source: gsc}
+      luxury_apartment_vs_hotel_suite_tel_aviv:
+      - {url: "https://www.orhakerem.com/blog/luxury-apartment-vs-hotel-suite-tel-aviv", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T13:43:07Z", nov: {clics: 0, impr: 8, ctr: 0, pos: 7.1}, source: gsc}
+      - {url: "https://www.orhakerem.com/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T13:39:43Z", nov: {clics: 0, impr: 4, ctr: 0, pos: 34.5}, source: gsc}
+      - {url: "https://www.orhakerem.com/he/blog/luxury-apartment-vs-hotel-suite-tel-aviv", couverture: "Submitted and indexed", verdict: PASS, derniere_exploration: "2026-11-05T07:35:31Z", nov: {clics: 0, impr: 11, ctr: 0, pos: 9.2}, source: gsc}
+      luxury_total_3_locales_nov: {clics: 0, impr: 23, source: gsc}
+
+    # 5f — URL modifiées le 05/11 (le brief annonce 12 URL, en liste 8 : relevé sur les 8)
+    baselines_05_11:
+      source: gsc
+      appel: "search_analytics dimensions=page, filtre page regex exact sur les 8 URL"
+      apres_mep: "2026-11-06..2026-11-30"
+      nov_entier: "2026-11-01..2026-11-30"
+      lignes:
+      - {page: "https://www.orhakerem.com/", apres: {clics: 11, impr: 231, ctr: 4.8, pos: 5.3}, nov: {clics: 12, impr: 291, ctr: 4.1, pos: 5.2}, source: gsc}
+      - {page: "https://www.orhakerem.com/he", apres: {clics: 16, impr: 138, ctr: 11.6, pos: 8.1}, nov: {clics: 16, impr: 156, ctr: 10.3, pos: 7.8}, source: gsc}
+      - {page: "https://www.orhakerem.com/he/properties", apres: {clics: 0, impr: 221, ctr: 0, pos: 44.2}, nov: {clics: 0, impr: 269, ctr: 0, pos: 46.8}, source: gsc}
+      - {page: "https://www.orhakerem.com/properties", apres: {clics: 1, impr: 56, ctr: 1.8, pos: 9.2}, nov: {clics: 1, impr: 79, ctr: 1.3, pos: 9.0}, source: gsc}
+      - {page: "https://www.orhakerem.com/properties/penthouse-jacuzzi", apres: {clics: 1, impr: 10, ctr: 10.0, pos: 25.3}, nov: {clics: 1, impr: 16, ctr: 6.3, pos: 20.2}, source: gsc}
+      - {page: "https://www.orhakerem.com/he/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", apres: {clics: 0, impr: 94, ctr: 0, pos: 5.7}, nov: {clics: 0, impr: 106, ctr: 0, pos: 5.8}, source: gsc}
+      - {page: "https://www.orhakerem.com/fr/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", apres: {clics: 1, impr: 18, ctr: 5.6, pos: 7.5}, nov: {clics: 1, impr: 22, ctr: 4.5, pos: 7.1}, source: gsc}
+      - {page: "https://www.orhakerem.com/blog/kerem-hateimanim-neighborhood-guide", apres: {clics: 5, impr: 402, ctr: 1.2, pos: 8.2}, nov: {clics: 5, impr: 481, ctr: 1.0, pos: 7.9}, source: gsc}
+      accueil_28_jours:
+        source: gsc
+        page: "https://www.orhakerem.com/ (URL exacte, hors variantes ?utm_…)"
+        apres: {periode: "2026-11-03..2026-11-30", clics: 11, impr: 267, ctr: 4.1, pos: 5.3, source: gsc}
+        avant: {periode: "2026-10-06..2026-11-02", clics: 13, impr: 315, ctr: 4.1, pos: 5.7, source: gsc}
+        variante_gbp_nov: {page: "https://www.orhakerem.com/?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=website_button", periode: "2026-11-01..2026-11-30", clics: 5, impr: 193, ctr: 2.6, pos: 8.6, oct_impr: 0, source: gsc}
+
+    # 5g — guide de réservation directe (ba593ed, 23/11) et /events, par semaine de novembre
+    slug_guide_reservation_directe: "book-tel-aviv-apartment-directly-with-confidence (git show --stat ba593ed)"
+    serie_site_2026-08-25_2026-09-20:
+      source: gsc
+      periode: "2026-08-25..2026-09-20"
+      appel: "search_analytics dimensions=date type=web"
+      jours:
+      - {date: "2026-08-25", clics: 4, impr: 74, pos: 13.7, source: gsc}
+      - {date: "2026-08-26", clics: 2, impr: 84, pos: 15.5, source: gsc}
+      - {date: "2026-08-27", clics: 1, impr: 80, pos: 18.7, source: gsc}
+      - {date: "2026-08-28", clics: 0, impr: 66, pos: 18.9, source: gsc}
+      - {date: "2026-08-29", clics: 1, impr: 64, pos: 17.6, source: gsc}
+      - {date: "2026-08-30", clics: 1, impr: 72, pos: 18.7, source: gsc}
+      - {date: "2026-08-31", clics: 3, impr: 64, pos: 24.2, source: gsc}
+      - {date: "2026-09-01", clics: 1, impr: 80, pos: 14.9, source: gsc}
+      - {date: "2026-09-02", clics: 2, impr: 76, pos: 11.8, source: gsc}
+      - {date: "2026-09-03", clics: 1, impr: 190, pos: 10.3, source: gsc}
+      - {date: "2026-09-04", clics: 2, impr: 259, pos: 8.7, source: gsc}
+      - {date: "2026-09-05", clics: 0, impr: 212, pos: 9.2, source: gsc}
+      - {date: "2026-09-06", clics: 4, impr: 257, pos: 9, source: gsc}
+      - {date: "2026-09-07", clics: 1, impr: 248, pos: 9.7, source: gsc}
+      - {date: "2026-09-08", clics: 1, impr: 226, pos: 8.9, source: gsc}
+      - {date: "2026-09-09", clics: 1, impr: 58, pos: 19.4, source: gsc}
+      - {date: "2026-09-10", clics: 4, impr: 52, pos: 19.5, source: gsc}
+      - {date: "2026-09-11", clics: 0, impr: 42, pos: 19.8, source: gsc}
+      - {date: "2026-09-12", clics: 1, impr: 87, pos: 15.9, source: gsc}
+      - {date: "2026-09-13", clics: 1, impr: 63, pos: 15.4, source: gsc}
+      - {date: "2026-09-14", clics: 2, impr: 67, pos: 20.7, source: gsc}
+      - {date: "2026-09-15", clics: 1, impr: 66, pos: 17.9, source: gsc}
+      - {date: "2026-09-16", clics: 0, impr: 81, pos: 13.7, source: gsc}
+      - {date: "2026-09-17", clics: 0, impr: 61, pos: 12.8, source: gsc}
+      - {date: "2026-09-18", clics: 2, impr: 65, pos: 12.2, source: gsc}
+      - {date: "2026-09-19", clics: 3, impr: 66, pos: 9.6, source: gsc}
+      - {date: "2026-09-20", clics: 1, impr: 36, pos: 11.6, source: gsc}
+    serie_article_plage_2026-08-25_2026-09-20:
+      source: gsc
+      page: "https://www.orhakerem.com/blog/how-far-is-kerem-hateimanim-from-the-beach"
+      periode: "2026-08-25..2026-09-20"
+      appel: "search_analytics dimensions=date,page, filtre page regex exact ^...$ ; jour absent de la réponse = 0 impression, pos null"
+      jours:
+      - {date: "2026-08-25", clics: 0, impr: 5, pos: 4.8, source: gsc}
+      - {date: "2026-08-26", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-08-27", clics: 0, impr: 6, pos: 5.2, source: gsc}
+      - {date: "2026-08-28", clics: 0, impr: 1, pos: 4, source: gsc}
+      - {date: "2026-08-29", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-08-30", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-08-31", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-01", clics: 0, impr: 1, pos: 8, source: gsc}
+      - {date: "2026-09-02", clics: 0, impr: 5, pos: 4.2, source: gsc}
+      - {date: "2026-09-03", clics: 0, impr: 38, pos: 5.1, source: gsc}
+      - {date: "2026-09-04", clics: 0, impr: 112, pos: 4.6, source: gsc}
+      - {date: "2026-09-05", clics: 0, impr: 88, pos: 5.2, source: gsc}
+      - {date: "2026-09-06", clics: 0, impr: 99, pos: 5.3, source: gsc}
+      - {date: "2026-09-07", clics: 0, impr: 97, pos: 5.3, source: gsc}
+      - {date: "2026-09-08", clics: 0, impr: 86, pos: 5.3, source: gsc}
+      - {date: "2026-09-09", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-10", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-11", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-12", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-13", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-14", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-15", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-16", clics: 0, impr: 1, pos: 4, source: gsc}
+      - {date: "2026-09-17", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-18", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-19", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-20", clics: 0, impr: 0, pos: null, source: gsc}
+      total: {clics: 0, impr: 539, source: gsc}
+    serie_blog_2026-08-25_2026-09-20:
+      source: gsc
+      page: "https://www.orhakerem.com/blog"
+      periode: "2026-08-25..2026-09-20"
+      appel: "search_analytics dimensions=date,page, filtre page regex exact ^...$ ; jour absent de la réponse = 0 impression, pos null"
+      jours:
+      - {date: "2026-08-25", clics: 0, impr: 3, pos: 41.7, source: gsc}
+      - {date: "2026-08-26", clics: 0, impr: 1, pos: 40, source: gsc}
+      - {date: "2026-08-27", clics: 0, impr: 7, pos: 17.7, source: gsc}
+      - {date: "2026-08-28", clics: 0, impr: 2, pos: 43.5, source: gsc}
+      - {date: "2026-08-29", clics: 0, impr: 1, pos: 38, source: gsc}
+      - {date: "2026-08-30", clics: 0, impr: 2, pos: 22.5, source: gsc}
+      - {date: "2026-08-31", clics: 0, impr: 2, pos: 38, source: gsc}
+      - {date: "2026-09-01", clics: 0, impr: 6, pos: 24.8, source: gsc}
+      - {date: "2026-09-02", clics: 0, impr: 4, pos: 14, source: gsc}
+      - {date: "2026-09-03", clics: 0, impr: 19, pos: 7.8, source: gsc}
+      - {date: "2026-09-04", clics: 0, impr: 49, pos: 9.1, source: gsc}
+      - {date: "2026-09-05", clics: 0, impr: 25, pos: 8.9, source: gsc}
+      - {date: "2026-09-06", clics: 0, impr: 50, pos: 8.9, source: gsc}
+      - {date: "2026-09-07", clics: 0, impr: 44, pos: 8, source: gsc}
+      - {date: "2026-09-08", clics: 0, impr: 38, pos: 8.1, source: gsc}
+      - {date: "2026-09-09", clics: 0, impr: 2, pos: 19, source: gsc}
+      - {date: "2026-09-10", clics: 0, impr: 2, pos: 17.5, source: gsc}
+      - {date: "2026-09-11", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-12", clics: 0, impr: 0, pos: null, source: gsc}
+      - {date: "2026-09-13", clics: 0, impr: 1, pos: 32, source: gsc}
+      - {date: "2026-09-14", clics: 0, impr: 1, pos: 10, source: gsc}
+      - {date: "2026-09-15", clics: 0, impr: 3, pos: 19, source: gsc}
+      - {date: "2026-09-16", clics: 0, impr: 2, pos: 7.5, source: gsc}
+      - {date: "2026-09-17", clics: 0, impr: 3, pos: 9, source: gsc}
+      - {date: "2026-09-18", clics: 0, impr: 4, pos: 10.5, source: gsc}
+      - {date: "2026-09-19", clics: 0, impr: 1, pos: 37, source: gsc}
+      - {date: "2026-09-20", clics: 0, impr: 2, pos: 9.5, source: gsc}
+      total: {clics: 0, impr: 274, source: gsc}
+    serie_accueil_2026-08-25_2026-09-20:
+      source: gsc
+      page: "https://www.orhakerem.com/"
+      periode: "2026-08-25..2026-09-20"
+      appel: "search_analytics dimensions=date,page, filtre page regex exact ^...$ ; jour absent de la réponse = 0 impression, pos null"
+      jours:
+      - {date: "2026-08-25", clics: 1, impr: 11, pos: 6.5, source: gsc}
+      - {date: "2026-08-26", clics: 0, impr: 24, pos: 7, source: gsc}
+      - {date: "2026-08-27", clics: 1, impr: 16, pos: 10.4, source: gsc}
+      - {date: "2026-08-28", clics: 0, impr: 8, pos: 27.6, source: gsc}
+      - {date: "2026-08-29", clics: 0, impr: 13, pos: 6.9, source: gsc}
+      - {date: "2026-08-30", clics: 0, impr: 18, pos: 7.9, source: gsc}
+      - {date: "2026-08-31", clics: 3, impr: 14, pos: 7.6, source: gsc}
+      - {date: "2026-09-01", clics: 0, impr: 21, pos: 5, source: gsc}
+      - {date: "2026-09-02", clics: 1, impr: 32, pos: 3.4, source: gsc}
+      - {date: "2026-09-03", clics: 0, impr: 9, pos: 13.1, source: gsc}
+      - {date: "2026-09-04", clics: 1, impr: 7, pos: 3.4, source: gsc}
+      - {date: "2026-09-05", clics: 0, impr: 8, pos: 5, source: gsc}
+      - {date: "2026-09-06", clics: 2, impr: 14, pos: 12.1, source: gsc}
+      - {date: "2026-09-07", clics: 0, impr: 13, pos: 3.5, source: gsc}
+      - {date: "2026-09-08", clics: 0, impr: 17, pos: 4.6, source: gsc}
+      - {date: "2026-09-09", clics: 1, impr: 10, pos: 5.6, source: gsc}
+      - {date: "2026-09-10", clics: 2, impr: 8, pos: 5.6, source: gsc}
+      - {date: "2026-09-11", clics: 0, impr: 6, pos: 3.7, source: gsc}
+      - {date: "2026-09-12", clics: 1, impr: 16, pos: 10.9, source: gsc}
+      - {date: "2026-09-13", clics: 1, impr: 9, pos: 5.4, source: gsc}
+      - {date: "2026-09-14", clics: 1, impr: 19, pos: 6.8, source: gsc}
+      - {date: "2026-09-15", clics: 0, impr: 12, pos: 5.3, source: gsc}
+      - {date: "2026-09-16", clics: 0, impr: 20, pos: 5.4, source: gsc}
+      - {date: "2026-09-17", clics: 0, impr: 11, pos: 3.5, source: gsc}
+      - {date: "2026-09-18", clics: 1, impr: 20, pos: 9.8, source: gsc}
+      - {date: "2026-09-19", clics: 1, impr: 15, pos: 7.7, source: gsc}
+      - {date: "2026-09-20", clics: 0, impr: 5, pos: 6.6, source: gsc}
+      total: {clics: 17, impr: 376, source: gsc}
+    guide_reservation_directe_par_semaine_nov:
+      source: gsc
+      page: "https://www.orhakerem.com/blog/book-tel-aviv-apartment-directly-with-confidence"
+      appel: "search_analytics dimensions=date,page 2026-11-01..2026-11-30, filtre page regex exact ; position hebdo = moyenne des positions journalières pondérée par les impressions"
+      semaines:
+      - {semaine: "S1", periode: "2026-11-01..2026-11-07", clics: 0, impr: 0, pos: null, source: gsc}
+      - {semaine: "S2", periode: "2026-11-08..2026-11-14", clics: 0, impr: 0, pos: null, source: gsc}
+      - {semaine: "S3", periode: "2026-11-15..2026-11-21", clics: 0, impr: 0, pos: null, source: gsc}
+      - {semaine: "S4", periode: "2026-11-22..2026-11-28", clics: 0, impr: 3, pos: 6.7, source: gsc}
+      - {semaine: "S5", periode: "2026-11-29..2026-11-30", clics: 0, impr: 1, pos: 9, source: gsc}
+      total_nov: {clics: 0, impr: 4, source: gsc}
+    events_par_semaine_nov:
+      source: gsc
+      page: "https://www.orhakerem.com/events"
+      appel: "search_analytics dimensions=date,page 2026-11-01..2026-11-30, filtre page regex exact ; position hebdo = moyenne des positions journalières pondérée par les impressions"
+      semaines:
+      - {semaine: "S1", periode: "2026-11-01..2026-11-07", clics: 1, impr: 31, pos: 5.2, source: gsc}
+      - {semaine: "S2", periode: "2026-11-08..2026-11-14", clics: 0, impr: 23, pos: 7.4, source: gsc}
+      - {semaine: "S3", periode: "2026-11-15..2026-11-21", clics: 0, impr: 27, pos: 12.1, source: gsc}
+      - {semaine: "S4", periode: "2026-11-22..2026-11-28", clics: 0, impr: 24, pos: 16.5, source: gsc}
+      - {semaine: "S5", periode: "2026-11-29..2026-11-30", clics: 1, impr: 11, pos: 22.7, source: gsc}
+      total_nov: {clics: 2, impr: 116, source: gsc}
+
+  anomalies:
+    - "Aucun retard de publication : 29/11 (154 impr) et 30/11 (156 impr) présents, données disponibles jusqu'au 02/12 (source: gsc)."
+    - "Marque : `or hakerem` en requête exacte = 0 impression en novembre, après 0 en octobre (deux mois de suite) ; dernière impression le 10/09/2026 (source: gsc)."
+    - "H4 non confirmé : accueil à 7 impr le 04/09 et 8 le 05/09, hors de 9-17 (valeurs 9, 7, 8, 14, 13, 17 du 03 au 08/09) (source: gsc)."
+    - "Requêtes plage nommées en novembre : 2 impressions en lecture mot entier (`banana beach tel aviv`), sous le seuil de 30 ; le filtre littéral `ים` remonte 73 impressions dont 71 de faux positifs (suffixe pluriel hébreu, כרם התימנים) (source: gsc)."
+    - "Article plage how-far-is-kerem-hateimanim-from-the-beach : 0 impression en novembre (absent du tableau Pages), 2 en octobre ; dernière exploration 22/09/2026 (source: gsc)."
+    - "small-jewish-celebrations-venue-tel-aviv : cumul 3 locales du 01/09 au 30/11 = 51 impressions, 0 clic (23 + 11 + 17) (source: gsc)."
+    - "Le brief 5f annonce 12 URL modifiées le 05/11 mais n'en liste que 8 : relevé fait sur les 8 listées."
+    - "Accueil scindé : l'URL d'accueil avec UTM de la fiche GBP (/?utm_source=google_business_profile…&utm_content=website_button) est comptée comme page distincte : 193 impressions et 5 clics en novembre (0 en octobre) (source: gsc)."
+    - "18 URL /properties/penthouse-jacuzzi?utm…&utm_content=booking_link&rwg_token=… apparaissent comme pages distinctes en novembre (1 impression chacune, 0 en octobre) (source: gsc)."
+    - "blog/tel-aviv-on-shabbat-what-is-open-getting-around passe de 159 à 1256 impressions (oct → nov) et 4 → 15 clics (source: gsc)."
+    - "Guide de réservation directe (book-tel-aviv-apartment-directly-with-confidence) : premières impressions de novembre le 27/11 (4 impr, 0 clic sur le mois) (source: gsc)."
+    - "Requête `term` : 67 impressions en novembre, dont 59 sur la variante GBP de l'accueil et 7 sur des URL rwg_token (source: gsc)."
+
+  limites:
+    - "Le MCP gsc-mcp ne renvoie pas de ligne de total sans dimension : totaux mensuels et 3 mois recalculés depuis la série journalière (position pondérée par les impressions) ; contrôle exact sur sept. et oct. du relevé 2026-11."
+    - "inspect_url du MCP ne renvoie ni la canonique déclarée ni celle retenue par Google : champ canonique non relevé (7 URL inspectées)."
+    - "Filtres requête et page passés en regex (^…$ pour l'égalité stricte) : la sémantique du filtre non-regex du MCP n'est pas documentée."
+    - "Requêtes anonymisées : 92,1 % des clics et 68,3 % des impressions de novembre n'apparaissent dans aucune ligne requête ; les filtres par requête (marque, plage, kerem) n'en voient rien."
+    - "Tableau Requête × Page : 192 lignes reçues ; les 7 lignes `term` sur URL rwg_token sont regroupées en une seule dans le fichier de travail ; le YAML ne détaille que les requêtes taguées nouvelle ou hausse, comme demandé (source: gsc)."
+    - "Tag hausse appliqué seulement si oct > 0 (sinon nouvelle) ; tags adresse et conversationnelle par règle lexicale (voir regles_tags)."
+    - "Semaines de novembre : S1 = 01-07/11 (le 01/11 est un dimanche), S2 08-14, S3 15-21, S4 22-28, S5 29-30."
+    - "Tableau Pages : agrégation par URL ; la somme des impressions par page dépasse le total propriété (plusieurs URL par requête)."
+
+ga4:
+# ── Fragment 02-ga4 (collecte-ga4) ──
+  # Fragment collecte-ga4 — cycle SEO 2026-12
+  etape: collecte-ga4
+  statut: ok
+  source: ga4
+  cycle: "2026-12"
+  propriete: "521216501"
+  releve_le: "2026-12-03"
+  note_source: "API Data GA4 (MCP analytics-mcp run_report / list_key_events), lecture seule, fuseau Asia/Jerusalem. Aucun réglage GA4 modifié, aucun fichier du dépôt modifié."
+  unites: {duree: secondes, engagement: pct}
+  periodes: {nov: "2026-11-01..2026-11-30", oct: "2026-10-01..2026-10-31"}
+
+  # 1. Vue d'ensemble (toutes hostnames confondues)
+  vue_ensemble_nov: {source: ga4, periode: "2026-11-01..2026-11-30", sessions: 192, sessions_engagees: 136, utilisateurs_actifs: 110, nouveaux_utilisateurs: 105, duree_moy_engagement_par_session_s: 53.3, duree_moy_engagement_par_utilisateur_s: 93.0, taux_engagement_pct: 70.83, nb_evenements: 1111, evenements_cles: 23, cles_ventilation: "13 réelles + 1 douteuse + 6 tests probables + 3 tests", vues: 514}
+  vue_ensemble_oct: {source: ga4, periode: "2026-10-01..2026-10-31", sessions: 132, sessions_engagees: 88, utilisateurs_actifs: 89, nouveaux_utilisateurs: 84, duree_moy_engagement_par_session_s: 47.9, duree_moy_engagement_par_utilisateur_s: 71.1, taux_engagement_pct: 66.67, nb_evenements: 725, evenements_cles: 7, cles_ventilation: "2 réelles + 5 tests du 23/10", vues: 331}
+  hostnames:
+    source: ga4
+    lignes:
+      - {host: "www.orhakerem.com", source: ga4, nov: {sessions: 180, evenements: 993, cles: 20, cles_ventilation: "13 réelles + 1 douteuse + 6 tests probables"}, oct: {sessions: 131, evenements: 722, cles: 7, cles_ventilation: "2 réelles + 5 tests du 23/10"}}
+      - {host: "localhost", statut: test, source: ga4, nov: {sessions: 5, evenements: 75, cles: 3, cles_ventilation: "3 tests (24/11)"}, oct: {sessions: 0}}
+      - {host: "the45-website-woad.vercel.app", statut: test, source: ga4, nov: {sessions: 3, evenements: 25, cles: 0}, oct: {sessions: 0}}
+      - {host: "the45-website.vercel.app", statut: test, source: ga4, nov: {sessions: 2, evenements: 8, cles: 0}, oct: {sessions: 0}}
+      - {host: "the45-website-git-dev-…vercel.app", statut: test, source: ga4, nov: {sessions: 1, evenements: 7, cles: 0}, oct: {sessions: 0}}
+      - {host: "website-pjbgatd9i-or-hakerem.vercel.app", statut: test, source: ga4, nov: {sessions: 1, evenements: 3, cles: 0}, oct: {sessions: 0}}
+      - {host: "website-6jr5zxuyf-or-hakerem.vercel.app", statut: test, source: ga4, nov: {sessions: 0}, oct: {sessions: 1, evenements: 3, cles: 0}}
+    note: "12 sessions de novembre (6,3 %) viennent de hosts de test (localhost, previews Vercel, dont 7 du site the45 de 45Beach qui partage la balise G-J0Q3G9CZWW). Octobre : 1 session de preview."
+
+  # 2. Acquisition par canal (sessionDefaultChannelGroup) ; duree = userEngagementDuration / sessions
+  canaux:
+    source: ga4
+    lignes:
+      - {canal: "Organic Search", source: ga4, nov: {sessions: 77, engagees: 60, engagement_pct: 77.92, duree_s: 57.6, cles: 3, cles_ventilation: "2 réelles + 1 douteuse (05/11)"}, oct: {sessions: 52, engagees: 42, engagement_pct: 80.77, duree_s: 66.8, cles: 3, cles_ventilation: "3 tests du 23/10"}}
+      - {canal: "Direct", source: ga4, nov: {sessions: 52, engagees: 35, engagement_pct: 67.31, duree_s: 42.6, cles: 4, cles_ventilation: "1 réelle + 3 tests localhost (24/11)"}, oct: {sessions: 56, engagees: 31, engagement_pct: 55.36, duree_s: 38.9, cles: 2, cles_ventilation: "2 tests du 23/10"}}
+      - {canal: "Referral", source: ga4, nov: {sessions: 22, engagees: 15, engagement_pct: 68.18, duree_s: 64.0, cles: 7, cles_ventilation: "1 réelle (chatgpt.com / referral) + 6 tests probables easy.co.il"}, oct: {sessions: 0, engagees: 0, engagement_pct: 0, duree_s: 0, cles: 0}}
+      - {canal: "Organic Social", source: ga4, nov: {sessions: 7, engagees: 4, engagement_pct: 57.14, duree_s: 76.9, cles: 0}, oct: {sessions: 9, engagees: 6, engagement_pct: 66.67, duree_s: 28.2, cles: 0}}
+    total: {source: ga4, nov: {sessions: 192, engagement_pct: 70.83, duree_s: 53.3, cles: 23, cles_ventilation: "13 réelles + 1 douteuse + 6 tests probables + 3 tests"}, oct: {sessions: 132, engagement_pct: 66.67, duree_s: 47.9, cles: 7, cles_ventilation: "2 réelles + 5 tests du 23/10"}}
+    note: "Somme des lignes d'octobre = 133 pour 132 au total (cardinalité GA4, déjà vue au cycle précédent)."
+  ai_assistant: {canal: "AI Assistant", source: ga4, nov: {sessions: 34, engagees: 22, engagement_pct: 64.71, duree_s: 48.2, cles: 9, cles_ventilation: "9 réelles (contact_outbound 01/11, 05/11, 09/11, 20/11, 22/11 ; generate_lead 01/11, 17/11, 20/11, 21/11), 0 douteuse, 0 test"}, oct: {sessions: 16, engagees: 9, engagement_pct: 56.25, duree_s: 26.3, cles: 2, cles_ventilation: "2 réelles (contact_outbound 25/10 /events, 26/10 /faq), 0 test"}, note: "100 % chatgpt.com / ai-assistant. S'y ajoutent 2 sessions chatgpt.com / referral (canal Referral, 1 événement clé)."}
+
+  sources_supports:
+    source: ga4
+    lignes:
+      - {source_support: "google / organic", source: ga4, nov: {sessions: 74, engagees: 57, engagement_pct: 77.03, duree_s: 55.3, cles: 3, cles_ventilation: "2 réelles + 1 douteuse (05/11)"}, oct: {sessions: 47, engagees: 38, engagement_pct: 80.85, duree_s: 66.6, cles: 3, cles_ventilation: "3 tests du 23/10"}}
+      - {source_support: "(direct) / (none)", source: ga4, nov: {sessions: 52, engagees: 35, engagement_pct: 67.31, duree_s: 42.6, cles: 4, cles_ventilation: "1 réelle + 3 tests localhost (24/11)"}, oct: {sessions: 56, engagees: 31, engagement_pct: 55.36, duree_s: 38.9, cles: 2, cles_ventilation: "2 tests du 23/10"}}
+      - {source_support: "chatgpt.com / ai-assistant", source: ga4, nov: {sessions: 34, engagees: 22, engagement_pct: 64.71, duree_s: 48.2, cles: 9, cles_ventilation: "9 réelles (contact_outbound 01/11, 05/11, 09/11, 20/11, 22/11 ; generate_lead 01/11, 17/11, 20/11, 21/11), 0 douteuse, 0 test"}, oct: {sessions: 16, engagees: 9, engagement_pct: 56.25, duree_s: 26.3, cles: 2, cles_ventilation: "2 réelles (contact_outbound 25/10 /events, 26/10 /faq), 0 test"}}
+      - {source_support: "google_business_profile / referral", source: ga4, nov: {sessions: 10, engagees: 6, engagement_pct: 60.0, duree_s: 77.1, cles: 0}, oct: {sessions: 0}, note: "UTM de la fiche posés le 05/11"}
+      - {source_support: "easy.co.il / referral", statut: test_probable, source: ga4, nov: {sessions: 3, engagees: 2, engagement_pct: 66.67, duree_s: 118.3, cles: 6, cles_ventilation: "6 tests probables (25-26/11)"}, oct: {sessions: 0}}
+      - {source_support: "ig / social", source: ga4, nov: {sessions: 3, engagees: 2, engagement_pct: 66.67, duree_s: 103.0, cles: 0}, oct: {sessions: 6, engagees: 5, engagement_pct: 83.33, duree_s: 25.8, cles: 0}}
+      - {source_support: "vercel.com / referral", statut: interne_probable, source: ga4, nov: {sessions: 3, engagees: 1, engagement_pct: 33.33, duree_s: 17.7, cles: 0}, oct: {sessions: 0}}
+      - {source_support: "45beach.com / referral", source: ga4, nov: {sessions: 2, engagees: 2, engagement_pct: 100, duree_s: 22.5, cles: 0}, oct: {sessions: 0}}
+      - {source_support: "chatgpt.com / referral", source: ga4, nov: {sessions: 2, engagees: 2, engagement_pct: 100, duree_s: 77.0, cles: 1, cles_ventilation: "1 réelle (contact_outbound 24/11)"}, oct: {sessions: 0}}
+      - {source_support: "l.facebook.com / referral", source: ga4, nov: {sessions: 2, engagees: 1, engagement_pct: 50.0, duree_s: 93.0, cles: 0}, oct: {sessions: 0}}
+      - {source_support: "localhost:3045 / referral", statut: interne_probable, source: ga4, nov: {sessions: 2, engagees: 2, engagement_pct: 100, duree_s: 15.0, cles: 0}, oct: {sessions: 0}}
+      - {source_support: "bing / organic", source: ga4, nov: {sessions: 1, engagees: 1, engagement_pct: 100, duree_s: 143, cles: 0}, oct: {sessions: 4, engagees: 4, engagement_pct: 100, duree_s: 86.5, cles: 0}}
+      - {source_support: "fr.search.yahoo.com / referral", source: ga4, nov: {sessions: 1, duree_s: 131}, oct: {sessions: 0}}
+      - {source_support: "l.instagram.com / referral", source: ga4, nov: {sessions: 1, duree_s: 43}, oct: {sessions: 0}}
+      - {source_support: "m.facebook.com / referral", source: ga4, nov: {sessions: 1, duree_s: 0}, oct: {sessions: 0}}
+      - {source_support: "yahoo / organic", source: ga4, nov: {sessions: 1, duree_s: 70}, oct: {sessions: 0}}
+      - {source_support: "eventsmanager.facebook.com / referral", source: ga4, nov: {sessions: 0}, oct: {sessions: 3, engagees: 1, engagement_pct: 33.33, duree_s: 33.0, cles: 0}}
+      - {source_support: "ecosia.org / organic", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, duree_s: 0}}
+    assistants_ia: {source: ga4, chatgpt_nov: 36, chatgpt_oct: 16, perplexity: 0, gemini: 0, claude: 0, copilot: 0, note: "chatgpt = ai-assistant 34 + referral 2 en novembre ; aucune autre source IA en octobre ni novembre"}
+
+  # 3. Part du Direct (seuil 40 %)
+  part_direct: {source: ga4, nov_pct: 27.08, oct_pct: 42.42, nov_sessions: 52, oct_sessions: 56, seuil_pct: 40, depasse: false}
+  part_direct_note: "Sous le seuil de 40 % en novembre : série journalière et recherche WhatsApp non requises. Constat annexe : aucune source contenant whatsapp, wa.me ou l.wl.co dans la liste complète des sources d'octobre et de novembre."
+
+  # 4. Diagnostic de la dimension page de destination (action registre ga4-page-destination)
+  diagnostic_page_destination:
+    action: ga4-page-destination
+    conclusion: "Cause trouvée. 1) GA4 attribue en dernier clic non direct : les retours directs (référent vide) et les reprises de session en cours de visite (référent www.orhakerem.com) d'anciens visiteurs Google sont comptés google / organic. En novembre, c'est le cas de 28 des 74 sessions google / organic (37,8 %) ; en octobre, de 12 sur 47 (25,5 %). Ces sessions expliquent les entrées organiques sans clic GSC sur /properties, /reservation, /contact et /he/properties. 2) La balise GA ne se charge qu'après le consentement analytique (CookieConsent.tsx l. 210). Les visites sans consentement ne sont jamais mesurées, ce qui explique GSC > GA4 sur /he et les pages d'entrée. La dimension est réutilisable ce cycle uniquement sous forme filtrée (session_start avec page_referrer google, ventilé par pagePath) et en relatif, jamais comparée en absolu aux clics GSC."
+    preuves:
+      - {source: ga4, constat: "session_start google / organic par page_referrer, nov", referent_google: 46, referent_vide: 18, referent_interne_orhakerem: 10, total: 74}
+      - {source: ga4, constat: "session_start google / organic par page_referrer, oct", referent_google: 35, referent_vide: 7, referent_interne_orhakerem: 5, total: 47}
+      - {source: ga4, constat: "oct+nov, session_start source google sans référent google : 40 sur 121, toutes en newVsReturning = returning ou (not set) ; aucune 'new'"}
+      - {source: ga4, constat: "exemples oct+nov : /reservation (référent vide, returning), /contact (référent vide, returning), /properties x3 (référents /events, /properties/cozy-studio, /properties/penthouse-jacuzzi, returning), /he/properties (référent /he/about, returning)"}
+      - {source: ga4, constat: "landingPage = pagePath du session_start sur toutes les lignes, sauf les reprises de session (landingPage / ou /services ou /properties, pagePath différent, référent interne) et les (not set)"}
+      - {source: code, constat: "src/components/CookieConsent.tsx l. 210 : {preferences.analytics && <GoogleAnalytics />}. GoogleAnalytics.tsx charge gtag.js et appelle gtag('config') au montage. Le page_view et le session_start partent donc de l'URL affichée au moment de l'acceptation, et rien n'est mesuré sans consentement."}
+      - {source: code, constat: "middleware.ts (matcher limité à /rentals, /short-term-rentals et /admin) et next.config redirects (seulement /concierge-services, /en vers /, apex vers www) : aucune redirection de langue automatique, hypothèse 'redirection de langue' écartée"}
+    hypotheses:
+      - {hypothese: "redirection de langue", verdict: ecartee}
+      - {hypothese: "session_start attribué à une autre page", verdict: confirmee, detail: "reprises de session après 30 min d'inactivité et retours directs, attribués google / organic par GA4 (dernier clic non direct)"}
+      - {hypothese: "navigation côté client avant le premier page_view", verdict: plausible_non_prouvee, detail: "possible pour un nouveau visiteur qui navigue avant d'accepter le bandeau : le premier page_view part de la page où il accepte, et document.referrer reste google. Ce cas n'est pas isolable dans les données (référent google conservé en SPA). Il peut expliquer des lignes 'new' sur des pages profondes (/he/properties oct 2, /properties 2)"}
+    reutilisable_ce_cycle: "oui, filtrée"
+    mode_emploi: "Pour compter les entrées Google par page, utiliser pages_entree_google_nettoyees ci-dessous (session_start dont le référent contient google.). Ne pas comparer en absolu avec les clics GSC : le consentement fait perdre une part inconnue des visites. Les métriques d'engagement par landingPage restent mêlées aux reprises de session ; les lire comme indicatives."
+  pages_entree_google_nettoyees:
+    source: ga4
+    ecarte: true
+    motif_ecart: "integrite : répartition par page des arrivées Google divergente de gsc d'un facteur > 2 même filtrée (14 pages : 37 clics gsc / 9 arrivées ga4 en nov) — voir recoupements gsc-clics-page_vs_ga4-arrivees-google-page. Ne pas conclure par page ; utiliser les clics gsc par URL."
+    methode: "eventCount de session_start, sessionSource=google, sessionMedium=organic, pageReferrer contient 'google.', par pagePath"
+    lignes:
+      - {page: "/", source: ga4, nov: 11, oct: 10}
+      - {page: "/he", source: ga4, nov: 8, oct: 4}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", source: ga4, nov: 7, oct: 2}
+      - {page: "/fr", source: ga4, nov: 4, oct: 3}
+      - {page: "/events", source: ga4, nov: 2, oct: 2}
+      - {page: "/he/about", source: ga4, nov: 2, oct: 0}
+      - {page: "/he/properties", source: ga4, nov: 1, oct: 3}
+      - {page: "/he/properties/penthouse-jacuzzi", source: ga4, nov: 0, oct: 3}
+      - {page: "/blog/kerem-hateimanim-neighborhood-guide", source: ga4, nov: 0, oct: 5}
+      - {page: "/properties", source: ga4, nov: 1, oct: 1}
+      - {page: "/services", source: ga4, nov: 1, oct: 1}
+      - {page: "/blog", source: ga4, nov: 0, oct: 1}
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: 1, oct: 0}
+      - {page: "/fr/properties", source: ga4, nov: 1, oct: 0}
+      - {page: "/privacy", source: ga4, nov: 1, oct: 0}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: 1, oct: 0}
+      - {page: "/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: 1, oct: 0}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: 1, oct: 0}
+      - {page: "/blog/private-events-tel-aviv-intimate-celebrations", source: ga4, nov: 1, oct: 0}
+      - {page: "/fr/blog/carmel-market-history-from-kerem-stalls", source: ga4, nov: 1, oct: 0}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", source: ga4, nov: 1, oct: 0}
+    total: {source: ga4, nov: 46, oct: 35}
+
+  # 4 bis. Pages de destination brutes (landingPage), indicatives (voir diagnostic)
+  pages_destination_google_organic:
+    source: ga4
+    ecarte: true
+    motif_ecart: "integrite : répartition par page des arrivées Google divergente de gsc d'un facteur > 2 même filtrée (14 pages : 37 clics gsc / 9 arrivées ga4 en nov) — voir recoupements gsc-clics-page_vs_ga4-arrivees-google-page. Ne pas conclure par page ; utiliser les clics gsc par URL."
+    fiabilite: "indicative : inclut 28 sessions sur 74 en novembre (12 sur 47 en octobre) qui ne sont pas des arrivées Google"
+    lignes:
+      - {page: "/", source: ga4, nov: {sessions: 25, engagement_pct: 80.0, duree_s: 64.1, cles: 1, cles_ventilation: "1 réelle (contact_outbound 21/11, émis sur /events)"}, oct: {sessions: 14, engagement_pct: 100, duree_s: 59.2, cles: 0}}
+      - {page: "/events", source: ga4, nov: {sessions: 8, engagement_pct: 25.0, duree_s: 26.1, cles: 0}, oct: {sessions: 2, engagement_pct: 100, duree_s: 61.5, cles: 0}}
+      - {page: "/he", source: ga4, nov: {sessions: 8, engagement_pct: 100, duree_s: 70.6, cles: 1, cles_ventilation: "1 réelle (contact_outbound 12/11, émis sur /he/properties/penthouse-jacuzzi)"}, oct: {sessions: 4, engagement_pct: 100, duree_s: 218.0, cles: 0}}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", source: ga4, nov: {sessions: 7, engagement_pct: 85.71, duree_s: 47.6, cles: 0}, oct: {sessions: 2, engagement_pct: 100, duree_s: 78.5, cles: 0}}
+      - {page: "/fr", source: ga4, nov: {sessions: 4, engagement_pct: 100, duree_s: 97.5, cles: 1, cles_ventilation: "1 douteuse : ads_conversion du 05/11 (Ramat Gan desktop), émise sur /reservation dans une session entrée par /fr"}, oct: {sessions: 3, engagement_pct: 100, duree_s: 39.7, cles: 0}}
+      - {page: "/properties", source: ga4, nov: {sessions: 3, engagement_pct: 100, duree_s: 27.3, cles: 0}, oct: {sessions: 3, engagement_pct: 100, duree_s: 29.0, cles: 0}}
+      - {page: "/fr/properties", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 14.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/he/about", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 126.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/services", source: ga4, nov: {sessions: 2, engagement_pct: 50.0, duree_s: 50.0, cles: 0}, oct: {sessions: 1, engagement_pct: 100, duree_s: 8.0, cles: 0}}
+      - {page: "/he/properties", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 3, engagement_pct: 66.67, duree_s: 73.7, cles: 0}}
+      - {page: "/he/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 11.0, cles: 0}, oct: {sessions: 4, engagement_pct: 75.0, duree_s: 33.8, cles: 0}}
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/fr/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/blog/kerem-hateimanim-neighborhood-guide", source: ga4, nov: {sessions: 0}, oct: {sessions: 4, engagement_pct: 50.0, duree_s: 81.8, cles: 0}}
+      - {page: "/about", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 45.0}, oct: {sessions: 0}}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 70.0}, oct: {sessions: 0}}
+      - {page: "/blog/private-events-tel-aviv-intimate-celebrations", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 72.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/carmel-market-history-from-kerem-stalls", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 228.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 32.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 38.0}, oct: {sessions: 0}}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 20.0}, oct: {sessions: 0}}
+      - {page: "/privacy", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 12.0}, oct: {sessions: 0}}
+      - {page: "/reservation", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, engagement_pct: 100, duree_s: 98.0, cles: 2, cles_ventilation: "2 tests du 23/10"}}
+      - {page: "/contact", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, engagement_pct: 100, duree_s: 144.0, cles: 1, cles_ventilation: "1 test du 23/10 (generate_lead, Haifa)"}}
+      - {page: "/blog", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, engagement_pct: 0, duree_s: 8.0}}
+      - {page: "/properties/cozy-studio", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, engagement_pct: 0, duree_s: 0}}
+      - {page: "(not set)", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0}, oct: {sessions: 3, engagement_pct: 0, duree_s: 0}}
+    note_cles: {source: ga4, texte: "Clés par landingPage : nov 3 = / 1 réelle, /he 1 réelle, /fr 1 douteuse ; oct 3 = tests du 23/10 (/reservation 2, /contact 1)."}
+    note: "Les 8 sessions /events de novembre comprennent 3 sessions (not set) en newVsReturning, à référent vide et 0 s : ce ne sont pas des arrivées Google (2 seulement selon pages_entree_google_nettoyees)."
+  pages_destination_toutes_sources:
+    source: ga4
+    statut_integrite: indicatif
+    note_integrite: "non recoupable par une autre source ; landingPage mêlée aux reprises de session (diagnostic ga4-page-destination) : indicatif, ne pas conclure seul"
+    perimetre: "hostName = www.orhakerem.com"
+    lignes:
+      - {page: "/", source: ga4, nov: {sessions: 52, engagement_pct: 78.85, duree_s: 54.8, cles: 3, cles_ventilation: "3 réelles (contact_outbound 21/11 google, 24/11 chatgpt.com / referral, 27/11 direct)"}, oct: {sessions: 34, engagement_pct: 88.24, duree_s: 61.0, cles: 0}}
+      - {page: "/events", source: ga4, nov: {sessions: 41, engagement_pct: 60.98, duree_s: 47.0, cles: 7, cles_ventilation: "7 réelles, toutes chatgpt.com / ai-assistant (01/11 x2, 17/11, 20/11 x2 dont generate_lead émis sur /he/events, 21/11, 22/11)"}, oct: {sessions: 30, engagement_pct: 63.33, duree_s: 35.0, cles: 1, cles_ventilation: "1 réelle (contact_outbound 25/10, chatgpt.com)"}}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", source: ga4, nov: {sessions: 10, engagement_pct: 80.0, duree_s: 54.6, cles: 0}, oct: {sessions: 5, engagement_pct: 100, duree_s: 92.8, cles: 0}}
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 10, engagement_pct: 40.0, duree_s: 9.9, cles: 0}, oct: {sessions: 12, engagement_pct: 41.67, duree_s: 9.4, cles: 0}}
+      - {page: "/he", source: ga4, nov: {sessions: 8, engagement_pct: 100, duree_s: 70.6, cles: 1, cles_ventilation: "1 réelle (contact_outbound 12/11, émis sur /he/properties/penthouse-jacuzzi)"}, oct: {sessions: 4, engagement_pct: 100, duree_s: 218.0, cles: 0}}
+      - {page: "/properties", source: ga4, nov: {sessions: 8, engagement_pct: 75.0, duree_s: 90.3, cles: 0}, oct: {sessions: 4, engagement_pct: 75.0, duree_s: 21.8, cles: 0}}
+      - {page: "(not set)", source: ga4, nov: {sessions: 7, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 9, engagement_pct: 0, duree_s: 4.1, cles: 0}}
+      - {page: "/he/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 6, engagement_pct: 50.0, duree_s: 63.3, cles: 0}, oct: {sessions: 10, engagement_pct: 60.0, duree_s: 26.8, cles: 0}}
+      - {page: "/fr", source: ga4, nov: {sessions: 5, engagement_pct: 100, duree_s: 92.8, cles: 2, cles_ventilation: "1 réelle (contact_outbound 05/11, chatgpt.com) + 1 douteuse (ads_conversion 05/11, google, émise sur /reservation)"}, oct: {sessions: 4, engagement_pct: 100, duree_s: 39.5, cles: 0}}
+      - {page: "/fr/properties/cozy-studio", source: ga4, nov: {sessions: 3, engagement_pct: 33.33, duree_s: 10.7, cles: 0}, oct: {sessions: 0}}
+      - {page: "/services", source: ga4, nov: {sessions: 3, engagement_pct: 66.67, duree_s: 34.7, cles: 0}, oct: {sessions: 1, engagement_pct: 100, duree_s: 8.0, cles: 0}}
+      - {page: "/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 81.5, cles: 0}, oct: {sessions: 0}}
+      - {page: "/fr/properties", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 14.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/fr/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 2, engagement_pct: 50.0, duree_s: 39.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/he/about", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 126.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/properties/cozy-studio", source: ga4, nov: {sessions: 2, engagement_pct: 50.0, duree_s: 6.5, cles: 0}, oct: {sessions: 5, engagement_pct: 40.0, duree_s: 37.4, cles: 0}}
+      - {page: "/reservation", source: ga4, nov: {sessions: 2, engagement_pct: 100, duree_s: 177.5, cles: 6, cles_ventilation: "6 tests probables easy.co.il (25/11 : 2 ads_conversion + 2 generate_lead, dont 1 émis sur /events ; 26/11 : 1 + 1)"}, oct: {sessions: 2, engagement_pct: 100, duree_s: 148.0, cles: 4, cles_ventilation: "4 tests du 23/10"}}
+      - {page: "/he/properties", source: ga4, nov: {sessions: 1, engagement_pct: 0, duree_s: 0, cles: 0}, oct: {sessions: 3, engagement_pct: 66.67, duree_s: 73.7, cles: 0}}
+      - {page: "/he/events", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 16.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/he/properties/cozy-studio", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 17.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/he/reservation", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 84.0, cles: 0}, oct: {sessions: 0}}
+      - {page: "/contact", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 55.0, cles: 1, cles_ventilation: "1 réelle (contact_outbound 09/11, chatgpt.com)"}, oct: {sessions: 1, engagement_pct: 100, duree_s: 144.0, cles: 1, cles_ventilation: "1 test du 23/10"}}
+      - {page: "/faq", source: ga4, nov: {sessions: 1, engagement_pct: 100, duree_s: 50.0, cles: 0}, oct: {sessions: 2, engagement_pct: 50.0, duree_s: 3.5, cles: 1, cles_ventilation: "1 réelle (contact_outbound 26/10, chatgpt.com)"}}
+      - {page: "/about", source: ga4, nov: {sessions: 1, duree_s: 45.0}, oct: {sessions: 0}}
+      - {page: "/blog", source: ga4, nov: {sessions: 1, duree_s: 0}, oct: {sessions: 1, duree_s: 8.0}}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, duree_s: 70.0}, oct: {sessions: 0}}
+      - {page: "/blog/private-events-tel-aviv-intimate-celebrations", source: ga4, nov: {sessions: 1, duree_s: 72.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/carmel-market-history-from-kerem-stalls", source: ga4, nov: {sessions: 1, duree_s: 228.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", source: ga4, nov: {sessions: 1, duree_s: 38.0}, oct: {sessions: 0}}
+      - {page: "/fr/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", source: ga4, nov: {sessions: 1, duree_s: 211.0}, oct: {sessions: 0}}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, nov: {sessions: 1, duree_s: 20.0}, oct: {sessions: 0}}
+      - {page: "/privacy", source: ga4, nov: {sessions: 1, duree_s: 12.0}, oct: {sessions: 0}}
+      - {page: "/blog/kerem-hateimanim-neighborhood-guide", source: ga4, nov: {sessions: 0}, oct: {sessions: 4, engagement_pct: 50.0, duree_s: 81.8}}
+      - {page: "/blog/best-time-to-visit-tel-aviv", source: ga4, nov: {sessions: 0}, oct: {sessions: 1, duree_s: 0}}
+    note_cles: "Dimension landingPage (page d'entrée de la session), alors que pages_nov et le champ page de evenements_cles_nov.detail sont par pagePath (page où l'événement est émis). Novembre, 20 clés www : / 3 réelles, /events 7 réelles, /contact 1 réelle, /he 1 réelle, /fr 1 réelle + 1 douteuse, /reservation 6 tests probables. Par pagePath, /reservation compte 6 = 5 easy.co.il + 1 douteuse (le generate_lead easy.co.il du 25/11 est émis sur /events, la douteuse du 05/11 est émise sur /reservation mais entrée par /fr) : les deux comptages sont justes chacun dans sa dimension."
+  signalements_moins_15s:
+    source: ga4
+    regle: "Règle unique, appliquée aux deux blocs pages_destination_toutes_sources et pages_destination_google_organic, pour novembre ET octobre : toute page de destination avec >= 1 session et durée moyenne d'engagement (userEngagementDuration / sessions) < 15 s est listée ici avec son volume ; moins de 3 sessions = volume_faible: true. Vérifié par run_report le 03/12 : liste exhaustive."
+    toutes_sources:
+      source: ga4
+      statut_integrite: indicatif
+      perimetre: "hostName = www.orhakerem.com"
+      lignes:
+        - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 10, duree_s: 9.9, engagement_pct: 40.0}, oct: {sessions: 12, duree_s: 9.4, engagement_pct: 41.67}, volume_faible: false, sources_nov: "direct mobile 5, chatgpt.com mobile 3, google organic 1, google_business_profile 1", note: "2e mois de suite. Entrées surtout directes sur mobile (liens partagés) et ChatGPT, pas Google : signal réel, indépendant du biais google / organic."}
+        - {page: "(not set)", source: ga4, nov: {sessions: 7, duree_s: 0}, oct: {sessions: 9, duree_s: 4.1}, volume_faible: false, note: "sessions sans page_view (consentement ou fermeture immédiate), pas une page"}
+        - {page: "/fr/properties/cozy-studio", source: ga4, nov: {sessions: 3, duree_s: 10.7}, volume_faible: false, note: "3 sessions : au seuil, à surveiller"}
+        - {page: "/properties/cozy-studio", source: ga4, nov: {sessions: 2, duree_s: 6.5}, volume_faible: true}
+        - {page: "/fr/properties", source: ga4, nov: {sessions: 2, duree_s: 14.0}, volume_faible: true}
+        - {page: "/privacy", source: ga4, nov: {sessions: 1, duree_s: 12.0}, volume_faible: true}
+        - {page: "/blog", source: ga4, nov: {sessions: 1, duree_s: 0}, oct: {sessions: 1, duree_s: 8.0}, volume_faible: true}
+        - {page: "/he/properties", source: ga4, nov: {sessions: 1, duree_s: 0}, volume_faible: true}
+        - {page: "/faq", source: ga4, oct: {sessions: 2, duree_s: 3.5}, volume_faible: true}
+        - {page: "/services", source: ga4, oct: {sessions: 1, duree_s: 8.0}, volume_faible: true}
+        - {page: "/blog/best-time-to-visit-tel-aviv", source: ga4, oct: {sessions: 1, duree_s: 0}, volume_faible: true}
+    google_organic:
+      source: ga4
+      ecarte: true
+      motif_ecart: "integrite : répartition par page des arrivées Google divergente de gsc d'un facteur > 2 même filtrée (14 pages : 37 clics gsc / 9 arrivées ga4 en nov) — voir recoupements gsc-clics-page_vs_ga4-arrivees-google-page. Ne pas conclure par page ; utiliser les clics gsc par URL."
+      perimetre: "sessionSourceMedium = google / organic"
+      lignes:
+        - {page: "(not set)", source: ga4, nov: {sessions: 1, duree_s: 0}, oct: {sessions: 3, duree_s: 0}, volume_faible: "nov oui, oct non", note: "pas une page"}
+        - {page: "/fr/properties", source: ga4, nov: {sessions: 2, duree_s: 14.0}, volume_faible: true}
+        - {page: "/he/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, duree_s: 11.0}, volume_faible: true}
+        - {page: "/privacy", source: ga4, nov: {sessions: 1, duree_s: 12.0}, volume_faible: true}
+        - {page: "/he/properties", source: ga4, nov: {sessions: 1, duree_s: 0}, volume_faible: true}
+        - {page: "/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, duree_s: 0}, volume_faible: true}
+        - {page: "/fr/properties/penthouse-jacuzzi", source: ga4, nov: {sessions: 1, duree_s: 0}, volume_faible: true}
+        - {page: "/blog", source: ga4, oct: {sessions: 1, duree_s: 8.0}, volume_faible: true}
+        - {page: "/services", source: ga4, oct: {sessions: 1, duree_s: 8.0}, volume_faible: true}
+        - {page: "/properties/cozy-studio", source: ga4, oct: {sessions: 1, duree_s: 0}, volume_faible: true}
+    conclusion: {source: ga4, texte: "Seule /properties/penthouse-jacuzzi (toutes sources) atteint un volume exploitable sur les deux mois ; (not set) n'est pas une page ; /fr/properties/cozy-studio est au seuil (3 sessions). Tout le reste est volume_faible."}
+  # 5. Événements clés et événements de formulaire
+  evenements_cles_definis: {source: ga4, liste: [purchase, ads_conversion_Demande_de_devis_1, generate_lead, contact_outbound], contact_outbound_cle_depuis: "2026-10-23T07:59Z", note: "purchase : clé par défaut jamais émise, normal"}
+  regle_tests: "test = hostName localhost/vercel.app, ou injection de test connue et documentée du 23/10 (www.orhakerem.com, Haifa) ; test_probable = www.orhakerem.com mais même ville et appareil que les tests localhost (Ramat Gan, desktop), source easy.co.il, horaires accolés aux commits CRM des 25-26/11 (bb10e6c 14:27, d546102 17:38, 231be34 17:44, ad6633a 13:51) ; douteux = Ramat Gan desktop sans autre indice ; reel_presume = le reste"
+  evenements_cles_nov:
+    source: ga4
+    periode: "2026-11-01..2026-11-30"
+    dimension_page: "page = pagePath (page où l'événement est émis) ; page_destination = landingPage de la session, indiquée sur CHAQUE ligne (identique ou non) pour retrouver les blocs pages_destination_*. Lignes où elle diffère de page : 05/11 google, 12/11 google, 20/11 generate_lead chatgpt, 21/11 contact_outbound google, 24/11 localhost, 24/11 chatgpt.com / referral, 25/11 generate_lead easy.co.il (/events)."
+    detail:
+      - {date: "2026-11-01", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, page_destination: /events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-01", evenement: generate_lead, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, page_destination: /events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-05", evenement: ads_conversion_Demande_de_devis_1, nb: 1, canal: "Organic Search", source_session: google, page: /reservation, page_destination: /fr, ville: Ramat Gan, appareil: desktop, statut: douteux, source: ga4, note: "09:00, sans generate_lead, même profil que les tests"}
+      - {date: "2026-11-05", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /fr, page_destination: /fr, ville: Haifa, statut: reel_presume, source: ga4}
+      - {date: "2026-11-09", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /contact, page_destination: /contact, ville: Pardes Hanna-Karkur, statut: reel_presume, source: ga4}
+      - {date: "2026-11-12", evenement: contact_outbound, nb: 1, canal: "Organic Search", source_session: google, page: /he/properties/penthouse-jacuzzi, page_destination: /he, ville: Ashdod, statut: reel_presume, source: ga4}
+      - {date: "2026-11-17", evenement: generate_lead, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, page_destination: /events, ville: "Be'er Sheva", statut: reel_presume, source: ga4}
+      - {date: "2026-11-20", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, page_destination: /events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-20", evenement: generate_lead, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /he/events, page_destination: /events, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-21", evenement: generate_lead, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, page_destination: /events, ville: Toronto, statut: reel_presume, source: ga4}
+      - {date: "2026-11-21", evenement: contact_outbound, nb: 1, canal: "Organic Search", source_session: google, page: /events, page_destination: /, ville: Tel Aviv-Yafo, statut: reel_presume, source: ga4}
+      - {date: "2026-11-22", evenement: contact_outbound, nb: 1, canal: "AI Assistant", source_session: chatgpt.com, page: /events, page_destination: /events, ville: Bet Shemesh, statut: reel_presume, source: ga4}
+      - {date: "2026-11-24", evenement: ads_conversion_Demande_de_devis_1, nb: 3, canal: Direct, host: localhost, page: /reservation, page_destination: /apartments, ville: Ramat Gan, appareil: desktop, statut: test, source: ga4}
+      - {date: "2026-11-24", evenement: contact_outbound, nb: 1, canal: Referral, source_session: "chatgpt.com / referral", page: /events, page_destination: /, ville: Petah Tikva, statut: reel_presume, source: ga4}
+      - {date: "2026-11-25", evenement: ads_conversion_Demande_de_devis_1, nb: 2, canal: Referral, source_session: easy.co.il, page: /reservation, page_destination: /reservation, ville: Ramat Gan, appareil: desktop, statut: test_probable, source: ga4, note: "17:39-17:41"}
+      - {date: "2026-11-25", evenement: generate_lead, nb: 2, canal: Referral, source_session: easy.co.il, page: "/reservation (1), /events (1)", page_destination: "/reservation (les 2)", ville: Ramat Gan, appareil: desktop, statut: test_probable, source: ga4, note: "17:42 et 17:49"}
+      - {date: "2026-11-26", evenement: ads_conversion_Demande_de_devis_1, nb: 1, canal: Referral, source_session: easy.co.il, page: /reservation, page_destination: /reservation, ville: Ramat Gan, appareil: desktop, statut: test_probable, source: ga4, note: "13:24"}
+      - {date: "2026-11-26", evenement: generate_lead, nb: 1, canal: Referral, source_session: easy.co.il, page: /reservation, page_destination: /reservation, ville: Ramat Gan, appareil: desktop, statut: test_probable, source: ga4, note: "13:33"}
+      - {date: "2026-11-27", evenement: contact_outbound, nb: 1, canal: Direct, source_session: "(direct)", page: /, page_destination: /, ville: Netanya, statut: reel_presume, source: ga4}
+    par_evenement:
+      - {evenement: contact_outbound, total: 9, reel_presume: 9, test: 0, source: ga4}
+      - {evenement: generate_lead, total: 7, reel_presume: 4, test_probable: 3, source: ga4}
+      - {evenement: ads_conversion_Demande_de_devis_1, total: 7, test: 3, test_probable: 3, douteux: 1, reel_presume: 0, source: ga4}
+      - {evenement: purchase, total: 0, source: ga4}
+    total: {source: ga4, cles: 23, reel_presume: 13, douteux: 1, test_probable: 6, test: 3}
+    reels_par_canal: {source: ga4, ai_assistant: 9, chatgpt_referral: 1, organic_search: 2, direct: 1}
+  evenements_cles_oct:
+    source: ga4
+    periode: "2026-10-01..2026-10-31"
+    total: {source: ga4, cles: 7, test: 5, reel_presume: 2}
+    detail: "5 clés du 23/10 (4 ads_conversion, 1 generate_lead, toutes sur www.orhakerem.com, Haifa : injection de test connue et documentée, statut test) + contact_outbound 25/10 et 26/10 (AI Assistant, réels). Hostnames : tous www.orhakerem.com."
+  evenements_bruts:
+    source: ga4
+    lignes:
+      - {evenement: contact_outbound, source: ga4, nov: {total: 9, reels: 9}, oct: {total: 9, reels: 8, test_23_10: 1}}
+      - {evenement: generate_lead, source: ga4, nov: {total: 7, reels: 4, tests: 0, tests_probables: 3}, oct: {total: 1, reels: 0, tests: 1}}
+      - {evenement: ads_conversion_Demande_de_devis_1, source: ga4, nov: {total: 7, reels: 0, tests: 3, tests_probables: 3, douteux: 1}, oct: {total: 4, reels: 0, tests: 4}}
+      - {evenement: form_start, source: ga4, nov: {total: 15, reels: 10, tests: 0, tests_probables: 4, douteux: 1}, oct: {total: 3, reels: 2, tests: 1}}
+      - {evenement: click, source: ga4, nov: {total: 26}, oct: {total: 20}}
+      - {evenement: scroll, source: ga4, nov: {total: 98}, oct: {total: 51}}
+    form_start_nov_reels: "01/11 /events (google, New York) ; 01/11 /events (chatgpt, TLV) ; 12/11 /he/properties/penthouse-jacuzzi (google, Ashdod) ; 16/11 et 17/11 /events (chatgpt, Be'er Sheva) ; 20/11 /he/events (chatgpt, TLV) ; 21/11 /events x2 (chatgpt, Toronto) ; 21/11 /events (google, TLV) ; 29/11 /events (chatgpt, TLV)"
+    note: "Aucun autre événement de formulaire (form_submit, etc.) dans la propriété. Taux form_start réels → generate_lead réels en novembre : 4/10."
+
+  # 6. Pages (pagePath, host www.orhakerem.com), novembre
+  pages_nov:
+    source: ga4
+    periode: "2026-11-01..2026-11-30"
+    perimetre: "hostName = www.orhakerem.com ; duree = userEngagementDuration / activeUsers"
+    commerciales:
+      - {page: "/", source: ga4, vues: 92, utilisateurs: 31, duree_moy_s: 20.0, cles: 1, cles_reelles: 1, cles_ventilation: "1 réelle (contact_outbound 27/11, direct)"}
+      - {page: "/he", source: ga4, vues: 15, utilisateurs: 9, duree_moy_s: 19.2, cles: 0}
+      - {page: "/fr", source: ga4, vues: 8, utilisateurs: 4, duree_moy_s: 20.3, cles: 1, cles_reelles: 1, cles_ventilation: "1 réelle (contact_outbound 05/11, chatgpt.com)"}
+      - {page: "/properties", source: ga4, vues: 56, utilisateurs: 26, duree_moy_s: 36.8, cles: 0}
+      - {page: "/he/properties", source: ga4, vues: 19, utilisateurs: 10, duree_moy_s: 27.1, cles: 0}
+      - {page: "/fr/properties", source: ga4, vues: 12, utilisateurs: 4, duree_moy_s: 66.3, cles: 0}
+      - {page: "/properties/penthouse-jacuzzi", source: ga4, vues: 30, utilisateurs: 17, duree_moy_s: 18.6, cles: 0}
+      - {page: "/properties/cozy-studio", source: ga4, vues: 14, utilisateurs: 6, duree_moy_s: 83.3, cles: 0}
+      - {page: "/events", source: ga4, vues: 94, utilisateurs: 36, duree_moy_s: 64.3, cles: 9, cles_reelles: 8, cles_ventilation: "8 réelles (contact_outbound 01/11, 20/11, 21/11 google, 22/11, 24/11 chatgpt.com / referral ; generate_lead 01/11, 17/11, 21/11) + 1 test probable : le generate_lead easy.co.il du 25/11 (Ramat Gan desktop, session entrée par /reservation)"}
+      - {page: "/he/events", source: ga4, vues: 6, utilisateurs: 4, duree_moy_s: 109.0, cles: 1, cles_reelles: 1, cles_ventilation: "1 réelle (generate_lead 20/11, chatgpt.com)"}
+      - {page: "/fr/events", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 4.0, cles: 0}
+      - {page: "/reservation", source: ga4, vues: 4, utilisateurs: 1, duree_moy_s: 286.0, cles: 6, cles_reelles: 0, cles_ventilation: "0 réelle + 1 douteuse (ads_conversion 05/11) + 5 tests probables easy.co.il", note: "1 seul utilisateur (Ramat Gan) : 5 tests probables easy.co.il + 1 douteuse"}
+    autres_pages:
+      - {page: "/he/properties/penthouse-jacuzzi", source: ga4, vues: 16, utilisateurs: 9, duree_moy_s: 60.0, cles: 1, cles_reelles: 1, cles_ventilation: "1 réelle (contact_outbound 12/11, google)"}
+      - {page: "/fr/properties/cozy-studio", source: ga4, vues: 8, utilisateurs: 4, duree_moy_s: 20.3, cles: 0}
+      - {page: "/fr/properties/penthouse-jacuzzi", source: ga4, vues: 6, utilisateurs: 2, duree_moy_s: 23.0, cles: 0}
+      - {page: "/he/properties/cozy-studio", source: ga4, vues: 4, utilisateurs: 3, duree_moy_s: 91.3, cles: 0}
+      - {page: "/services", source: ga4, vues: 17, utilisateurs: 10, duree_moy_s: 46.5, cles: 0}
+      - {page: "/about", source: ga4, vues: 7, utilisateurs: 5, duree_moy_s: 53.8, cles: 0}
+      - {page: "/he/about", source: ga4, vues: 5, utilisateurs: 5, duree_moy_s: 9.8, cles: 0}
+      - {page: "/faq", source: ga4, vues: 4, utilisateurs: 3, duree_moy_s: 22.0, cles: 0}
+      - {page: "/contact", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 10.0, cles: 1, cles_reelles: 1, cles_ventilation: "1 réelle (contact_outbound 09/11, chatgpt.com)"}
+      - {page: "/he/reservation", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 0, cles: 0}
+      - {page: "/he/services", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 27.0, cles: 0}
+      - {page: "/privacy", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 12.0, cles: 0}
+    blog:
+      - {page: "/blog", source: ga4, vues: 11, utilisateurs: 6, duree_moy_s: 25.7, cles: 0}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", source: ga4, vues: 10, utilisateurs: 10, duree_moy_s: 54.6, cles: 0}
+      - {page: "/fr/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, vues: 4, utilisateurs: 3, duree_moy_s: 91.7, cles: 0}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 70.0, cles: 0}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 20.0, cles: 0}
+      - {page: "/blog/private-events-tel-aviv-intimate-celebrations", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 0, cles: 0}
+      - {page: "/fr/blog", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 5.0, cles: 0}
+      - {page: "/fr/blog/carmel-market-history-from-kerem-stalls", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 228.0, cles: 0}
+      - {page: "/fr/blog/luxury-apartment-vs-hotel-suite-tel-aviv", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 21.0, cles: 0}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 38.0, cles: 0}
+      - {page: "/fr/blog/where-to-stay-in-tel-aviv-neighborhoods-guide", source: ga4, vues: 1, utilisateurs: 1, duree_moy_s: 78.0, cles: 0}
+    note: "Total www.orhakerem.com : 455 vues sur 514 (59 vues sur des hosts de test). Aucun article de blog hors liste n'a de vue en novembre ; /blog/luxury-apartment-vs-hotel-suite-tel-aviv (EN, publié le 05/11) : 0 vue."
+
+  anomalies:
+    - {source: ga4, texte: "Événements clés de novembre : 23 au total, dont 3 tests (localhost le 24/11) et 6 tests probables (easy.co.il les 25-26/11 aux heures des commits CRM, même poste Ramat Gan/desktop) et 1 douteux (05/11 09:00, Ramat Gan desktop, émis sur /reservation, session entrée par /fr). Réels présumés : 13 (9 contact_outbound + 4 generate_lead), contre 2 en octobre (où les 5 autres sont les tests certains du 23/10)."}
+    - {source: ga4, texte: "Aucune demande réelle via le formulaire /reservation en novembre : les 7 ads_conversion_Demande_de_devis_1 sont des tests (3), des tests probables (3) ou douteux (1), et les 4 generate_lead réels viennent tous des formulaires /events et /he/events."}
+    - {source: ga4, texte: "ChatGPT pèse 10 des 13 événements clés réels (9 AI Assistant + 1 chatgpt.com / referral). Ses sessions passent de 16 à 34 (+113 %) et l'engagement de 56,25 % à 64,71 %."}
+    - {source: ga4, texte: "Organic Search : 77 sessions contre 52 (+48 %), mais seules 46 des 74 sessions google / organic sont des arrivées Google (référent google) ; les 28 autres sont des retours directs ou des reprises de session attribués à Google."}
+    - {source: ga4, texte: "/properties/penthouse-jacuzzi : 10 sessions d'entrée à 9,9 s (40 % d'engagement) en novembre, après 12 à 9,4 s en octobre. Page qui attire et ne retient pas, 2e mois de suite. Entrées surtout directes sur mobile et ChatGPT."}
+    - {source: ga4, texte: "/events en entrée google / organic : 8 sessions à 25 % d'engagement, mais 3 sont des (not set) à référent vide ; seulement 2 vraies arrivées Google."}
+    - {source: ga4, texte: "12 sessions de novembre sur des hosts de test (localhost, previews Vercel du site the45 de 45Beach, qui partage l'identifiant G-J0Q3G9CZWW), plus 5 sessions internes probables sur www.orhakerem.com (referral localhost:3045 x2, vercel.com x3)."}
+    - {source: ga4, texte: "google_business_profile / referral : 10 sessions depuis la pose des UTM le 05/11, 60 % d'engagement, 77,1 s, 0 événement clé."}
+    - {source: ga4, texte: "(not set) en page de destination : 7 sessions en novembre (9 en octobre), toutes à 0 % d'engagement."}
+  limites:
+    - {source: ga4, texte: "Le consentement conditionne la mesure (GA chargé seulement après acceptation) : toutes les métriques ga4 sous-estiment le trafic réel d'une part inconnue. Ne pas comparer les sessions en absolu aux clics GSC."}
+    - {source: ga4, texte: "La ventilation test / réel repose sur l'hostname, la ville, l'appareil, la source et la concordance horaire avec les commits ; easy.co.il est un vrai annuaire israélien, le classement 'test_probable' n'est pas une certitude. Le CRM n'a pas été consulté (hors périmètre ga4) pour confirmer les leads réels."}
+    - {source: ga4, texte: "Le cas 'navigation avant consentement' (premier page_view sur une page profonde avec référent google) n'est pas isolable dans les données ; pages_entree_google_nettoyees peut encore en contenir quelques-uns."}
+    - {source: ga4, texte: "Durées par page = userEngagementDuration / activeUsers (pages) ou / sessions (pages de destination, canaux) : valeurs calculées, arrondies à 0,1 s."}
+    - {source: ga4, texte: "Série Direct journalière et recherche WhatsApp non produites : le seuil de 40 % n'est pas atteint (27,08 %)."}
+
+offsite:
+# ── Fragment 03-offsite (collecte-offsite) ──
+  etape: collecte-offsite
+  statut: ok
+  cycle: "2026-12"
+  mois_analyse: "2026-11"
+  releve_le: "2026-12-03"
+  navigateurs:
+    sitekept: "Browser 1 (deviceId 2bcbd8af-03b4-49ea-91e5-d8e0dd8f63e7) = sitekept@gmail.com : SERP de marque. Non connecté à Ahrefs (page de login) et non gestionnaire de la fiche GBP."
+    or_hakerem: "Browser 2 (deviceId 6906a03c-f222-4edc-b25a-bc2e12dc58c6) = profil « Or Hakerem » (keremliving@gmail.com) : utilisé en lecture seule pour Ahrefs (seul profil connecté, workspace « Or Hakerem's workspace ») et pour la fiche GBP (propriétaire)."
+
+  ahrefs:
+    source: ahrefs
+    date_releve: "2026-12-03"
+    cible: "orhakerem.com"
+    mode: subdomains
+    dr: 2.8
+    domaines_referents: 924
+    backlinks: 1660
+    repartition: {domaines_referents_dofollow: 339, domaines_referents_nofollow: 585, backlinks_dofollow: 694, backlinks_nofollow: 966, ugc: 0, sponsored: 0, source: ahrefs}
+    backlinks_all_time: "2K (arrondi interface)"
+    domaines_referents_all_time: "1.1K (arrondi interface)"
+    variation_vs_2026_11_04:
+      source: ahrefs
+      domaines_referents: -12        # 924 vs 936
+      domaines_referents_dofollow: +2  # 339 vs 337
+      domaines_referents_nofollow: -14 # 585 vs 599
+      backlinks: -8                  # 1660 vs 1668
+      backlinks_dofollow: +13        # 694 vs 681
+      backlinks_nofollow: -21        # 966 vs 987
+      dr: "2.8 = 2.8"
+    nouveaux_domaines_novembre:
+      source: ahrefs
+      methode: "onglet New/historique verrouillé (« Upgrade to see full history ») ; liste live triée par First seen desc"
+      liste:
+        - {domaine: "45beach.com", premier_vu: "2026-11-27", dr: 0, liens_vers_cible: 9, dofollow: 9, spam: false, note: "site du gestionnaire 45Beach", source: ahrefs}
+        - {domaine: "tehranwebseo.com", premier_vu: "2026-11-12", dr: 8, liens_vers_cible: 2, spam: true, source: ahrefs}
+        - {domaine: "freebacklinkgenerator.store", premier_vu: "2026-11-06", dr: 30, liens_vers_cible: 2, spam: true, source: ahrefs}
+        - {domaine: "bestbacklink.site", premier_vu: "2026-11-02", dr: 30, liens_vers_cible: 2, spam: true, source: ahrefs}
+      total_nouveaux_encore_live: 4
+      dont_spam: 3
+
+  gbp:
+    source: gbp
+    perimetre: "Métriques propres à la fiche. Hors table d'autorité : ne remplacent jamais gsc ni ga4."
+    date_releve: "2026-12-03"
+    acces: "profil Chrome « Or Hakerem » (propriétaire, « Vous gérez cette fiche d'établissement ») ; sitekept@gmail.com n'a PAS accès (panneau public « Vous êtes le propriétaire de cet établissement ? »)"
+    csv: "seo/releves/gbp-stats-2026-11.csv (recopie manuelle, pas d'export téléchargé)"
+    stats_nov:
+      source: gbp
+      periode: "2026-11-01..2026-11-30"
+      vues_utilisateurs_uniques: 223
+      vues_detail: {recherche_mobile: 101, maps_mobile: 55, recherche_ordinateur: 40, maps_ordinateur: 27, source: gbp}
+      recherches: null   # « Vos recherches seront bientôt disponibles »
+      interactions: {total: 43, appels: 1, clics_chat: 0, reservations: 0, itineraires: 38, clics_site: 4, source: gbp}
+      variation_vs_oct: {vues: "+40 (223 vs 183)", interactions: "+2 (43 vs 41)", itineraires: "+7 (38 vs 31)", clics_site: "-6 (4 vs 10)", appels: "+1", source: gbp}
+    interactions_juil_dec_2026: {valeur: 273, source: gbp, comparable: false}
+    avis:
+      source: gbp
+      total: 4
+      note_moyenne: 4.0
+      nouveaux_nov: 0
+      sans_reponse_hors_daniel_t: 0
+      exclu_volontaire: "Daniel T (1★, en, il y a 17 semaines) — seul avis de l'onglet « Sans réponse », non compté"
+    publications:
+      source: gbp
+      posts_nov: 2
+      total_posts: 3
+      liste:
+        - {post: "événements privés (HE), bouton Réserver -> /he/blog/private-events-tel-aviv-intimate-celebrations, utm_content=post_2026-11_private-events-tel-aviv-intimate-celebrations", publie: "il y a 4 semaines", statut: "en ligne (visible dans le panneau public)", vues_clics: "non affichés", source: gbp}
+        - {post: "guide des quartiers (EN), bouton En savoir plus", publie: "il y a 4 semaines", statut: "en ligne (visible dans le panneau public)", vues_clics: "non affichés", source: gbp}
+        - {post: "ancien post photo, bouton Appeler", publie: "il y a 4 mois", source: gbp}
+    photos:
+      source: gbp
+      medias_proprietaire: 9   # couverture + logo + 7 photos
+      photos_ajoutees_nov: 0   # 6 datées févr. 2026, 1 « il y a 5 mois »
+    editeur_lecture_seule:
+      source: gbp
+      site_web: {url: "https://www.orhakerem.com/?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=website_button", en_ligne: true, preuve: "éditeur (Contact) + lien « Site Web » du panneau public", source: gbp}
+      lien_reservation: {url: "www.orhakerem.com/properties/penthouse-jacuzzi?utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp&utm_content=booking_link", en_ligne: true, preuve: "lien orhakerem.com du panneau public (panneau Réservations non ouvert)", source: gbp}
+      categorie_principale: "Agence de location d'appartements à court terme"
+      categories_secondaires: []   # éditeur ouvert puis « Annuler », aucune secondaire
+      chat: "SMS +972585778891 (principal) + WhatsApp wa.me/972585778891"
+      reseaux: ["linkedin.com/company/orhakerem", "facebook.com/profile.php?id=61583829025542", "instagram.com/or_hakerem"]
+    nap:
+      source: gbp
+      nom: "Or Hakerem = BUSINESS_NAME"
+      adresse_publique: "HaKovshim St 35, Tel Aviv-Yafo, 6329302"
+      adresse_editeur: "hakovshim 35, tel aviv, 6329302 (saisie en minuscules, localité « tel aviv »)"
+      telephone: "058-577-8891 = +972585778891"
+      site: "orhakerem.com"
+      reference: "src/lib/business-schema.ts (BUSINESS_NAP : 35 HaKovshim St / Tel Aviv-Yafo / 6329302 / +972585778891)"
+      nap_coherente: true
+      anomalie_nap_integrite: "casse : adresse saisie dans l'éditeur en minuscules (« hakovshim 35, tel aviv ») et localité « tel aviv » au lieu de « Tel Aviv-Yafo » ; déjà notée en octobre. nap_coherente vaut pour l'adresse publique seulement."
+      hors_fiche: "telephoneFr +33651179925 et email (CONTACT_EMAIL, 45Beach) dans le schéma, absents de la fiche"
+    mention_45beach: {presente: false, detail: "nom, description (EN), catégories et posts ne mentionnent ni 45Beach ni changement de gestion", source: gbp}
+
+  serp:
+    source: serp
+    ecarte: true
+    statut: indicatif
+    motif_ecart: "Position réservée à gsc ; observation qualitative uniquement (session connectée sitekept, personnalisation possible)."
+    date_releve: "2026-12-03"
+    moteur: "google.com hl=fr, session sitekept connectée"
+    or_hakerem:
+      source: serp
+      panneau_connaissance: "oui — Or Hakerem, 4,0★ (4 avis), Agence de location d'appartements à court terme, HaKovshim St 35, 058-577-8891 ; pas de pack local"
+      organiques:
+        - {rang: 1, domaine: "orhakerem.com", titre: "Appartements de luxe à Tel Aviv", source: serp}
+        - {rang: 2, domaine: "booking.com", titre: "Or Hakerem Seaside Studios, Tel Aviv (updated prices 2027)", source: serp}
+        - {rang: 3, domaine: "easy.co.il", titre: "Or Hakerem - הכובשים 35", source: serp}
+        - {rang: 4, domaine: "agoda.com", titre: "Or Hakerem Seaside Studios, Tel Aviv, Israel (HaYarkon Street 45)", source: serp}
+        - {rang: 5, domaine: "instagram.com", titre: "Or Hakerem (@or_hakerem)", source: serp}
+        - {rang: 6, domaine: "booking.com", titre: "Hakerem apartment, תל אביב (6,2/10, 18)", source: serp}
+        - {rang: 7, domaine: "telaviv-israelhotels.com", titre: "Penthouse With Jacuzzi,Bbq 2Mn From Sea Or Hakerem", source: serp}
+        - {rang: 8, domaine: "hakeremluxuryapartments.co.il", titre: "HaKerem new luxury 3 rooms apartments", source: serp}
+        - {rang: 9, domaine: "telavivhotelsisrael.com", titre: "Penthouse With Jacuzzi,bbq 2mn From Sea Or Hakerem", source: serp}
+        - {rang: 10, domaine: "agoda.com", titre: "Best Price on Or Hakerem Seaside Studios", source: serp}
+      note: "ordre légèrement différent entre sessions sitekept et Or Hakerem ; « Or Hakerem Seaside Studios » (HaYarkon 45 = 45Beach) occupe 3 places OTA"
+    hakerem:
+      source: serp
+      pack_local: "carte unique « HaKerem, Tel Aviv-Jaffa » (lieu), pas de pack 3 ni de panneau de connaissance"
+      organiques:
+        - {rang: 1, domaine: "orhakerem.com", titre: "Appartements de luxe à Tel Aviv", source: serp}
+        - {rang: 2, domaine: "booking.com", titre: "Hakerem apartment - Tel Aviv-Jaffa (6,2/10)", source: serp}
+        - {rang: 3, domaine: "hakeremluxuryapartments.co.il", titre: "Hakerem: עמוד הבית", source: serp}
+        - {rang: 4, domaine: "ha-kerem.co.il", titre: "הכרם – הכרויות לדתיים", source: serp}
+        - {rang: 5, domaine: "tripadvisor.fr", titre: "SHIPUDEY HAKEREM, Tel Aviv", source: serp}
+        - {rang: 6, domaine: "fr.wikipedia.org", titre: "Beit Hakerem", source: serp}
+        - {rang: 7, domaine: "orhakerem.com", titre: "Appartements de luxe à Tel Aviv | Les biens Or Hakerem (/properties)", source: serp}
+        - {rang: 8, domaine: "gov-nadlan.co.il", titre: "HAKEREM RESIDENCES", source: serp}
+        - {rang: 9, domaine: "agoda.com", titre: "HaKerem Luxury Apartments Entire apartment (9,5/10, 166)", source: serp}
+      evolution_qualitative: "orhakerem.com passe de 3e (04/11) à 1er + 7e ; hakeremluxuryapartments.co.il de 2e à 3e"
+
+  anomalies:
+    - "gbp/nap (ajout integrite) : adresse de l'éditeur GBP saisie en minuscules, « hakovshim 35, tel aviv, 6329302 », contre « HaKovshim St 35, Tel Aviv-Yafo, 6329302 » en public et dans business-schema.ts — anomalie de NAP (casse), déjà notée en octobre."
+    - "ahrefs : domaines référents 936 -> 924 (-12) ; la baisse porte sur le nofollow (-14), le dofollow monte (+2). Bandeau Ahrefs : nouveau modèle de DR en cours de déploiement (DR inchangé à 2.8 pour l'instant)."
+    - "ahrefs : 3 des 4 nouveaux domaines de novembre sont marqués SPAM (fermes de backlinks) ; seul 45beach.com (9 liens dofollow, 27/11) est un lien légitime."
+    - "gbp : la fiche ne mentionne pas 45Beach (gestion depuis le 24/11)."
+    - "serp/ota : des fiches Booking et Agoda « Or Hakerem Seaside Studios » situées HaYarkon Street 45 (adresse 45Beach) se positionnent sur « Or Hakerem » : possible confusion de NAP avec la fiche HaKovshim 35."
+    - "gbp : clics vers le site 4 en novembre contre 10 en octobre, alors que les vues montent (+22 %)."
+    - "gbp : sitekept@gmail.com n'est pas gestionnaire de la fiche ; accès uniquement via le profil « Or Hakerem »."
+  limites:
+    - "Ahrefs consulté via le profil Chrome « Or Hakerem » (sitekept non connecté à Ahrefs)."
+    - "Ahrefs : historique New/Lost verrouillé par le plan ; les nouveaux domaines listés sont ceux encore live, perdus en cours de mois non visibles."
+    - "GBP : pas d'export téléchargé (téléchargement non autorisé sans accord) ; CSV recopié à la main."
+    - "GBP : recherches non disponibles ; vues/clics par post non affichés ; dates d'ajout des photos approximatives."
+    - "GBP : lien de réservation constaté sur le panneau public, panneau Réservations de l'éditeur non ouvert."
+    - "SERP : session connectée, personnalisation possible ; écartée comme source de position."
+
+# ── Contrôle d'intégrité (agent integrite) ────────────────────────────────
+# Règle du facteur 2 : drapeau seulement si deux sources mesurent la même chose
+# (définitions comparables) et divergent de plus d'un facteur 2.
+recoupements:
+  - id: gsc-clics_vs_ga4-sessions-google-organic
+    comparable: true
+    reserve_definition: "clic Google web (gsc) vs session google / organic (ga4). ga4 ne mesure qu'après consentement (CookieConsent.tsx l. 210) et attribue en dernier clic non direct (retours et reprises de session comptés google / organic) : écarts attendus dans les deux sens"
+    a: {source: gsc, metrique: clics, nov: 89, oct: 50}
+    b: {source: ga4, metrique: "sessions google / organic", nov: 74, oct: 47}
+    b_large: {source: ga4, metrique: "sessions Organic Search (google 74 + bing 1 + yahoo 1 + fr.search.yahoo.com 1)", nov: 77, oct: 52}
+    b_filtre: {source: ga4, metrique: "arrivées Google (session_start google / organic à référent google.)", nov: 46, oct: 35}
+    rapport: {nov: "89/74 = ×1,20 ; 89/77 = ×1,16 ; 89/46 = ×1,93", oct: "50/47 = ×1,06 ; 50/52 = ×0,96 ; 50/35 = ×1,43"}
+    note_hosts_test: "les 12 sessions de hosts de test sont dans le total ga4 ; même si toutes étaient google / organic (ce n'est pas le cas des 3 tests localhost, Direct), 89/62 = ×1,44"
+    verdict: "écart < ×2 sur les trois lectures — pas de drapeau. La version filtrée (×1,93) frôle le seuil : la perte liée au consentement est de l'ordre de la moitié des arrivées Google"
+
+  - id: gsc-clics-page_vs_ga4-arrivees-google-page
+    comparable: true
+    action_registre: ga4-page-destination
+    reserve_definition: "clics gsc par URL vs ga4.pages_entree_google_nettoyees (session_start google / organic dont le référent contient google., par pagePath). Le filtre retire les retours directs et reprises de session (28 des 74 sessions google / organic en novembre, 12 sur 47 en octobre). Côté gsc, les 6 clics de novembre sur les URL à UTM de la fiche (5 sur /?utm…website_button, 1 sur /properties/penthouse-jacuzzi?utm…booking_link&rwg_token) sont retirés : ga4 les compte google_business_profile / referral. Effectifs ≤ 16 par page."
+    totaux:
+      source: "gsc + ga4"
+      nov: {gsc_clics_pages_hors_utm_gbp: 84, ga4_arrivees_google: 46, rapport: "×1,83"}
+      oct: {gsc_clics_pages: 51, ga4_arrivees_google: 35, rapport: "×1,46"}
+      note: "somme des clics par page (90 en nov, 51 en oct) ≠ total propriété (89, 50) : agrégation GSC, normal"
+    lignes_nov:
+      - {page: "/", gsc_clics: 12, ga4_arrivees: 11, source: "gsc + ga4"}
+      - {page: "/he", gsc_clics: 16, ga4_arrivees: 8, rapport: "×2,0 (au seuil, pas au-delà)", source: "gsc + ga4"}
+      - {page: "/blog/tel-aviv-on-shabbat-what-is-open-getting-around", gsc_clics: 15, ga4_arrivees: 7, rapport: "×2,14", source: "gsc + ga4"}
+      - {page: "/blog/kerem-hateimanim-neighborhood-guide", gsc_clics: 5, ga4_arrivees: 0, source: "gsc + ga4"}
+      - {page: "/fr", gsc_clics: 4, ga4_arrivees: 4, source: "gsc + ga4"}
+      - {page: "/he/about", gsc_clics: 4, ga4_arrivees: 2, source: "gsc + ga4"}
+      - {page: "/fr/blog/three-day-tel-aviv-itinerary-beach-carmel-market-jaffa", gsc_clics: 3, ga4_arrivees: 1, source: "gsc + ga4"}
+      - {page: "/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", gsc_clics: 3, ga4_arrivees: 1, source: "gsc + ga4"}
+      - {page: "/he/blog/hanukkah-tel-aviv-sufganiyot-candle-lighting", gsc_clics: 2, ga4_arrivees: 1, source: "gsc + ga4"}
+      - {page: "/events", gsc_clics: 2, ga4_arrivees: 2, source: "gsc + ga4"}
+      - {page: "/he/events", gsc_clics: 2, ga4_arrivees: 0, source: "gsc + ga4"}
+      - {page: "/properties, /services, /fr/blog/hanukkah-…, /properties/penthouse-jacuzzi, /fr/blog/carmel-market-history-…, /fr/properties, /privacy", gsc_clics: "1 chacune", ga4_arrivees: "1 chacune", source: "gsc + ga4"}
+      - {page: "/about, /fr/blog/short-term-seasonal-rentals-…, /fr/blog/where-to-stay-…, /he/blog/kerem-hateimanim-street-names-…, /fr/reservation, /fr/events, /he/blog/three-day-…, /he/faq, /he/blog/long-term-monthly-stays-…", gsc_clics: "1 chacune", ga4_arrivees: "0 chacune", source: "gsc + ga4"}
+      - {page: "/he/properties, /blog/private-events-tel-aviv-intimate-celebrations", gsc_clics: "0 chacune", ga4_arrivees: "1 chacune", source: "gsc + ga4"}
+    cas_gsc_superieur_a_2x_ga4:
+      source: "gsc + ga4"
+      nov: {nb_pages: 14, gsc_clics: 37, ga4_arrivees: 9, rapport: "×4,1", pages: "/blog/tel-aviv-on-shabbat-… (15/7), /blog/kerem-hateimanim-neighborhood-guide (5/0), /fr/blog/three-day-… (3/1), /blog/hanukkah-… (3/1), /he/events (2/0) et les 9 pages à 1 clic sans arrivée"}
+      reste_nov: {nb_pages: 15, gsc_clics: 47, ga4_arrivees: 37, rapport: "×1,27"}
+      oct: {gsc_clics: 19, ga4_arrivees: 4, rapport: "×4,75", pages: "/he (10/4), /fr/blog/short-term-… (2/0), /blog/shabbat-friendly-stays-…, /he/about, /faq, /he/blog/three-day-…, /blog/long-term-…, /blog/kerem-hateimanim-history-…, /he/blog/private-events-… (1/0 chacune)"}
+      reste_oct: {gsc_clics: 32, ga4_arrivees: 31, rapport: "×1,03"}
+    ce_que_le_filtre_corrige: "les entrées ga4 sans clic gsc tombent de 5 pages en octobre (lecture brute du relevé 2026-11 : /he/properties, /properties, /reservation, /contact, /properties/cozy-studio) à 2 sessions en novembre (/he/properties, /blog/private-events-…) : le biais des reprises de session est bien neutralisé"
+    ce_qu_il_ne_corrige_pas: "la perte par consentement n'est pas uniforme : ×1,27 sur 15 pages, ×4,1 sur 14 autres (dont la 2e page gsc du mois et le guide kerem-hateimanim, 5 clics pour 0 arrivée). Une perte homogène autour du ×1,8 global laisserait la répartition utilisable en relatif ; une perte qui triple d'un groupe de pages à l'autre fausse aussi le classement relatif des pages (articles de blog EN/FR sous-représentés). Cause de la non-uniformité non vérifiée (hypothèse : taux d'acceptation du bandeau variable selon l'audience)."
+    decision: "Version filtrée NON admise ce cycle ; la dimension page de destination reste écartée pour la répartition des arrivées Google par page (périmètre exact dans sources_ecartees). Pour le trafic Google par page : clics gsc par URL (table d'autorité). ga4.pages_destination_toutes_sources et ga4.signalements_moins_15s.toutes_sources ne sont recoupables par aucune autre source : conservés, marqués indicatif (mêlés aux reprises de session selon le diagnostic). Le diagnostic ga4-page-destination (cause : consentement + dernier clic non direct) est conservé tel quel."
+    verdict: "écart > ×2 persistant sur la métrique comparable, novembre comme octobre — drapeau posé (integrite_donnees: true) ; source suspecte : ga4 (mesure conditionnée au consentement, perte non uniforme par page)"
+
+  - id: gbp-clics-site_vs_ga4-sessions-gbp
+    comparable: false
+    a: {source: gbp, metrique: "clics vers le site (stats_nov)", nov: 4, oct: 10}
+    b: {source: ga4, metrique: "sessions google_business_profile / referral", nov: 10, oct: 0}
+    rapport: "10/4 = ×2,5"
+    reserve_definition: "ne mesurent pas la même chose : (1) les sessions ga4 à utm_source=google_business_profile couvrent le bouton Site web ET le lien de réservation (utm_content=booking_link, compté par gbp hors clics site), et peut-être les posts ; (2) ga4 attribue en dernier clic non direct : un visiteur venu de la fiche qui revient en direct ou reprend sa session après 30 min est recompté google_business_profile (même mécanisme que les 28/74 sessions google / organic sans référent google) ; (3) UTM posés le 05/11, donc ga4 ne couvre que 05-30/11 ; (4) ga4 perd les visiteurs sans consentement. Aucune ventilation ga4 par utm_content dans le fragment pour isoler le bouton Site web."
+    controle_tiers:
+      a: {source: gbp, metrique: "clics vers le site (Recherche + Maps)", nov: 4}
+      c: {source: gsc, metrique: "clics Recherche sur les URL à UTM de la fiche", nov: 6, detail: "5 sur /?utm…website_button + 1 sur /properties/penthouse-jacuzzi?utm…booking_link&rwg_token"}
+      constat: "gsc (Recherche seule) compte déjà 5 clics sur l'URL du bouton Site web, plus que les 4 clics site de gbp qui cumulent Recherche et Maps : le chiffre gbp est probablement un minorant. Écart ×1,25 < ×2, pas de drapeau."
+    verdict: "non comparable — pas de drapeau. Ne pas lire la baisse gbp 10 → 4 comme une baisse du trafic venu de la fiche : ga4 compte 10 sessions et gsc 6 clics sur les URL de la fiche en novembre"
+    note: "Le rapport 10/4 = ×2,5 dépasse le seuil ×2, mais porte sur des mesures non comparables (justification : reserve_definition ci-dessus) ; aucune ventilation ga4 par utm_content n'est possible ce cycle pour isoler le bouton Site web. Pas de drapeau."
+
+  - id: ahrefs-domaines-referents_vs_ga4-referents
+    comparable: false
+    reserve_definition: "domaines qui portent un lien (ahrefs) vs sites qui envoient des sessions (ga4) : qualitatif seulement"
+    a: {source: ahrefs, metrique: domaines_referents, valeur_2026_12_03: 924, nouveaux_nov_live: 4, dont_spam: 3}
+    b: {source: ga4, metrique: "sources referral de novembre", liste: "google_business_profile 10, easy.co.il 3 (tests probables), vercel.com 3 (interne probable), 45beach.com 2, chatgpt.com 2, localhost:3045 2 (interne probable)"}
+    constats:
+      - "45beach.com : nouveau domaine ahrefs (27/11, 9 liens dofollow) et 2 sessions 45beach.com / referral dans ga4 — cohérent."
+      - "tehranwebseo.com, freebacklinkgenerator.store, bestbacklink.site (spam ahrefs) : 0 session ga4 — attendu."
+      - "easy.co.il : 3 sessions ga4 classées tests probables ; annuaire présent en SERP de marque (indicatif) ; pas dans les nouveaux domaines ahrefs de novembre."
+    verdict: "non comparable — cohérent, pas de drapeau"
+
+  - id: ga4-sentinelle-j30_vs_ga4-nov
+    comparable: true
+    reserve_definition: "même source, fenêtres décalées (03/11-02/12 vs 01-30/11), comptes bruts"
+    a: {source: ga4, metrique: "eventCount j30 sentinelle", ads_conversion: 7, contact_outbound: 8, generate_lead: 6}
+    b: {source: ga4, metrique: "événements clés novembre (fragment ga4)", ads_conversion: 7, contact_outbound: 9, generate_lead: 7}
+    verdict: "cohérent : l'écart d'une unité sur contact_outbound et generate_lead correspond aux deux événements réels du 01/11, hors fenêtre j30 ; pas de drapeau"
+
+  - id: gbp-interactions_vs_ga4-evenements
+    comparable: false
+    reserve_definition: "interactions de fiche (itinéraires 38, clics site 4, appels 1) vs événements sur le site : actions différentes, surfaces différentes"
+    a: {source: gbp, metrique: interactions, nov: 43}
+    b: {source: ga4, metrique: "événements clés réels présumés", nov: 13}
+    verdict: "non comparable — pas de drapeau"
+
+  - id: ahrefs-variation_vs_relevé-2026-11
+    comparable: true
+    reserve_definition: "même source, même mode (subdomains)"
+    a: {source: ahrefs, metrique: domaines_referents, valeur_2026_11_04: 936}
+    b: {source: ahrefs, metrique: domaines_referents, valeur_2026_12_03: 924}
+    verdict: "-1,3 %, DR 2.8 inchangé — cohérent, pas de drapeau"
+
+  - id: controles-internes
+    comparable: true
+    verdict: "cohérents, pas de drapeau"
+    lignes:
+      - {source: gsc, controle: "série journalière 01-30/11 recalculée : 89 clics, 4013 impressions, position pondérée 12,95, CTR 2,22 %", resultat: "= totaux_nov"}
+      - {source: gsc, controle: "lignes de requêtes : 198 lignes, 7 clics et 1271 impressions en nov, 862 en oct", resultat: "= somme_*_lignes ; anonymisation 82/89 clics"}
+      - {source: gsc, controle: "somme des clics par page nov (90) vs total (89) ; oct 51 vs 50", resultat: "agrégation GSC, normal"}
+      - {source: ga4, controle: "canaux nov 77 + 52 + 22 + 7 + AI Assistant 34 = 192 ; sources/supports nov = 192 ; oct 133 vs 132", resultat: "cohérent (écart de cardinalité oct déjà connu)"}
+      - {source: ga4, controle: "événements clés nov : 13 réels + 1 douteux + 6 tests probables + 3 tests = 23 ; par événement 9 + 7 + 7 = 23 ; réels par canal 9 + 1 + 2 + 1 = 13", resultat: "23 partout"}
+      - {source: ga4, controle: "/reservation : 6 clés par pagePath (5 tests probables easy.co.il + 1 douteuse du 05/11) et 6 par landingPage (6 tests probables easy.co.il) ; la douteuse du 05/11 entre par /fr", resultat: "les deux motifs de refus du vérificateur GA4 sont corrigés dans le fragment"}
+      - {source: gsc, controle: "requetes.somme_impr_lignes_nov et limites « Tableau Requête × Page » portent désormais une source à ±6 lignes", resultat: "motif de refus du vérificateur GSC corrigé"}
+
+# ── Réserves des vérificateurs et de l'intégrité (à lire avant toute conclusion) ──
+reserves_verification:
+  gsc:
+    - "Requêtes anonymisées : 92,1 % des clics et 68,3 % des impressions de novembre ; les lignes de requêtes ne représentent pas le trafic."
+    - "Totaux mensuels et 3 mois recalculés depuis la série journalière (le MCP ne renvoie pas de total) ; contrôle exact sur septembre et octobre."
+    - "Accueil scindé : la variante à UTM de la fiche (/?utm…website_button, 193 impressions, 5 clics) et 18 URL rwg_token sont comptées comme pages distinctes ; additionner avec / pour lire l'accueil."
+    - "Marque `or hakerem` en requête exacte : 0 impression en novembre après 0 en octobre (dernière le 10/09)."
+    - "inspect_url ne renvoie pas la canonique : non relevée."
+  ga4:
+    - "Consentement : ga4 ne mesure qu'après acceptation du bandeau ; toutes les métriques sous-estiment le trafic d'une part inconnue, et cette part varie selon les pages (recoupement gsc-clics-page_vs_ga4-arrivees-google-page)."
+    - "Hosts de test : 12 sessions de novembre (6,3 %) sur localhost et des previews Vercel, dont 7 du site the45 de 45Beach, qui partage la balise GA4 G-J0Q3G9CZWW avec orhakerem.com ; plus 5 sessions internes probables sur www (localhost:3045 ×2, vercel.com ×3). Les totaux ga4 les incluent ; seuls hostnames et pages_nov sont restreints à www.orhakerem.com. Tant que la balise est partagée, chaque relevé doit filtrer hostName."
+    - "Ventilation réels / tests présumée (hostname, ville, appareil, source, concordance horaire avec les commits CRM) ; easy.co.il est un vrai annuaire, « test_probable » n'est pas une certitude ; CRM non consulté."
+    - "Page de destination ga4 écartée (integrite_donnees: true) pour la répartition des arrivées Google par page, même filtrée ; pages_destination_toutes_sources et signalements_moins_15s.toutes_sources indicatifs seulement."
+    - "Petits échantillons (192 sessions, 13 clés réelles présumées) : aucune variation ne doit être lue comme tendance."
+  offsite:
+    - "SERP : bloc indicatif (session sitekept connectée, personnalisation possible), écarté comme source de position."
+    - "Anomalie de NAP (casse) : l'adresse saisie dans l'éditeur GBP est en minuscules (« hakovshim 35, tel aviv, 6329302 », localité « tel aviv » au lieu de « Tel Aviv-Yafo ») alors que l'adresse publique et src/lib/business-schema.ts portent « HaKovshim St 35, Tel Aviv-Yafo, 6329302 ». Déjà notée en octobre. nap_coherente: true ne vaut que pour l'adresse publique."
+    - "Fiches OTA « Or Hakerem Seaside Studios » (HaYarkon 45, adresse 45Beach) sur la requête « Or Hakerem » : confusion de NAP possible (observation SERP, indicative)."
+    - "Ahrefs : historique New/Lost verrouillé par le plan ; 3 des 4 nouveaux domaines de novembre sont du spam."
+    - "GBP : pas d'export téléchargé, seo/releves/gbp-stats-2026-11.csv recopié à la main ; recherches non disponibles."
+  acces:
+    - "Ahrefs et la fiche Google relevés avec le profil Chrome « Or Hakerem » (keremliving@gmail.com), en lecture seule, faute d'accès du compte Sitekept (sitekept@gmail.com non connecté à Ahrefs, non gestionnaire de la fiche). Écart déclaré à la procédure du cycle, qui réserve Chrome au profil sitekept ; à régulariser en donnant l'accès à sitekept."
+  tracabilite:
+    - "seo/releves/2026-12.fragments/README.md : le tableau garde les verdicts initiaux (01-gsc « NON CONFORME ×1 », 02-ga4 « NON CONFORME ×2 »), mais la note « Reprise du 03/12 » consigne désormais les re-vérifications : 01-gsc CONFORME au 2e passage (producteur neuf, 2e vérificateur) ; 02-ga4 NON CONFORME au 3e passage, CONFORME au 4e. 00-sentinelle et 03-offsite CONFORMES (réserves 03 traitées : SERP indicatif, NAP en anomalie). Corrections présentes dans les fragments (controles-internes) ; fragments et README non commités au 03/12."
+    - "Fusion de 00-sentinelle : un vérificateur indépendant avait jugé le relevé NON CONFORME (bloc sentinelle réduit à un résumé : serie_graphique, cumuls depuis l'origine, mcp_brut, limites, anomalie robots.txt manquants). Bloc refait sans perte au 2e passage de l'étape 4 ; contrôle par script (valeurs numériques de chaque fragment retrouvées dans le relevé)."
+  controle_machine:
+    - "scripts/seo-check.mjs ne contrôle que les lignes « clé: nombre » sans rien après : les lignes terminées par un commentaire (offsite.ahrefs.variation_vs_2026_11_04 ×6, offsite.gbp.photos medias_proprietaire et photos_ajoutees_nov, offsite.gbp.stats_nov.recherches) échappent au contrôle ; vérifiées à la main : toutes dans un bloc portant source: ahrefs ou source: gbp."
+    - "Fenêtre de ±6 lignes : une source voisine peut masquer une métrique orpheline et inversement ; les valeurs signées « +2 » ne sont pas reconnues comme métriques par le script."

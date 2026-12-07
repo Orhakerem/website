@@ -20,6 +20,7 @@ const NEW_POST_SLUGS = [
   'carmel-market-history-from-kerem-stalls',
   'luxury-apartment-vs-hotel-suite-tel-aviv',
   'hanukkah-tel-aviv-sufganiyot-candle-lighting',
+  'tu-bishvat-tel-aviv-dried-fruit-carmel-market',
 ] as const;
 
 const UPDATED_POST_SLUGS = [
@@ -104,6 +105,7 @@ const EXPECTED_INTERNAL_DESTINATIONS: Record<(typeof NEW_POST_SLUGS)[number], st
     '/blog/kerem-hateimanim-neighborhood-guide',
     '/about',
     '/properties',
+    '/blog/tu-bishvat-tel-aviv-dried-fruit-carmel-market',
   ],
   'luxury-apartment-vs-hotel-suite-tel-aviv': [
     '/properties/penthouse-jacuzzi',
@@ -120,6 +122,13 @@ const EXPECTED_INTERNAL_DESTINATIONS: Record<(typeof NEW_POST_SLUGS)[number], st
     '/blog/best-time-to-visit-tel-aviv',
     '/properties/penthouse-jacuzzi',
     '/reservation',
+  ],
+  'tu-bishvat-tel-aviv-dried-fruit-carmel-market': [
+    '/blog/carmel-market-history-from-kerem-stalls',
+    '/blog/tel-aviv-on-shabbat-what-is-open-getting-around',
+    '/blog/things-to-do-carmel-market-banana-beach-tel-aviv',
+    '/blog/kerem-hateimanim-history-vineyard-before-tel-aviv',
+    '/properties',
   ],
 };
 

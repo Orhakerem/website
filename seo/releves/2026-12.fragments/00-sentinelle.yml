@@ -1,0 +1,229 @@
+etape: 00-sentinelle
+alerte_interruptive: false
+statut: ok
+execute_le: 2026-12-03 10:44-10:45 IST
+
+controles:
+  - id: 1-gsc-securite-actions-manuelles
+    date: 2026-12-03 10:44 IST
+    acces_mcp: "gsc-mcp list_sites OK : sc-domain:orhakerem.com listé (siteFullUser)"
+    navigateur: "Chrome « Browser 1 », profil vérifié sitekept@gmail.com sur myaccount.google.com (Browser 3 = autre profil, écarté)"
+    actions_manuelles: "Aucun problème détecté (source : GSC, Chrome)"
+    problemes_securite: "Aucun problème détecté (source : GSC, Chrome)"
+    alerte: false
+
+  - id: 2-gsc-indexation-pages
+    date: 2026-12-03 10:45 IST
+    source: GSC > Indexation > Pages (Chrome), « Toutes les pages connues »
+    dernier_releve_google: 2026-11-27
+    indexees: 93
+    non_indexees: 40
+    motifs_non_indexation:
+      introuvable_404: 17
+      page_avec_redirection: 10
+      exploree_non_indexee: 9
+      bloquee_robots_txt: 4
+      double_sans_canonique: 0
+      detectee_non_indexee: 0
+    serie_graphique:
+      2026-09-04: { indexees: 62, non_indexees: 33 }   # premier point visible
+      2026-10-31: { indexees: 90, non_indexees: 41 }
+      2026-11-02: { indexees: 90, non_indexees: 41 }   # valeur début novembre
+      2026-11-25: { indexees: 93, non_indexees: 40 }
+      2026-11-27: { indexees: 93, non_indexees: 40 }   # dernière valeur
+    variation_debut_nov_vs_fin: "+3 indexées (+3,3 %) ; aucune baisse"
+    reference_pour_cycles_suivants: "93 indexées / 40 non indexées au 27/11/2026"
+    alerte: false
+
+  - id: 3-ga4-evenements-cles
+    date: 2026-12-03 10:44 IST
+    acces_mcp: "analytics-mcp get_account_summaries OK : propriété 521216501 (orhakerem) visible, can_edit true"
+    source: ga4 run_report, dimension eventName, métrique eventCount
+    evenements_cles:
+      ads_conversion_Demande_de_devis_1: { j30_2026-11-03_2026-12-02: 7, origine_2025-01-01_2026-12-02: 101 }
+      contact_outbound:                  { j30_2026-11-03_2026-12-02: 8, origine_2025-01-01_2026-12-02: 25 }
+      generate_lead:                     { j30_2026-11-03_2026-12-02: 6, origine_2025-01-01_2026-12-02: 11 }
+      purchase:                          { j30_2026-11-03_2026-12-02: 0, origine_2025-01-01_2026-12-02: 0 }
+    alerte: false
+    note: "purchase jamais déclenché : anomalie connue (non émis par le site, verrouillé GA4, décision du 04/11/2026), pas une alerte"
+
+  - id: 4-http
+    date: 2026-12-03 10:44 IST
+    source: curl -sS (sans -L puis avec -L)
+    resultats:
+      "https://www.orhakerem.com/":            { premier_code: 200, final: 200, redirections: 0 }
+      "https://www.orhakerem.com/properties":  { premier_code: 200, final: 200, redirections: 0 }
+      "https://www.orhakerem.com/reservation": { premier_code: 200, final: 200, redirections: 0 }
+      "https://www.orhakerem.com/events":      { premier_code: 200, final: 200, redirections: 0 }
+      "https://www.orhakerem.com/fr":          { premier_code: 200, final: 200, redirections: 0 }
+      "https://www.orhakerem.com/he":          { premier_code: 200, final: 200, redirections: 0 }
+    alerte: false
+
+  - id: 5-gsc-sitemaps
+    date: 2026-12-03 10:44 IST (MCP) / 10:45 IST (vérification Chrome)
+    source: gsc-mcp list_sitemaps + GSC > Sitemaps (Chrome)
+    sitemap: https://www.orhakerem.com/sitemap.xml
+    mcp_brut: "2026-09-22T09:24:51.067Z | errors: 0 | warnings: 0"
+    date_envoi: 2026-09-22
+    derniere_lecture: 2026-11-30   # lu dans l'interface GSC, colonne « Dernière lecture »
+    etat: "Opération effectuée"
+    pages_decouvertes: 97
+    erreurs: 0
+    avertissements: 0
+    alerte: false
+
+donnees:
+  resume: "5 contrôles sur 5 sans alerte"
+
+anomalies:
+  - "Le MCP gsc-mcp list_sitemaps renvoie une date non étiquetée (2026-09-22) qui est la date d'ENVOI, pas lastDownloaded : prise au pied de la lettre, elle déclencherait à tort l'alerte > 30 jours. La dernière lecture réelle (30/11/2026) n'est visible que dans l'interface GSC. À corriger dans la procédure (vérifier dans Chrome, ou faire exposer lastDownloaded par le MCP)."
+  - "purchase : événement clé jamais déclenché (0 depuis l'origine), anomalie connue et assumée (décision du 04/11/2026)."
+  - "Indexation : 17 URL en 404 et 10 pages avec redirection dans les non indexées ; motif « Bloquée par robots.txt » (4) validé « Réussi ». Pour information, pas une alerte."
+  - "Sitemap : 97 pages découvertes contre 93 indexées."
+
+limites:
+  - "Le rapport d'indexation GSC s'arrête au 27/11/2026 (dernière mise à jour Google)."
+  - "Valeurs du graphique lues au survol des barres (02/11 retenu comme début novembre, le 01/11 n'a pas été isolé ; 31/10 et 02/11 identiques : 90/41)."
+  - "GA4 : eventCount brut par nom d'événement, sans filtrer les tests internes."
+
+report_de_cycle: |
+  # Report de cycle — Or Hakerem
+  #
+  # UNIQUEMENT ce qui est propre au mois suivant. Le procédé vit dans
+  # SEO-PLAN-MENSUEL.md ; ce fichier ne contient que de l'état.
+  #
+  # Règles, contrôlées par le vérificateur de l'étape 12 :
+  #   1. Rien de générique. « Surveiller les conversions » n'a pas sa place ici.
+  #   2. Chaque entrée porte une échéance ou un seuil.
+  #   3. Les entrées résolues sont SUPPRIMÉES, pas archivées.
+  #   4. Plafond de 10 entrées. Au-delà, le cycle accumule du retard : le signaler.
+  
+  cycle: 2026-12
+  etabli_le: 2026-11-05
+  etabli_par: cloture-2026-11
+  
+  a_trancher:
+    - id: small-jewish-celebrations-sort
+      quoi: Garder, ou fusionner dans private-events-tel-aviv-intimate-celebrations, l'article small-jewish-celebrations-venue-tel-aviv (en/fr/he)
+      echeance: 2026-12-04
+      seuil: >-
+        au relevé 2026-12, garder si au moins 45 impressions cumulées sur les 3
+        locales du 01/09 au 30/11, ou au moins 1 clic ; sinon fusionner dans
+        private-events-tel-aviv-intimate-celebrations avec redirection 301 des
+        3 URL vers la locale correspondante
+      contexte: >-
+        Relevé 2026-11 (gsc, 3 locales) : 23 impressions en septembre (he 3, fr
+        14, en 6), 11 en octobre (he 6, fr 3, en 2), 0 clic sur les deux mois.
+        45 = 34 déjà acquises + au moins 11 en novembre, soit tenir le niveau
+        d'octobre ; en dessous, la pente 23 → 11 se poursuit. Sur la même
+        période, private-events (3 locales) passe de 14 à 19 impressions avec
+        1 clic chaque mois : c'est la page à garder en cas de cannibalisation.
+        Attention : lien ajouté par 96fec84, présent en preview (27613a9) :
+        small-jewish porte un lien entrant vers hanukkah-tel-aviv-sufganiyot-candle-lighting en en,
+        fr et he. Une fusion devra reporter ces 3 liens ailleurs (par exemple
+        dans private-events) en respectant le plafond de 6 liens internes.
+  
+  a_surveiller:
+    - quoi: Intégrer au relevé 2026-12 les lectures hors relevé H1-H7 et remesurer la marque sur novembre
+      mesurer_le: 2026-12-04
+      seuil: >-
+        si H4 n'est pas confirmé (accueil hors de 9-17 impressions/jour du 03 au
+        08/09), rouvrir la baseline home-title-retour-2026-11-04 ; marque, une
+        seule mesure : `or hakerem` en requête exacte dans GSC, impressions de
+        novembre 2026, au relevé du 2026-12-04. 0 impression en novembre après
+        0 en octobre (deux mois de suite) → perte probable, à instruire dans
+        l'action entite-concurrente de seo/registre-actions.yml avec un contrôle
+        manuel du SERP de marque (recherche « Or Hakerem », rang du site). Au
+        moins 1 impression → clore le sujet : le 0 d'octobre est traité comme un
+        masquage ponctuel et l'entrée disparaît au cycle suivant. Cette mesure
+        ne distingue PAS l'anonymisation d'une perte : à environ 50 clics par
+        mois le volume est trop faible pour qu'un critère GSC tranche, et les
+        titles de / et /he ont changé le 04/11, ce qui casse la comparaison
+        avec septembre-octobre. Le filtre « contient hakerem » n'entre pas dans
+        la mesure.
+      contexte: >-
+        Séries journalières GSC du 25/08 au 20/09 (site, article plage, /blog, /),
+        filtres « contient hakerem » / « contient kerem » (H6 : 124 impressions et
+        0 clic en octobre, 134 et 8 clics en septembre) et inspection d'URL de
+        l'article plage (H7), à vérifier à l'étape 4 comme le reste du relevé.
+        Marque, relevé 2026-11 : `or hakerem` 6 clics pour 14 impressions
+        (position 1,5) en septembre, 0 impression en octobre (diagnostic C6).
+        Décision du propriétaire du 05/11, après trois refus : on renonce à
+        trancher entre anonymisation et perte réelle et on ne garde que cette
+        mesure observable. Les 124 impressions d'octobre du filtre « contient
+        hakerem » sont `hakerem` (88, générique, ha-kerem.co.il 1er) et
+        `hakerem luxury apartments` (36, marque du concurrent) : aucune ne vient
+        de notre marque, et une requête anonymisée n'apparaît dans aucun filtre
+        par requête. Cette entrée ne porte que la mesure du cycle 2026-12 et
+        son critère ; l'instruction de la collision de marque reste dans
+        l'action entite-concurrente de seo/registre-actions.yml.
+  
+    - quoi: Indexation puis impressions de hanukkah-tel-aviv-sufganiyot-candle-lighting (en/fr/he)
+      echeance: 2026-11-19
+      seuil: >-
+        au 19/11 (7 jours après la mise en production attendue au plus tard le
+        12/11), vérifier dans GSC que les 3 URL sont indexées, sinon demander
+        l'indexation ; au relevé 2027-01, sous 30 impressions cumulées sur les
+        3 locales en décembre, ne plus retenir de sujet calendaire sans requête
+        observée dans GSC
+      mesurer_le: 2027-01-04
+      contexte: >-
+        Le relevé 2026-12 (04/12) tombe le jour de la 1re bougie : trop tard
+        pour un contrôle d'indexation, d'où l'échéance propre. Si la fusion sur
+        main glisse après le 12/11, l'échéance devient mise en production + 7 j.
+        Sujet choisi sur le calendrier : aucune requête Hanoukka, hiver ou
+        décembre dans le relevé 2026-11 (brief 3). Hanoukka 2026 : 04-12/12.
+  
+    - quoi: Part du Direct dans les sessions GA4 de novembre
+      seuil: >-
+        si Direct dépasse 40 % des sessions de novembre, c'est un indice, pas
+        une preuve : constater auprès du propriétaire quels liens UTM sont posés
+        (action utm du registre) ; s'ils le sont et que Direct reste au-dessus
+        de 40 %, instruire les autres causes, en comparant la part Direct
+        journalière avant et après le 23/10 (bannière de consentement, 026c32b
+        et a22fbd6) et la part des sessions arrivant par WhatsApp Business
+        (2d8eaff, 02/10)
+      mesurer_le: 2026-12-04
+      contexte: >-
+        Octobre : 56 sessions sur 132 (42,4 %) ; septembre : 19 sur 75 (25,3 %)
+        (ga4, part_direct). Les seuls événements clés Direct d'octobre sont des
+        tests du 23/10. Diagnostic 2026-11 : hausse non attribuable.
+  
+    - quoi: Demande plage nommée au relevé 2026-12
+      seuil: >-
+        si au moins 30 impressions sur novembre pour les requêtes plage nommées
+        (dont `חוף ליד שוק הכרמל`), rouvrir la question du title et de la
+        description de how-far-is-kerem-hateimanim-from-the-beach ; sinon, ni
+        réécriture, ni traduction, ni article
+      mesurer_le: 2026-12-04
+      contexte: >-
+        0 impression nommée en octobre, 43 en septembre, environ 21 avant. Le
+        title n'a jamais été réécrit (un seul commit, 8928335, 23/06).
+  
+  a_poursuivre:
+    - quoi: Les deux publications GBP du 04/11 repassées « En attente » après correction des UTM le 05/11
+      echeance: 2026-11-12
+      seuil: si l'une n'est pas « En ligne » au 12/11, relire le motif Google avant tout nouveau lot
+      contexte: >-
+        Guide des quartiers (en) et événements privés (he), utm_content
+        post_2026-11_*. Le comptage des clics et le rythme mensuel relèvent de
+        gbp-publications, l'UTM du bouton « Site web » et du lien de
+        réservation de gbp-utm-boutons (registre, échéance 30/11) ; seul le
+        point d'étape du 12/11 est propre à ce cycle.
+  
+  ecartes:
+    - sujet: Petits événements, célébrations juives et événements privés en hébreu
+      motif: >-
+        Ne pas reproposer de nouvel article : cannibalisation avec
+        private-events-tel-aviv-intimate-celebrations, et demande hébraïque
+        d'octobre (`אירוע פרטי` 19 en position 84,3, `אירועים פרטיים` 10,
+        `אירוע בר מצווה בבוקר` 3) déjà couverte par /he/events et
+        /he/blog/private-events…, qui ne se classent pas. Le sort de
+        small-jewish-celebrations est dans a_trancher.
+  
+    - sujet: Nouvel An civil et hiver générique à Tel Aviv
+      motif: >-
+        Aucune requête dans le relevé 2026-11 (seulement `météo tel aviv 15
+        jours` 1 impression) et recoupement direct avec best-time-to-visit-tel-aviv
+        (section Winter) et l'article Hanoukka. Ne pas reproposer en décembre sans
+        requête observée.

@@ -20,6 +20,7 @@ export const FULLY_TRANSLATED_BLOG_SLUGS = [
   'carmel-market-history-from-kerem-stalls',
   'luxury-apartment-vs-hotel-suite-tel-aviv',
   'hanukkah-tel-aviv-sufganiyot-candle-lighting',
+  'tu-bishvat-tel-aviv-dried-fruit-carmel-market',
 ] as const;
 
 export function hasBlogTranslation(locale: Locale, slug: string): boolean {

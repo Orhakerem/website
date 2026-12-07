@@ -28,6 +28,7 @@ import {
   type ReservationRequestRow,
 } from '@/lib/admin-requests';
 import { sendCustomerQuoteFromRequest } from '@/lib/customer-quote-delivery';
+import { type CrmLeadResult, sendLeadToCrm, siteSendsOwnQuote } from '@/lib/crm-leads';
 
 function getSafeValidationErrorMessage(error: ZodError) {
   return error.issues[0]?.message ?? 'Please check the reservation details and try again.';
@@ -135,10 +136,25 @@ export async function sendEmail(formData: FormData) {
       }
 
       let eventRequest: AdminCustomerRequestSummary;
+      let crmLead: CrmLeadResult | null = null;
 
       try {
         const savedEvent = await saveEventRequest(validatedData);
         eventRequest = buildEventRequestSummary(savedEvent.request);
+        // The team handles requests in the CRM: copy it there (best effort, never blocks).
+        crmLead = await sendLeadToCrm({
+          kind: 'event',
+          guestName: validatedData.name,
+          guestEmail: validatedData.email,
+          guestPhone: validatedData.phone,
+          contactMethod: validatedData.contactMethod,
+          message: validatedData.message,
+          eventType: validatedData.eventType,
+          eventDate: validatedData.checkIn,
+          guestCountLabel: validatedData.guestCount,
+          siteListingId: 'penthouse',
+          externalRef: `event_request:${savedEvent.request.id}`,
+        });
       } catch (error) {
         console.error('Event request persistence failed:', error);
         return {
@@ -174,6 +190,15 @@ export async function sendEmail(formData: FormData) {
         return {
           success: false,
           error: error.message
+        };
+      }
+
+      // The CRM took the quote on (it e-mails it to the visitor with the PDF and the terms),
+      // or probably did (it answered too late): do not send a second one from here.
+      if (crmLead && !siteSendsOwnQuote(crmLead)) {
+        return {
+          success: true,
+          message: 'Email sent successfully!'
         };
       }
 
@@ -280,6 +305,7 @@ export async function sendEmail(formData: FormData) {
       }
 
       let reservationRequest: AdminCustomerRequestSummary;
+      let crmLead: CrmLeadResult | null = null;
 
       try {
         const savedReservation = await savePendingReservationRequest({
@@ -294,6 +320,21 @@ export async function sendEmail(formData: FormData) {
         reservationRequest = buildReservationRequestSummary(
           savedReservation.request as ReservationRequestRow,
         );
+        // The team handles requests in the CRM: copy it there (best effort, never blocks).
+        crmLead = await sendLeadToCrm({
+          kind: 'reservation',
+          guestName: validatedData.name,
+          guestEmail: validatedData.email,
+          guestPhone: validatedData.phone,
+          contactMethod: validatedData.contactMethod,
+          checkIn: validatedData.checkIn,
+          checkOut: validatedData.checkOut,
+          guestsCount: validatedData.guestsCount,
+          siteListingId: listingId,
+          totalPrice: savedReservation.request.total_price,
+          currency: savedReservation.request.currency,
+          externalRef: `reservation:${savedReservation.request.id}`,
+        });
       } catch (error) {
         console.error('Reservation persistence failed:', error);
 
@@ -334,6 +375,15 @@ export async function sendEmail(formData: FormData) {
         return {
           success: false,
           error: error.message
+        };
+      }
+
+      // The CRM took the quote on (it e-mails it to the visitor with the PDF and the terms),
+      // or probably did (it answered too late): do not send a second one from here.
+      if (crmLead && !siteSendsOwnQuote(crmLead)) {
+        return {
+          success: true,
+          message: 'Email sent successfully!'
         };
       }
 

@@ -9,132 +9,159 @@
 #   3. Les entrées résolues sont SUPPRIMÉES, pas archivées.
 #   4. Plafond de 10 entrées. Au-delà, le cycle accumule du retard : le signaler.
 
-cycle: 2026-12
-etabli_le: 2026-11-05
-etabli_par: cloture-2026-11
+cycle: 2027-01
+etabli_le: 2026-12-03
+etabli_par: cloture-2026-12
 
 a_trancher:
-  - id: small-jewish-celebrations-sort
-    quoi: Garder, ou fusionner dans private-events-tel-aviv-intimate-celebrations, l'article small-jewish-celebrations-venue-tel-aviv (en/fr/he)
-    echeance: 2026-12-04
+  - id: verdicts-baselines-2027-01-04
+    quoi: Rendre les 14 verdicts dus le 2027-01-04 dans seo/baselines.yml (12 baselines du 05/11 et les 2 rétroactives events-structure-2026-11-22 et blog-book-direct-guide-rewrite-2026-11-23)
+    echeance: 2027-01-04
     seuil: >-
-      au relevé 2026-12, garder si au moins 45 impressions cumulées sur les 3
-      locales du 01/09 au 30/11, ou au moins 1 clic ; sinon fusionner dans
-      private-events-tel-aviv-intimate-celebrations avec redirection 301 des
-      3 URL vers la locale correspondante
+      seuil propre à chaque baseline, sans réinterprétation ; pour
+      home-title-retour-2026-11-04 et les deux baselines penthouse-jacuzzi
+      (title, description), le seuil s'applique à la SOMME de l'URL
+      canonique et de ses variantes UTM de la fiche (?utm_source=
+      google_business_profile…, posées le 05/11 : bouton « Site web » vers
+      /, lien de réservation vers /properties/penthouse-jacuzzi), et non à
+      l'URL exacte seule. seo-check.mjs bloque dès le 04/01 si un verdict
+      reste null.
     contexte: >-
-      Relevé 2026-11 (gsc, 3 locales) : 23 impressions en septembre (he 3, fr
-      14, en 6), 11 en octobre (he 6, fr 3, en 2), 0 clic sur les deux mois.
-      45 = 34 déjà acquises + au moins 11 en novembre, soit tenir le niveau
-      d'octobre ; en dessous, la pente 23 → 11 se poursuit. Sur la même
-      période, private-events (3 locales) passe de 14 à 19 impressions avec
-      1 clic chaque mois : c'est la page à garder en cas de cannibalisation.
-      Attention : lien ajouté par 96fec84, présent en preview (27613a9) :
-      small-jewish porte un lien entrant vers hanukkah-tel-aviv-sufganiyot-candle-lighting en en,
-      fr et he. Une fusion devra reporter ces 3 liens ailleurs (par exemple
-      dans private-events) en respectant le plafond de 6 liens internes.
+      Diagnostic 2026-12 (anomalies, handoff hypotheses_prochain_cycle) :
+      avant le 05/11, les liens de la fiche pointaient sans UTM vers / et
+      /properties/penthouse-jacuzzi (6b6b905) ; la mesure par URL exacte
+      surestime donc la baisse de ces deux pages. Note H4 du 03/12 sur
+      home-title-retour : référence et seuil inchangés. Facteur confondant
+      sur he-properties (article luxury-apartment-vs-hotel-suite publié
+      pendant la fenêtre). Une fois les verdicts penthouse rendus : si
+      l'entrée EN reste sous 15 s pour un 3e mois avec au moins 10
+      sessions (9,9 s en novembre, 9,4 s en octobre, ga4, indicatif),
+      examiner le premier écran mobile EN.
+
+  - id: reprises-apres-verdict-2027-01-04
+    quoi: Fusionner la traduction he/fr de kerem-hateimanim-neighborhood-guide (brief 2 de l'étape 8) et reprendre les locales fr/he de where-to-stay-in-tel-aviv-neighborhoods-guide
+    echeance: 2027-01-04
+    seuil: >-
+      pas de fusion avant le verdict de
+      blog-kerem-hateimanim-neighborhood-guide-description-2026-11-04 ;
+      verdict confirme → fusion dans le cycle 2027-01, dans le même commit
+      que l'ajout du slug à FULLY_TRANSLATED_BLOG_SLUGS et le changement du
+      slug témoin du test « English-only legacy guides retain their English
+      URL » (src/tests/blog-content.test.ts) ; he et fr entre 1 200 et
+      1 800 mots chacun. Locales fr/he de where-to-stay : reprises
+      seulement après les verdicts de fr- et
+      he-blog-where-to-stay-description-2026-11-04, chacune avec sa
+      baseline.
+    contexte: >-
+      Guide : `כרם התימנים` 22 impressions en novembre contre 2 en octobre,
+      position 17,1, captées par /he/blog faute de page dédiée (gsc). Le
+      manifeste change les hreflang de l'anglais et bascule 12/7/7 liens
+      entrants. Seules adresses de restaurant admises : Shimon (Yehya Kapah
+      28) et Shlomo & Doron (Yishkon 29) ; Café Yom Tov sans numéro.
+      Where-to-stay : l'anglais a reçu la priorité 1 au cycle 2026-12
+      (baseline blog-where-to-stay-en-texte-2026-12, verdict 2027-02-04).
+
+  - id: priorite-4-location-de-vacances
+    quoi: Priorité 4 reportée de l'étape 7 — « location de vacances » dans le 1er paragraphe de /fr/blog/short-term-seasonal-rentals-tel-aviv, avec les locales en et he (règle trilingue)
+    echeance: 2027-01-04
+    seuil: >-
+      reprendre au cycle 2027-01 avec 3 URL et 3 baselines ; metriques_avant
+      de novembre pour la fr : 1 clic, 59 impressions, position 9,8 (gsc).
+      Marge fr : 43 mots avant le plafond de 1 800 (1 757). Abandon si
+      `location de vacances tel aviv` et `location courte durée tel aviv`
+      sont toutes deux à 0 impression en décembre.
+    contexte: >-
+      Requête `location de vacances tel aviv` 3 impressions, position 16,
+      nouvelle en novembre ; `location courte durée tel aviv` 11 (gsc).
+      Reportée parce que les priorités 1 à 3 ont atteint le plafond de 5
+      URL.
 
 a_surveiller:
-  - quoi: Intégrer au relevé 2026-12 les lectures hors relevé H1-H7 et remesurer la marque sur novembre
-    mesurer_le: 2026-12-04
-    seuil: >-
-      si H4 n'est pas confirmé (accueil hors de 9-17 impressions/jour du 03 au
-      08/09), rouvrir la baseline home-title-retour-2026-11-04 ; marque, une
-      seule mesure : `or hakerem` en requête exacte dans GSC, impressions de
-      novembre 2026, au relevé du 2026-12-04. 0 impression en novembre après
-      0 en octobre (deux mois de suite) → perte probable, à instruire dans
-      l'action entite-concurrente de seo/registre-actions.yml avec un contrôle
-      manuel du SERP de marque (recherche « Or Hakerem », rang du site). Au
-      moins 1 impression → clore le sujet : le 0 d'octobre est traité comme un
-      masquage ponctuel et l'entrée disparaît au cycle suivant. Cette mesure
-      ne distingue PAS l'anonymisation d'une perte : à environ 50 clics par
-      mois le volume est trop faible pour qu'un critère GSC tranche, et les
-      titles de / et /he ont changé le 04/11, ce qui casse la comparaison
-      avec septembre-octobre. Le filtre « contient hakerem » n'entre pas dans
-      la mesure.
-    contexte: >-
-      Séries journalières GSC du 25/08 au 20/09 (site, article plage, /blog, /),
-      filtres « contient hakerem » / « contient kerem » (H6 : 124 impressions et
-      0 clic en octobre, 134 et 8 clics en septembre) et inspection d'URL de
-      l'article plage (H7), à vérifier à l'étape 4 comme le reste du relevé.
-      Marque, relevé 2026-11 : `or hakerem` 6 clics pour 14 impressions
-      (position 1,5) en septembre, 0 impression en octobre (diagnostic C6).
-      Décision du propriétaire du 05/11, après trois refus : on renonce à
-      trancher entre anonymisation et perte réelle et on ne garde que cette
-      mesure observable. Les 124 impressions d'octobre du filtre « contient
-      hakerem » sont `hakerem` (88, générique, ha-kerem.co.il 1er) et
-      `hakerem luxury apartments` (36, marque du concurrent) : aucune ne vient
-      de notre marque, et une requête anonymisée n'apparaît dans aucun filtre
-      par requête. Cette entrée ne porte que la mesure du cycle 2026-12 et
-      son critère ; l'instruction de la collision de marque reste dans
-      l'action entite-concurrente de seo/registre-actions.yml.
-
-  - quoi: Indexation puis impressions de hanukkah-tel-aviv-sufganiyot-candle-lighting (en/fr/he)
-    echeance: 2026-11-19
-    seuil: >-
-      au 19/11 (7 jours après la mise en production attendue au plus tard le
-      12/11), vérifier dans GSC que les 3 URL sont indexées, sinon demander
-      l'indexation ; au relevé 2027-01, sous 30 impressions cumulées sur les
-      3 locales en décembre, ne plus retenir de sujet calendaire sans requête
-      observée dans GSC
+  - quoi: Hanoukka — impressions de décembre de hanukkah-tel-aviv-sufganiyot-candle-lighting (en/fr/he) et critère sur les sujets calendaires
     mesurer_le: 2027-01-04
-    contexte: >-
-      Le relevé 2026-12 (04/12) tombe le jour de la 1re bougie : trop tard
-      pour un contrôle d'indexation, d'où l'échéance propre. Si la fusion sur
-      main glisse après le 12/11, l'échéance devient mise en production + 7 j.
-      Sujet choisi sur le calendrier : aucune requête Hanoukka, hiver ou
-      décembre dans le relevé 2026-11 (brief 3). Hanoukka 2026 : 04-12/12.
-
-  - quoi: Part du Direct dans les sessions GA4 de novembre
     seuil: >-
-      si Direct dépasse 40 % des sessions de novembre, c'est un indice, pas
-      une preuve : constater auprès du propriétaire quels liens UTM sont posés
-      (action utm du registre) ; s'ils le sont et que Direct reste au-dessus
-      de 40 %, instruire les autres causes, en comparant la part Direct
-      journalière avant et après le 23/10 (bannière de consentement, 026c32b
-      et a22fbd6) et la part des sessions arrivant par WhatsApp Business
-      (2d8eaff, 02/10)
-    mesurer_le: 2026-12-04
+      sous 30 impressions cumulées sur les 3 locales en décembre, ne plus
+      retenir de sujet calendaire sans requête observée dans GSC, ce qui
+      vaut pour les cycles suivants et non rétroactivement pour Tou
+      Bichvat (publié le 03/12 sur dev, mesuré au relevé 2027-02). Au moins
+      30 → le format calendaire reste admis.
     contexte: >-
-      Octobre : 56 sessions sur 132 (42,4 %) ; septembre : 19 sur 75 (25,3 %)
-      (ga4, part_direct). Les seuls événements clés Direct d'octobre sont des
-      tests du 23/10. Diagnostic 2026-11 : hausse non attribuable.
+      Indexation faite (3 URL indexées au relevé 2026-12). Novembre : 6
+      clics et 326 impressions sur 3 locales avant même la fête (diagnostic
+      X5, « le premier mois va dans le sens contraire »). Hanoukka 2026 :
+      04-12/12.
 
-  - quoi: Demande plage nommée au relevé 2026-12
+  - quoi: Hausse non attribuée de l'article tel-aviv-on-shabbat-what-is-open-getting-around (EN) et requête `tel aviv weekend break`
+    mesurer_le: 2027-01-04
     seuil: >-
-      si au moins 30 impressions sur novembre pour les requêtes plage nommées
-      (dont `חוף ליד שוק הכרמל`), rouvrir la question du title et de la
-      description de how-far-is-kerem-hateimanim-from-the-beach ; sinon, ni
-      réécriture, ni traduction, ni article
-    mesurer_le: 2026-12-04
+      au moins 600 impressions en décembre → la hausse est un fait, et la
+      traduction he/fr de l'article (écartée à l'étape 8 pour ne pas
+      changer ses hreflang) peut être rouverte ; sinon pic d'un mois.
+      `tel aviv weekend break` : au moins 30 impressions en décembre →
+      ajout d'une phrase dans l'article, avec baseline ; sinon rien.
     contexte: >-
-      0 impression nommée en octobre, 43 en septembre, environ 21 avant. Le
-      title n'a jamais été réécrit (un seul commit, 8928335, 23/06).
+      4 / 159 / 6,8 en octobre → 15 / 1 256 / 7,2 en novembre, aucun
+      commit sur le fichier depuis septembre ; c'est la demande qui monte
+      (`shabbat tel aviv` 2 → 69). `tel aviv weekend break` : 6
+      impressions, position 16, nouvelle (gsc).
+
+  - quoi: Demandes de séjour réelles (generate_lead des pages de biens, ads_conversion de /reservation)
+    mesurer_le: 2027-01-04
+    seuil: >-
+      si encore 0 demande de séjour réelle en décembre, vérifier le tunnel
+      de séjour de bout en bout avec le CRM (demandes reçues dans le CRM
+      contre événements GA4 sur la même période) avant toute optimisation
+      des pages de biens
+    contexte: >-
+      Novembre : 0 generate_lead réel depuis property-details-client.tsx,
+      les 7 ads_conversion_Demande_de_devis_1 de /reservation sont tests
+      ou douteux ; les 4 generate_lead réels viennent des formulaires
+      d'événement (ga4). La ventilation réels/tests est présumée sans CRM
+      (limite du diagnostic). Hosts parasites de 45Beach : chantier
+      ga4-balise-partagee-45beach du registre, pas ici.
 
 a_poursuivre:
-  - quoi: Les deux publications GBP du 04/11 repassées « En attente » après correction des UTM le 05/11
-    echeance: 2026-11-12
-    seuil: si l'une n'est pas « En ligne » au 12/11, relire le motif Google avant tout nouveau lot
+  - quoi: Publication GBP « Tou Bichvat » (FR, post 2 de seo/brouillons/gbp-publications-2026-12.md)
+    echeance: 2027-01-10
+    seuil: >-
+      publier vers le 10/01/2027, fenêtre 03/01 → 20/01, seulement après la
+      fusion dev → main de tu-bishvat-tel-aviv-dried-fruit-carmel-market et
+      un curl 200 sur l'URL UTM post_2026-12_… ; au 20/01 sans fusion,
+      abandonner le post (la fête est le 22/01).
     contexte: >-
-      Guide des quartiers (en) et événements privés (he), utm_content
-      post_2026-11_*. Le comptage des clics et le rythme mensuel relèvent de
-      gbp-publications, l'UTM du bouton « Site web » et du lien de
-      réservation de gbp-utm-boutons (registre, échéance 30/11) ; seul le
-      point d'étape du 12/11 est propre à ce cycle.
+      curl du 03/12 : 404 attendu, article seulement sur dev (8b309a3). Le
+      rythme mensuel des publications relève de l'action gbp-publications
+      du registre ; seule cette date est propre au cycle.
 
 ecartes:
   - sujet: Petits événements, célébrations juives et événements privés en hébreu
     motif: >-
       Ne pas reproposer de nouvel article : cannibalisation avec
       private-events-tel-aviv-intimate-celebrations, et demande hébraïque
-      d'octobre (`אירוע פרטי` 19 en position 84,3, `אירועים פרטיים` 10,
-      `אירוע בר מצווה בבוקר` 3) déjà couverte par /he/events et
-      /he/blog/private-events…, qui ne se classent pas. Le sort de
-      small-jewish-celebrations est dans a_trancher.
+      (`אירוע פרטי`, `אירועים פרטיים`) déjà couverte par /he/events et
+      /he/blog/private-events…. small-jewish-celebrations-venue-tel-aviv a
+      été gardé au relevé 2026-12 (51 impressions sur 3 locales du 01/09
+      au 30/11, seuil 45) et a reçu au cycle 2026-12 un paragraphe bar
+      mitzva du matin sous baseline (verdicts 2027-02-04) : n'y rien
+      ajouter avant.
+    seuil: rouvrir seulement si une requête événementielle hébraïque non couverte dépasse 30 impressions sur un mois
 
   - sujet: Nouvel An civil et hiver générique à Tel Aviv
     motif: >-
-      Aucune requête dans le relevé 2026-11 (seulement `météo tel aviv 15
-      jours` 1 impression) et recoupement direct avec best-time-to-visit-tel-aviv
-      (section Winter) et l'article Hanoukka. Ne pas reproposer en décembre sans
-      requête observée.
+      Aucune requête dans les relevés 2026-11 et 2026-12 (0 ligne) et
+      recoupement direct avec best-time-to-visit-tel-aviv (section Winter)
+      et l'article Hanoukka. Le brief Tou Bichvat ne lie pas
+      best-time-to-visit pour la même raison.
+    seuil: ne pas reproposer sans requête observée d'au moins 30 impressions sur un mois
+
+  - sujet: Article kerem-hateimanim-yemenite-restaurants (restaurants yéménites du Kerem)
+    motif: >-
+      Écarté au cycle 2026-12 (décision de l'étape 8, critère de
+      l'action article-restaurants-reprise) : 2 adresses confirmées sur 7
+      par une source datée 2025-2026 (Shimon, Yehya Kapah 28 ; Shlomo &
+      Doron, Yishkon 29), 3 en comptant Café Yom Tov dont le numéro n'est
+      pas confirmé (17 ou 30) ; seuil 4. Demande quasi nulle :
+      `kerem hateimanim restaurants` 1 impression en octobre, 0 en
+      novembre (gsc). Ne pas recycler en « cuisine yéménite du Kerem ».
+      Brouillon et décompte : seo/brouillons/kerem-hateimanim-yemenite-restaurants/MOTIFS.md.
+    seuil: ne pas reproposer sans au moins 4 adresses confirmées par une source de moins de 3 ans
