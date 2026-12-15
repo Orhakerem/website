@@ -207,7 +207,7 @@ secondaire bienvenu, pas la raison du choix.
 | Nom | `Or Hakerem` | `src/lib/business-schema.ts:4` |
 | Adresse | `35 HaKovshim St` · `Tel Aviv-Yafo` · `6329302` · `IL` | `src/lib/business-schema.ts:8-11` — quatre champs séparés ; **le pays y est `IL`, pas `Israel`**. La forme d'une ligne « 35 HaKovshim St, Tel Aviv-Yafo 6329302, Israel » est une recomposition pour les formulaires d'annuaire, pas une chaîne du code |
 | Téléphone | `+972585778891` | `src/lib/business-schema.ts:12` — valeur brute. `+972 58-577-8891` est un **format d'affichage** et n'existe nulle part dans le code |
-| Coordonnées | `32.0700843, 34.7640991` | `src/lib/business-schema.ts:46-47` |
+| Coordonnées | `32.0700798, 34.766674` | `src/lib/business-schema.ts:46-47` |
 | Site | `https://www.orhakerem.com/` | — |
 | Fiche | `https://www.google.com/maps?cid=11119085925362597877` | `src/lib/business-schema.ts:5` |
 
@@ -843,3 +843,4 @@ citations :**
 | 5 nov. 2026 | **URL des deux publications corrigées** sur autorisation du propriétaire (champ URL du bouton seul, sans suppression) : `utm_source=google_business_profile&utm_medium=referral&utm_campaign=gbp`, nouvelles URL vérifiées 200. Repassées « En attente » d'examen Google. Gabarit §13 « Publication » aligné sur docs/utm-links.md. Puis tout le tableau UTM du §13 aligné sur docs/utm-links.md (bouton site, lien de réservation, publication événement : `utm_source=google_business_profile&utm_medium=referral`), paragraphe de justification réécrit ; document seul, aucune modification de la fiche |
 | 15 déc. 2026 | **Fiche complétée** à la demande du propriétaire. Liens de réservation ajoutés à côté de `www.orhakerem.com` : Airbnb → Studio (`/rooms/1273005083237819919`), Booking.com → Penthouse. Google n'accepte **qu'un lien par domaine** : impossible d'avoir les deux annonces Airbnb. Six services personnalisés repris de la page Services, noms seuls, en examen : Grocery Delivery, Transportation, Baby Sitting, Event Planning, Cleaning on Demand, Dining Reservation. Carte de la page d'accueil remplacée par l'intégration officielle de la fiche |
 | 15 déc. 2026 | **Lien de réservation du site** passé de `/properties/penthouse-jacuzzi` à `/properties` (les deux logements), mêmes UTM `booking_link`, et défini comme **lien préféré** devant Airbnb et Booking.com |
+| 15 déc. 2026 | **Coordonnées du site corrigées** sur la position de la fiche (`32.0700798, 34.766674`) : l'ancienne longitude `34.7640991`, reprise du centre d'une vue de carte, plaçait l'immeuble environ 240 m trop à l'ouest |

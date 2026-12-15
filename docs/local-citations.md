@@ -42,7 +42,7 @@ Les citations d'annuaires sont le levier standard pour cela : elles créent des 
 | **Téléphone** | `+972 58 577 8891` (format local : `058-577-8891`) |
 | **E-mail** | `orhakerem@45beach.com` (depuis le 24/11/2026, gestion 45Beach) |
 | **Site** | `https://www.orhakerem.com/` |
-| **Coordonnées** | `32.0700843, 34.7640991` |
+| **Coordonnées** | `32.0700798, 34.766674` |
 | **Quartier** | Kerem HaTeimanim (Yemenite Quarter) |
 
 **Catégorie principale :** Vacation home rental / location de vacances
