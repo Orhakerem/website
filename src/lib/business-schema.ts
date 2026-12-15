@@ -69,8 +69,8 @@ export function getBusinessStructuredData(locale: Locale, description: string) {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 32.0700843,
-      longitude: 34.7640991,
+      latitude: 32.0700798,
+      longitude: 34.766674,
     },
     areaServed: {
       '@type': 'City',

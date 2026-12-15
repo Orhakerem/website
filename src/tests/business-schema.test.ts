@@ -23,6 +23,9 @@ test('shared business schema uses the verified Google profile and canonical NAP'
     assert.equal(schema.address.addressLocality, 'Tel Aviv-Yafo');
     assert.equal(schema.address.postalCode, '6329302');
     assert.ok(schema.sameAs.includes(GOOGLE_BUSINESS_PROFILE_URL));
+    // Pin position of the Google Business Profile, not the center of a map view.
+    assert.equal(schema.geo.latitude, 32.0700798);
+    assert.equal(schema.geo.longitude, 34.766674);
   }
 
   assert.equal(BUSINESS_NAME, 'Or Hakerem');
