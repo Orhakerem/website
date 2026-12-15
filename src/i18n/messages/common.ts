@@ -249,7 +249,7 @@ const he: CommonMessages = {
     privacyPolicy: 'מדיניות הפרטיות',
     bodyAfterLink: ' שלנו לפרטים נוספים.',
     bodyShortBeforeLink:
-      'בהסכמתכם, אנו משתמשים ב‑Google Analytics (מדידת שימוש), ב‑Meta Pixel (פרסום) וב‑Google Maps (מפה). ראו את ',
+      'בהסכמתכם: Google Analytics (מדידה), Meta Pixel (פרסום) ו‑Google Maps (מפה). ראו את ',
     bodyShortAfterLink: ' שלנו.',
     rejectAll: 'דחיית הכול',
     customize: 'התאמה אישית',
