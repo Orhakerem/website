@@ -1,61 +1,116 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
+import type { Locale } from '@/i18n/config';
 import { useLocale } from '@/i18n/useLocale';
 import { homeMessages } from '@/i18n/messages/home';
 
-const MAP_URL =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3380.969106191464!2d34.76409907581854!3d32.07008431977721!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151d4c843acd13ab%3A0xb4aff2902a9ec6dd!2sHaKovshim%2035%2C%20Tel%20Aviv-Jaffa!5e0!3m2!1sfr!2sil!4v1771934464053!5m2!1sfr!2sil';
+// Head start before the map enters the viewport.
+const PRELOAD_MARGIN = '400px 0px';
+const ACTIVITY_EVENTS = ['scroll', 'pointermove', 'touchstart', 'keydown'] as const;
+
+// Google expects its legacy "iw" code for Hebrew.
+const GOOGLE_LANGUAGE: Record<Locale, string> = { en: 'en', fr: 'fr', he: 'iw' };
 
 /**
- * Loads the Google Maps iframe only when the visitor clicks the placeholder.
- * Eliminates the Maps JS, Roboto font and ~147 KB of map image tiles from the
- * page load — they download only on demand.
+ * Official embed of the Or Hakerem Google Business Profile (Google Maps >
+ * Share > Embed a map). `0x9a4eedbcd8487ff5` is the hexadecimal form of the
+ * cid in GOOGLE_BUSINESS_PROFILE_URL; only the language is made dynamic.
+ */
+function getMapUrl(locale: Locale) {
+  const language = GOOGLE_LANGUAGE[locale];
+  return `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3380.9692733029055!2d34.766674!3d32.07007980000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151d4d5dd1fb47c9%3A0x9a4eedbcd8487ff5!2sOr%20Hakerem!5e0!3m2!1s${language}!2sil!4v1797337948073!5m2!1s${language}!2sil`;
+}
+
+/**
+ * Mounts the Google Maps iframe by itself, without costing the page load:
+ *
+ * 1. Wait for the first sign of activity. On phones the map sits right below
+ *    the first screen, so proximity alone would load it during startup.
+ * 2. Then wait until the map is close to the viewport. Native `loading="lazy"`
+ *    starts fetching thousands of pixels ahead, which is too early here.
+ *
+ * The fixed-height box prevents any layout shift.
  */
 export default function MapEmbed() {
   const locale = useLocale();
   const t = homeMessages[locale].map;
-  const [loaded, setLoaded] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isNear, setIsNear] = useState(false);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIsNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: PRELOAD_MARGIN },
+    );
+
+    const stopListening = () =>
+      ACTIVITY_EVENTS.forEach((event) => window.removeEventListener(event, startObserving));
+    const startObserving = () => {
+      stopListening();
+      observer.observe(container);
+    };
+
+    if (window.scrollY > 0) {
+      // Already scrolled: restored position or in-page anchor.
+      startObserving();
+    } else {
+      ACTIVITY_EVENTS.forEach((event) =>
+        window.addEventListener(event, startObserving, { passive: true }),
+      );
+    }
+
+    return () => {
+      stopListening();
+      observer.disconnect();
+    };
+  }, []);
 
   return (
-    <div className="w-full" style={{ height: '450px', minHeight: '400px' }}>
-      {loaded ? (
+    <div
+      ref={containerRef}
+      className="relative w-full bg-white"
+      style={{ height: '450px', minHeight: '400px' }}
+    >
+      {/* Sits behind the iframe until Google paints the map over it */}
+      <div
+        className="absolute inset-0 flex items-center justify-center bg-primary/10"
+        aria-hidden="true"
+      >
+        <svg
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="text-primary/70"
+        >
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      </div>
+      {isNear && (
         <iframe
-          src={MAP_URL}
+          src={getMapUrl(locale)}
           width="100%"
           height="100%"
-          style={{ border: 0, display: 'block' }}
+          className="absolute inset-0"
+          style={{ border: 0 }}
           allowFullScreen
-          loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           title={t.iframeTitle}
         />
-      ) : (
-        /* Click-to-load placeholder that matches the iframe's visual weight */
-        <button
-          type="button"
-          onClick={() => setLoaded(true)}
-          aria-label={t.loadAria}
-          className="w-full h-full flex flex-col items-center justify-center gap-3 bg-primary/10 hover:bg-primary/15 transition-colors cursor-pointer"
-        >
-          <svg
-            width="40"
-            height="40"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-primary/70"
-            aria-hidden="true"
-          >
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <span className="text-primary/70 text-sm font-body">{t.view}</span>
-        </button>
       )}
     </div>
   );
