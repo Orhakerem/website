@@ -84,6 +84,8 @@ const en = {
   },
   map: {
     iframeTitle: 'Or Hakerem Location - 35 Hakovshim Street, Tel Aviv',
+    consentNotice: 'The map is provided by Google Maps, which receives your IP address when it is displayed.',
+    allow: 'Display the map',
   },
 };
 
@@ -174,6 +176,8 @@ const fr: HomeMessages = {
   },
   map: {
     iframeTitle: 'Emplacement Or Hakerem - 35 rue Hakovshim, Tel Aviv',
+    consentNotice: 'La carte est fournie par Google Maps, qui reçoit votre adresse IP lorsqu’elle s’affiche.',
+    allow: 'Afficher la carte',
   },
 };
 
@@ -260,6 +264,8 @@ const he: HomeMessages = {
   },
   map: {
     iframeTitle: 'מיקום אור הכרם - רחוב הכובשים 35, תל אביב',
+    consentNotice: 'המפה מסופקת על ידי Google Maps, שמקבלת את כתובת ה‑IP שלכם בעת הצגתה.',
+    allow: 'הצגת המפה',
   },
 };
 

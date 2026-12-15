@@ -49,7 +49,7 @@ const legalBases = [
   },
   {
     title: 'Le consentement',
-    body: 'Le chargement des cookies analytiques Google Analytics et des technologies publicitaires Meta et Google Ads, que nous n’activons qu’après votre choix explicite pour chaque catégorie. Vous pouvez modifier ou retirer votre consentement à tout moment.',
+    body: 'Le chargement des cookies analytiques Google Analytics et des technologies publicitaires Meta et Google Ads, ainsi que l’affichage de la carte Google Maps, que nous n’activons qu’après votre choix explicite pour chaque catégorie. Vous pouvez modifier ou retirer votre consentement à tout moment.',
   },
   {
     title: 'Nos intérêts légitimes',
@@ -77,6 +77,10 @@ const processors = [
   {
     title: 'Google Ads (Google LLC)',
     body: "Mesure les réservations et demandes générées par nos campagnes de recherche et display et constitue des audiences de remarketing. Google agit en qualité de responsable de traitement indépendant pour une partie de ces traitements, conformément à ses propres conditions publicitaires.",
+  },
+  {
+    title: 'Google Maps (Google LLC)',
+    body: 'Affiche la carte interactive de notre emplacement. Au chargement de la carte, Google reçoit votre adresse IP et des informations sur votre navigateur, qu’il traite selon sa propre politique de confidentialité.',
   },
   {
     title: 'Meta Platforms',
@@ -215,6 +219,12 @@ export default function PrivacyContentFr({
               (remarketing). Lorsque notre propriété Google Analytics est associée à Google Ads, les
               données analytiques peuvent également servir à constituer ces audiences. Nous
               n’envoyons pas à Google le contenu de vos formulaires.
+            </p>
+            <p>
+              Avec votre consentement distinct pour la catégorie « Carte interactive », notre page
+              d’accueil affiche une carte Google Maps. Votre navigateur se connecte alors à Google, qui
+              reçoit votre adresse IP et des informations techniques et peut lire ou déposer ses propres
+              cookies. Sans votre accord, aucune carte n’est chargée.
             </p>
             <p>
               Vous pouvez modifier ou retirer votre choix à tout moment via le bouton ci-dessous,
