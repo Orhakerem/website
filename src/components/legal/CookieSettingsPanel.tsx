@@ -1,18 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-
+import { useConsentPreferences } from '@/components/useConsentPreferences';
 import { commonMessages } from '@/i18n/messages/common';
 import { useLocale } from '@/i18n/useLocale';
-import {
-  CONSENT_CHANGED_EVENT,
-  CONSENT_STORAGE_KEY,
-  EMPTY_CONSENT_PREFERENCES,
-  LEGACY_CONSENT_STORAGE_KEY,
-  OPEN_CONSENT_SETTINGS_EVENT,
-  resolveConsent,
-  type ConsentPreferences,
-} from '@/lib/consent';
+import { EMPTY_CONSENT_PREFERENCES, OPEN_CONSENT_SETTINGS_EVENT } from '@/lib/consent';
 
 /**
  * Read-only view of the visitor's current consent, for /cookies. It never
@@ -22,34 +13,7 @@ import {
 export default function CookieSettingsPanel() {
   const locale = useLocale();
   const t = commonMessages[locale].cookies;
-  const [prefs, setPrefs] = useState<ConsentPreferences>(EMPTY_CONSENT_PREFERENCES);
-
-  useEffect(() => {
-    const read = () => {
-      try {
-        setPrefs(
-          resolveConsent(
-            localStorage.getItem(CONSENT_STORAGE_KEY),
-            localStorage.getItem(LEGACY_CONSENT_STORAGE_KEY),
-          ).preferences,
-        );
-      } catch {
-        // Storage unavailable: keep the no-consent default.
-      }
-    };
-    read();
-
-    const onChange = (event: Event) => setPrefs((event as CustomEvent<ConsentPreferences>).detail);
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === CONSENT_STORAGE_KEY) read();
-    };
-    window.addEventListener(CONSENT_CHANGED_EVENT, onChange);
-    window.addEventListener('storage', onStorage);
-    return () => {
-      window.removeEventListener(CONSENT_CHANGED_EVENT, onChange);
-      window.removeEventListener('storage', onStorage);
-    };
-  }, []);
+  const prefs = useConsentPreferences() ?? EMPTY_CONSENT_PREFERENCES;
 
   const row = (label: string, on: boolean) => (
     <li className="flex items-center justify-between gap-4 border-b border-primary/10 py-3 last:border-0">
@@ -71,6 +35,7 @@ export default function CookieSettingsPanel() {
         {row(t.necessaryTitle, true)}
         {row(t.analyticsTitle, prefs.analytics)}
         {row(t.marketingTitle, prefs.marketing)}
+        {row(t.mapsTitle, prefs.maps)}
       </ul>
       <button
         type="button"

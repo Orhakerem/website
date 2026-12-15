@@ -50,14 +50,14 @@ const en = {
     dialogAria: 'Cookie consent',
     title: 'We value your privacy',
     bodyBeforeLink:
-      'With your permission, we use Google Analytics to measure website traffic and the Meta Pixel to measure advertising effectiveness. You can accept all, reject all, or choose each service separately. See our ',
+      'With your permission, we use Google Analytics to measure website traffic, the Meta Pixel to measure advertising effectiveness and Google Maps to display our location. You can accept all, reject all, or choose each service separately. See our ',
     privacyPolicy: 'Privacy Policy',
     bodyAfterLink: ' for details.',
     // Shown instead of the long copy below 640px, where the paragraph was most
     // of the banner's height. Keeps both named services and the policy link;
     // drops the sentence describing the three options, which the buttons state.
     bodyShortBeforeLink:
-      'With your permission, we use Google Analytics (traffic) and the Meta Pixel (ads). See our ',
+      'With your permission, we use Google Analytics (traffic), the Meta Pixel (ads) and Google Maps (map). See our ',
     bodyShortAfterLink: '.',
     rejectAll: 'Reject all',
     customize: 'Customize',
@@ -68,6 +68,8 @@ const en = {
     analyticsDescription: 'Helps us understand how visitors use the website.',
     marketingTitle: 'Advertising — Meta Pixel',
     marketingDescription: 'Measures advertising results and supports relevant audience creation.',
+    mapsTitle: 'Interactive map — Google Maps',
+    mapsDescription: 'Displays our location. Google receives your IP address when the map loads.',
     back: 'Back',
     save: 'Save my choices',
     close: 'Close cookie settings',
@@ -83,9 +85,10 @@ const en = {
         { name: 'or-hakerem-consent-v2 (local storage)', provider: 'Or Hakerem', purpose: 'Remembers your cookie choices', duration: 'Until changed' },
         { name: '_ga, _ga_*', provider: 'Google Analytics 4', purpose: 'Distinguishes visitors and sessions (only with analytics consent)', duration: 'Up to 2 years' },
         { name: '_fbp, _fbc', provider: 'Meta', purpose: 'Measures advertising effectiveness (only with marketing consent)', duration: 'Up to 3 months' },
+        { name: 'Google Maps (google.com)', provider: 'Google', purpose: 'Displays the interactive map (only with your consent). Google receives your IP address and may read or set its own cookies', duration: 'Set by Google' },
         { name: 'oh_admin_session', provider: 'Or Hakerem', purpose: 'Keeps site administrators signed in to the back office (never set for visitors)', duration: '12 hours' },
       ],
-      outro: 'You can also delete cookies from your browser settings. Refusing analytics or advertising cookies never affects your ability to use the website or to book. More details in our',
+      outro: 'You can also delete cookies from your browser settings. Refusing analytics or advertising cookies, or Google Maps, never affects your ability to use the website or to book. More details in our',
     },
   },
   notFound: {
@@ -147,11 +150,11 @@ const fr: CommonMessages = {
     dialogAria: 'Consentement aux cookies',
     title: 'Votre vie privée compte pour nous',
     bodyBeforeLink:
-      "Avec votre accord, nous utilisons Google Analytics pour mesurer l’audience et le Pixel Meta pour mesurer l’efficacité de nos publicités. Vous pouvez tout accepter, tout refuser ou choisir chaque service séparément. Consultez notre ",
+      "Avec votre accord, nous utilisons Google Analytics pour mesurer l’audience, le Pixel Meta pour mesurer l’efficacité de nos publicités et Google Maps pour afficher notre emplacement. Vous pouvez tout accepter, tout refuser ou choisir chaque service séparément. Consultez notre ",
     privacyPolicy: 'politique de confidentialité',
     bodyAfterLink: ' pour plus de détails.',
     bodyShortBeforeLink:
-      'Avec votre accord, nous utilisons Google Analytics (audience) et le Pixel Meta (publicité). Voir notre ',
+      'Avec votre accord, nous utilisons Google Analytics (audience), le Pixel Meta (publicité) et Google Maps (carte). Voir notre ',
     bodyShortAfterLink: '.',
     rejectAll: 'Tout refuser',
     customize: 'Personnaliser',
@@ -162,6 +165,8 @@ const fr: CommonMessages = {
     analyticsDescription: 'Nous aide à comprendre comment les visiteurs utilisent le site.',
     marketingTitle: 'Publicité — Pixel Meta',
     marketingDescription: 'Mesure les résultats publicitaires et permet de créer des audiences pertinentes.',
+    mapsTitle: 'Carte interactive — Google Maps',
+    mapsDescription: 'Affiche notre emplacement. Google reçoit votre adresse IP au chargement de la carte.',
     back: 'Retour',
     save: 'Enregistrer mes choix',
     close: 'Fermer les paramètres des cookies',
@@ -177,9 +182,10 @@ const fr: CommonMessages = {
         { name: 'or-hakerem-consent-v2 (stockage local)', provider: 'Or Hakerem', purpose: 'Mémorise vos choix de cookies', duration: 'Jusqu’à modification' },
         { name: '_ga, _ga_*', provider: 'Google Analytics 4', purpose: 'Distingue les visiteurs et les sessions (uniquement avec votre accord pour la mesure d’audience)', duration: 'Jusqu’à 2 ans' },
         { name: '_fbp, _fbc', provider: 'Meta', purpose: 'Mesure l’efficacité publicitaire (uniquement avec votre accord pour la publicité)', duration: 'Jusqu’à 3 mois' },
+        { name: 'Google Maps (google.com)', provider: 'Google', purpose: 'Affiche la carte interactive (uniquement avec votre accord). Google reçoit votre adresse IP et peut lire ou déposer ses propres cookies', duration: 'Définie par Google' },
         { name: 'oh_admin_session', provider: 'Or Hakerem', purpose: 'Maintient la connexion des administrateurs au back office (jamais déposé pour les visiteurs)', duration: '12 heures' },
       ],
-      outro: 'Vous pouvez aussi supprimer les cookies depuis les réglages de votre navigateur. Refuser les cookies de mesure d’audience ou publicitaires n’empêche jamais d’utiliser le site ni de réserver. Plus de détails dans notre',
+      outro: 'Vous pouvez aussi supprimer les cookies depuis les réglages de votre navigateur. Refuser les cookies de mesure d’audience ou publicitaires, ou Google Maps, n’empêche jamais d’utiliser le site ni de réserver. Plus de détails dans notre',
     },
   },
   notFound: {
@@ -239,11 +245,11 @@ const he: CommonMessages = {
     dialogAria: 'הסכמה לשימוש בעוגיות',
     title: 'הפרטיות שלכם חשובה לנו',
     bodyBeforeLink:
-      'בהסכמתכם, אנו משתמשים ב‑Google Analytics כדי למדוד את השימוש באתר וב‑Meta Pixel כדי למדוד את יעילות הפרסום שלנו. תוכלו לאשר הכול, לדחות הכול או לבחור כל שירות בנפרד. ראו את ',
+      'בהסכמתכם, אנו משתמשים ב‑Google Analytics כדי למדוד את השימוש באתר, ב‑Meta Pixel כדי למדוד את יעילות הפרסום שלנו וב‑Google Maps כדי להציג את המיקום שלנו. תוכלו לאשר הכול, לדחות הכול או לבחור כל שירות בנפרד. ראו את ',
     privacyPolicy: 'מדיניות הפרטיות',
     bodyAfterLink: ' שלנו לפרטים נוספים.',
     bodyShortBeforeLink:
-      'בהסכמתכם, אנו משתמשים ב‑Google Analytics (מדידת שימוש) וב‑Meta Pixel (פרסום). ראו את ',
+      'בהסכמתכם, אנו משתמשים ב‑Google Analytics (מדידת שימוש), ב‑Meta Pixel (פרסום) וב‑Google Maps (מפה). ראו את ',
     bodyShortAfterLink: ' שלנו.',
     rejectAll: 'דחיית הכול',
     customize: 'התאמה אישית',
@@ -254,6 +260,8 @@ const he: CommonMessages = {
     analyticsDescription: 'מסייע לנו להבין כיצד מבקרים משתמשים באתר.',
     marketingTitle: 'פרסום — Meta Pixel',
     marketingDescription: 'מודד תוצאות פרסום ומסייע ביצירת קהלים רלוונטיים.',
+    mapsTitle: 'מפה אינטראקטיבית — Google Maps',
+    mapsDescription: 'מציגה את המיקום שלנו. Google מקבלת את כתובת ה‑IP שלכם בעת טעינת המפה.',
     back: 'חזרה',
     save: 'שמירת הבחירות',
     close: 'סגירת הגדרות העוגיות',
@@ -269,9 +277,10 @@ const he: CommonMessages = {
         { name: 'or-hakerem-consent-v2 (local storage)', provider: 'אור הכרם', purpose: 'שומרת את בחירות העוגיות שלכם', duration: 'עד לשינוי' },
         { name: '_ga, _ga_*', provider: 'Google Analytics 4', purpose: 'מבחינה בין מבקרים וביקורים (רק בהסכמה למדידת קהל)', duration: 'עד שנתיים' },
         { name: '_fbp, _fbc', provider: 'Meta', purpose: 'מודדת את יעילות הפרסום (רק בהסכמה לפרסום)', duration: 'עד 3 חודשים' },
+        { name: 'Google Maps (google.com)', provider: 'Google', purpose: 'מציגה את המפה האינטראקטיבית (רק בהסכמתכם). Google מקבלת את כתובת ה‑IP שלכם ועשויה לקרוא או לשמור עוגיות משלה', duration: 'נקבע על ידי Google' },
         { name: 'oh_admin_session', provider: 'אור הכרם', purpose: 'שומרת על חיבור מנהלי האתר לממשק הניהול (לעולם לא נשמרת אצל מבקרים)', duration: '12 שעות' },
       ],
-      outro: 'ניתן גם למחוק עוגיות דרך הגדרות הדפדפן. סירוב לעוגיות מדידה או פרסום לעולם אינו פוגע ביכולת להשתמש באתר או להזמין. פרטים נוספים ב',
+      outro: 'ניתן גם למחוק עוגיות דרך הגדרות הדפדפן. סירוב לעוגיות מדידה או פרסום, או ל‑Google Maps, לעולם אינו פוגע ביכולת להשתמש באתר או להזמין. פרטים נוספים ב',
     },
   },
   notFound: {

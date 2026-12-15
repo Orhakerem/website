@@ -10,6 +10,7 @@ import { localizePath } from '@/i18n/config';
 import { commonMessages } from '@/i18n/messages/common';
 import { useLocale } from '@/i18n/useLocale';
 import {
+  ALLOW_MAPS_EVENT,
   CONSENT_CHANGED_EVENT,
   CONSENT_STORAGE_KEY,
   EMPTY_CONSENT_PREFERENCES,
@@ -86,6 +87,8 @@ export default function CookieConsent() {
   const locale = useLocale();
   const t = commonMessages[locale].cookies;
   const preferencesRef = useRef<ConsentPreferences>(EMPTY_CONSENT_PREFERENCES);
+  // Whether the visitor has already answered the banner.
+  const hasDecidedRef = useRef(false);
   const [mounted, setMounted] = useState(false);
   const [preferences, setPreferences] = useState<ConsentPreferences>(
     EMPTY_CONSENT_PREFERENCES,
@@ -146,6 +149,7 @@ export default function CookieConsent() {
       }
     }
 
+    hasDecidedRef.current = !resolved.mustPrompt;
     updatePreferences(resolved.preferences, false);
     setBannerOpen(resolved.mustPrompt);
     setCanDismiss(false);
@@ -157,10 +161,17 @@ export default function CookieConsent() {
       setBannerOpen(true);
     };
 
+    // Before the banner is answered, the map is allowed for this visit only:
+    // storing it would record a refusal of the other services never expressed.
+    const allowMapsHandler = () => {
+      updatePreferences({ ...preferencesRef.current, maps: true }, hasDecidedRef.current);
+    };
+
     const storageHandler = (event: StorageEvent) => {
       if (event.key !== CONSENT_STORAGE_KEY) return;
 
       const next = resolveConsent(event.newValue, null);
+      hasDecidedRef.current = !next.mustPrompt;
       updatePreferences(next.preferences, false);
       setBannerOpen(next.mustPrompt);
       setCustomizing(false);
@@ -168,10 +179,12 @@ export default function CookieConsent() {
     };
 
     window.addEventListener(OPEN_CONSENT_SETTINGS_EVENT, openHandler);
+    window.addEventListener(ALLOW_MAPS_EVENT, allowMapsHandler);
     window.addEventListener('storage', storageHandler);
 
     return () => {
       window.removeEventListener(OPEN_CONSENT_SETTINGS_EVENT, openHandler);
+      window.removeEventListener(ALLOW_MAPS_EVENT, allowMapsHandler);
       window.removeEventListener('storage', storageHandler);
     };
   }, [updatePreferences]);
@@ -197,6 +210,7 @@ export default function CookieConsent() {
   }, [bannerOpen, canDismiss, closeSettings]);
 
   const finish = (next: ConsentPreferences) => {
+    hasDecidedRef.current = true;
     updatePreferences(next, true);
     setBannerOpen(false);
     setCustomizing(false);
@@ -327,6 +341,28 @@ export default function CookieConsent() {
                       className="mt-1 h-5 w-5 accent-primary"
                     />
                   </label>
+
+                  <label className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-primary/10 p-3">
+                    <span>
+                      <span className="block text-sm font-semibold text-black">
+                        {t.mapsTitle}
+                      </span>
+                      <span className="mt-1 block text-xs leading-relaxed text-black/60">
+                        {t.mapsDescription}
+                      </span>
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={draft.maps}
+                      onChange={event =>
+                        setDraft(current => ({
+                          ...current,
+                          maps: event.target.checked,
+                        }))
+                      }
+                      className="mt-1 h-5 w-5 accent-primary"
+                    />
+                  </label>
                 </div>
 
                 <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
@@ -366,7 +402,7 @@ export default function CookieConsent() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => finish({ analytics: true, marketing: true })}
+                    onClick={() => finish({ analytics: true, marketing: true, maps: true })}
                     className="rounded-full border border-primary/20 px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
                   >
                     {t.acceptAll}

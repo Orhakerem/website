@@ -102,7 +102,7 @@ const en: SeoCatalog = {
   },
   cookies: {
     title: 'Cookie Settings | Or Hakerem Tel Aviv',
-    description: 'Which cookies Or Hakerem uses (Google Analytics 4, Meta Pixel) and how to change your choices.',
+    description: 'Which cookies Or Hakerem uses (Google Analytics 4, Meta Pixel, Google Maps) and how to change your choices.',
   },
   blog: {
     title: 'Tel Aviv Travel Blog | Or Hakerem',
@@ -192,7 +192,7 @@ const fr: SeoCatalog = {
   },
   cookies: {
     title: 'Paramètres des cookies | Or Hakerem Tel Aviv',
-    description: 'Les cookies utilisés par Or Hakerem (Google Analytics 4, Pixel Meta) et comment modifier vos choix.',
+    description: 'Les cookies utilisés par Or Hakerem (Google Analytics 4, Pixel Meta, Google Maps) et comment modifier vos choix.',
   },
   blog: {
     title: 'Blog voyage Tel Aviv | Or Hakerem',
@@ -263,7 +263,7 @@ const he: SeoCatalog = {
   },
   cookies: {
     title: 'הגדרות עוגיות | אור הכרם תל אביב',
-    description: 'באילו עוגיות אור הכרם משתמשת (Google Analytics 4, ‏Meta Pixel) וכיצד לשנות את הבחירות שלכם.',
+    description: 'באילו עוגיות אור הכרם משתמשת (Google Analytics 4, ‏Meta Pixel, ‏Google Maps) וכיצד לשנות את הבחירות שלכם.',
   },
   blog: {
     title: 'בלוג טיולים תל אביב | אור הכרם',
