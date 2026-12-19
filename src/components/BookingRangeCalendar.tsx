@@ -45,6 +45,8 @@ interface BookingRangeCalendarProps {
   availabilityStatus?: CalendarSyncStatus;
   /** Mobile only: keep the grid hidden until a date field is tapped. */
   collapseOnMobile?: boolean;
+  /** Upper limit for narrow containers; two months are shown from 768px otherwise. */
+  maxMonths?: number;
 }
 
 type ActiveField = 'checkIn' | 'checkOut';
@@ -56,6 +58,7 @@ export default function BookingRangeCalendar({
   blockedDates = [],
   availabilityStatus = 'ready',
   collapseOnMobile = false,
+  maxMonths = 2,
 }: BookingRangeCalendarProps) {
   const locale = useLocale();
   const t = bookingMessages[locale].calendar;
@@ -396,7 +399,7 @@ export default function BookingRangeCalendar({
             onDayClick={handleDayClick}
             onSelect={keepDayPickerSelectionControlled}
             selected={selectedRange}
-            numberOfMonths={numberOfMonths}
+            numberOfMonths={Math.min(numberOfMonths, maxMonths)}
             pagedNavigation
             showOutsideDays
             timeZone={BUSINESS_TIME_ZONE}
