@@ -14,9 +14,12 @@ export type StudioPanelId = 'photos' | 'dates' | 'about' | 'amenities' | 'bookin
 
 const PANEL_IDS: readonly StudioPanelId[] = ['photos', 'dates', 'about', 'amenities', 'booking'];
 
+// Below the tour, booking comes first.
+const SECTION_IDS: readonly StudioPanelId[] = ['dates', 'booking', 'about', 'photos', 'amenities'];
+
 /*
   pending  server markup and first paint: still image, sections in the page flow
-  tour     3D available: the page becomes the tour, sections open in the panel
+  tour     3D available: the tour comes first, sections also open over it in a panel
   static   no WebGL 2, reduced motion, data saver or load failure: stays as pending
 
   Visitors without JavaScript therefore read every section in the normal flow of
@@ -103,6 +106,11 @@ function whenPageIsIdle(callback: () => void): () => void {
   return cancel;
 }
 
+/** True once the sections below the tour fill most of the screen. */
+function isBelowTour(track: HTMLElement | null): boolean {
+  return track !== null && track.getBoundingClientRect().bottom < window.innerHeight / 2;
+}
+
 export default function StudioTour({
   title,
   subtitle,
@@ -121,23 +129,33 @@ export default function StudioTour({
   const canvasHostRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const loadingRef = useRef<HTMLSpanElement>(null);
+  const modulesRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const [mode, setMode] = useState<TourMode>('pending');
   const [isReady, setIsReady] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
-  // Kept while the panel fades out, so that it does not empty itself first.
-  const [displayedPanel, setDisplayedPanel] = useState<StudioPanelId>(panel ?? 'dates');
 
   const fallBackToStatic = useCallback(() => {
     const track = trackRef.current;
     const isInsideTour = track ? track.getBoundingClientRect().top < 0 : false;
+    const isBelow = isBelowTour(track);
+    const beyond = track ? -track.getBoundingClientRect().bottom : 0;
     setIsReady(false);
     setMode('static');
     onPanelChange(null);
     // The page gets much shorter: without this the visitor would land on the footer.
-    if (isInsideTour) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (isBelow && track) {
+      requestAnimationFrame(() =>
+        window.scrollTo({
+          top: track.getBoundingClientRect().bottom + window.scrollY + beyond,
+          behavior: 'instant',
+        }),
+      );
+    } else if (isInsideTour) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [onPanelChange]);
 
   // Waits for the panel to close: the visitor may be filling in the form.
@@ -168,19 +186,22 @@ export default function StudioTour({
 
     let height = track.clientHeight;
     let ratio = 0;
+    let beyond = 0;
     const remember = () => {
+      const rect = track.getBoundingClientRect();
+      // Read by the stylesheet: the navigation needs a background over the sections.
+      rootRef.current?.toggleAttribute('data-below-tour', rect.bottom < 100);
       if (track.clientHeight !== height) return;
-      ratio = -track.getBoundingClientRect().top / (height - stage.clientHeight);
+      ratio = -rect.top / (height - stage.clientHeight);
+      beyond = -rect.bottom;
     };
     const keepRoom = () => {
       if (track.clientHeight === height) return;
       height = track.clientHeight;
-      if (ratio <= 0 || ratio > 1) return;
+      if (ratio <= 0) return;
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: trackTop + ratio * (height - stage.clientHeight),
-        behavior: 'instant',
-      });
+      const offset = beyond > 0 ? height + beyond : ratio * (height - stage.clientHeight);
+      window.scrollTo({ top: trackTop + offset, behavior: 'instant' });
     };
 
     remember();
@@ -253,18 +274,42 @@ export default function StudioTour({
     };
   }, [mode]);
 
-  // In the static page the same buttons lead to the section instead of opening it.
-  useEffect(() => {
-    if (!panel) return;
-    if (mode === 'tour') {
-      setDisplayedPanel(panel);
+  // During the tour a section opens in the panel; below it, or without a tour,
+  // the same buttons lead to the section in the page.
+  useIsomorphicLayoutEffect(() => {
+    if (!panel || mode === 'pending') return;
+    if (mode === 'tour' && !isBelowTour(trackRef.current)) {
       const container = panelRef.current;
       if (container) container.scrollTop = 0;
       container?.focus({ preventScroll: true });
-    } else if (mode === 'static') {
-      document.getElementById(`studio-${panel}`)?.scrollIntoView({ block: 'start' });
-      onPanelChange(null);
+      return;
     }
+    onPanelChange(null);
+    requestAnimationFrame(() =>
+      document.getElementById(`studio-${panel}`)?.scrollIntoView({ block: 'start' }),
+    );
+  }, [panel, mode, onPanelChange]);
+
+  // The open panel borrows its content from the sections below the tour: their
+  // height is kept, and they get it back when the visitor scrolls down to them.
+  useEffect(() => {
+    const container = panelRef.current;
+    const modules = modulesRef.current;
+    if (panel || mode !== 'tour' || !container || !modules) return;
+    const observer = new ResizeObserver(() =>
+      modules.style.setProperty('--st-modules-height', `${container.offsetHeight}px`),
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [panel, mode]);
+
+  useEffect(() => {
+    if (!panel || mode !== 'tour') return;
+    const onScroll = () => {
+      if (isBelowTour(trackRef.current)) onPanelChange(null);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, [panel, mode, onPanelChange]);
 
   const closePanel = useCallback(() => {
@@ -303,6 +348,7 @@ export default function StudioTour({
   };
 
   const isTour = mode === 'tour';
+  const isPanelOpen = isTour && panel !== null;
 
   return (
     <div
@@ -312,7 +358,7 @@ export default function StudioTour({
       suppressHydrationWarning
       data-mode={isTour ? 'tour' : 'static'}
       data-ready={isReady}
-      data-panel-open={isTour && panel !== null}
+      data-panel-open={isPanelOpen}
     >
       <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       <div className="studio-tour-track" ref={trackRef}>
@@ -402,36 +448,32 @@ export default function StudioTour({
         </div>
       </div>
 
-      <div
-        id="studio-panel"
-        ref={panelRef}
-        className="studio-tour-panel"
-        data-panel={displayedPanel}
-        {...(isTour
-          ? {
-              role: 'dialog',
-              'aria-label': t.dock[displayedPanel],
-              tabIndex: -1,
-            }
-          : {})}
-      >
-        {isTour ? (
-          <div className="studio-tour-panel-close">
-            <button
-              type="button"
-              onClick={closePanel}
-              aria-label={t.closePanelAria}
-              className="tap-reset rounded-full bg-white p-2 text-black shadow-md transition hover:bg-cream"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-        ) : null}
-        {PANEL_IDS.map((id) => (
-          <section key={id} id={`studio-${id}`} className="studio-tour-section" data-section={id}>
-            {sections[id]}
-          </section>
-        ))}
+      <div className="studio-tour-modules" ref={modulesRef}>
+        <div
+          id="studio-panel"
+          ref={panelRef}
+          className="studio-tour-panel"
+          data-panel={panel ?? undefined}
+          {...(isPanelOpen ? { role: 'dialog', 'aria-label': t.dock[panel], tabIndex: -1 } : {})}
+        >
+          {isPanelOpen ? (
+            <div className="studio-tour-panel-close">
+              <button
+                type="button"
+                onClick={closePanel}
+                aria-label={t.closePanelAria}
+                className="tap-reset rounded-full bg-white p-2 text-black shadow-md transition hover:bg-cream"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+          ) : null}
+          {SECTION_IDS.map((id) => (
+            <section key={id} id={`studio-${id}`} className="studio-tour-section" data-section={id}>
+              {sections[id]}
+            </section>
+          ))}
+        </div>
       </div>
 
       <nav className="studio-tour-dock" aria-label={t.dockAria}>
