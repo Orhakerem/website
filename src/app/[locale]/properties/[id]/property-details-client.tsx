@@ -975,6 +975,42 @@ export default function PropertyDetailsClient({
     </div>
   );
 
+  // 5-up photo grid (desktop)
+  const renderPhotoGrid = (isAboveFold: boolean) => (
+    <div className="relative grid aspect-[2/1] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-[6px]">
+      {heroPhotos.map((src, index) => (
+        <button
+          key={src}
+          type="button"
+          onClick={() => setIsPhotosModalOpen(true)}
+          aria-label={t.ui.gallery.openGalleryAria(index + 1)}
+          className={`tap-reset relative overflow-hidden bg-cream transition hover:brightness-95 ${
+            index === 0 ? 'col-span-2 row-span-2' : ''
+          }`}
+        >
+          <Image
+            src={src}
+            alt={t.ui.gallery.heroPhotoAlt(text.title, index + 1)}
+            fill
+            className="object-cover"
+            priority={isAboveFold && index === 0}
+            loading={isAboveFold && index === 0 ? 'eager' : 'lazy'}
+            sizes={index === 0 ? '(max-width: 1280px) 50vw, 640px' : '(max-width: 1280px) 25vw, 320px'}
+          />
+        </button>
+      ))}
+      <button
+        type="button"
+        onClick={() => setIsPhotosModalOpen(true)}
+        aria-haspopup="dialog"
+        aria-expanded={isPhotosModalOpen}
+        className="absolute bottom-4 end-4 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow-md transition hover:bg-cream"
+      >
+        {t.ui.gallery.showAllPhotos(property.images.length)}
+      </button>
+    </div>
+  );
+
   const longDescription = (
     <>
       <div
@@ -1023,16 +1059,19 @@ export default function PropertyDetailsClient({
                 <h2 className="pe-12 font-head text-2xl font-bold text-black">
                   {t.ui.gallery.photosByRoom}
                 </h2>
-                <button
-                  type="button"
-                  onClick={() => setIsPhotosModalOpen(true)}
-                  aria-haspopup="dialog"
-                  aria-expanded={isPhotosModalOpen}
-                  className="tap-reset mt-4 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow-md transition hover:bg-cream"
-                >
-                  {t.ui.gallery.showAllPhotos(property.images.length)}
-                </button>
-                {roomPhotos}
+                <div className="studio-tour-photo-grid">{renderPhotoGrid(false)}</div>
+                <div className="studio-tour-photo-strips">
+                  <button
+                    type="button"
+                    onClick={() => setIsPhotosModalOpen(true)}
+                    aria-haspopup="dialog"
+                    aria-expanded={isPhotosModalOpen}
+                    className="tap-reset mt-4 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow-md transition hover:bg-cream"
+                  >
+                    {t.ui.gallery.showAllPhotos(property.images.length)}
+                  </button>
+                  {roomPhotos}
+                </div>
               </>
             ),
             dates: (
@@ -1048,7 +1087,7 @@ export default function PropertyDetailsClient({
                     onClearDates={clearPriceEstimate}
                     blockedDates={blockedDates}
                     availabilityStatus={availabilityStatus}
-                    maxMonths={1}
+                    maxMonths={studioPanel ? 1 : 2}
                   />
                 </div>
                 {hasValidDateRange ? (
@@ -1182,38 +1221,7 @@ export default function PropertyDetailsClient({
 
       {/* Desktop: Airbnb 5-up photo grid */}
       <section className="hidden lg:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 md:mt-6">
-        <div className="relative grid aspect-[2/1] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-[6px]">
-          {heroPhotos.map((src, index) => (
-            <button
-              key={src}
-              type="button"
-              onClick={() => setIsPhotosModalOpen(true)}
-              aria-label={t.ui.gallery.openGalleryAria(index + 1)}
-              className={`tap-reset relative overflow-hidden bg-cream transition hover:brightness-95 ${
-                index === 0 ? 'col-span-2 row-span-2' : ''
-              }`}
-            >
-              <Image
-                src={src}
-                alt={t.ui.gallery.heroPhotoAlt(text.title, index + 1)}
-                fill
-                className="object-cover"
-                priority={index === 0}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                sizes={index === 0 ? '(max-width: 1280px) 50vw, 640px' : '(max-width: 1280px) 25vw, 320px'}
-              />
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setIsPhotosModalOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={isPhotosModalOpen}
-            className="absolute bottom-4 end-4 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow-md transition hover:bg-cream"
-          >
-            {t.ui.gallery.showAllPhotos(property.images.length)}
-          </button>
-        </div>
+        {renderPhotoGrid(true)}
       </section>
 
       {/* Main content + sticky booking */}
