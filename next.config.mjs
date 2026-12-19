@@ -24,6 +24,9 @@ const nextConfig = {
     ],
     // Optimize image loading
     formats: ['image/webp', 'image/avif'],
+    // Optimized images stay cached 31 days (60 s by default), to spare the host's monthly
+    // transformation allowance. A replaced photo needs a new file name to show at once.
+    minimumCacheTTL: 2678400,
     // Enable image optimization for Vercel
     unoptimized: false,
   },

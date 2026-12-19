@@ -21,8 +21,6 @@ import { isLocale, localizePath, type Locale } from '@/i18n/config';
 import { propertiesMessages, type PropertiesMessages } from '@/i18n/messages/properties';
 import { PROPERTY_MEDIA, type PropertyMedia } from '@/lib/property-media';
 
-export const dynamic = 'force-dynamic';
-
 const STAY_HIGHLIGHT_ICONS = [Wifi, UtensilsCrossed, Shield, Clock];
 
 const propertyMedia = PROPERTY_MEDIA;
