@@ -3,31 +3,28 @@ import type { StudioPanelId } from '@/components/studio-tour/StudioTour';
 import type { TourStepId } from '@/components/studio-tour/steps';
 
 export type StudioTourMessages = {
-  scrollHint: string;
   loading: string;
   posterAlt: string;
   stepsAria: string;
   goToStepAria: (name: string) => string;
   dockAria: string;
-  /** `short` is used on phones, where the bar holds four entries. */
-  dock: Record<StudioPanelId, { label: string; short: string }>;
+  dock: Record<StudioPanelId, string>;
   closePanelAria: string;
   steps: Record<TourStepId, { name: string; text: string }>;
 };
 
 const en: StudioTourMessages = {
-  scrollHint: 'Scroll to step inside',
   loading: 'Loading the 3D tour…',
   posterAlt: '3D view of the studio living area, with the sofa, the round mirror and the stone wall',
   stepsAria: 'Rooms of the tour',
   goToStepAria: (name) => `Go to: ${name}`,
   dockAria: 'Studio information',
   dock: {
-    photos: { label: 'Photos', short: 'Photos' },
-    dates: { label: 'Dates and price', short: 'Dates' },
-    about: { label: 'The studio', short: 'Studio' },
-    amenities: { label: 'Amenities', short: 'Amenities' },
-    booking: { label: 'Book', short: 'Book' },
+    photos: 'Photos',
+    dates: 'Dates and price',
+    about: 'The studio',
+    amenities: 'Amenities',
+    booking: 'Book',
   },
   closePanelAria: 'Close and return to the tour',
   steps: {
@@ -47,18 +44,17 @@ const en: StudioTourMessages = {
 };
 
 const fr: StudioTourMessages = {
-  scrollHint: 'Faites défiler pour entrer',
   loading: 'Chargement de la visite 3D…',
   posterAlt: 'Vue 3D du séjour du studio, avec le canapé, le miroir et le mur en pierre',
   stepsAria: 'Pièces de la visite',
   goToStepAria: (name) => `Aller à : ${name}`,
   dockAria: 'Informations sur le studio',
   dock: {
-    photos: { label: 'Photos', short: 'Photos' },
-    dates: { label: 'Dates et prix', short: 'Dates' },
-    about: { label: 'Le logement', short: 'Logement' },
-    amenities: { label: 'Équipements', short: 'Équipements' },
-    booking: { label: 'Réserver', short: 'Réserver' },
+    photos: 'Photos',
+    dates: 'Dates et prix',
+    about: 'Le logement',
+    amenities: 'Équipements',
+    booking: 'Réserver',
   },
   closePanelAria: 'Fermer et revenir à la visite',
   steps: {
@@ -78,18 +74,17 @@ const fr: StudioTourMessages = {
 };
 
 const he: StudioTourMessages = {
-  scrollHint: 'גללו כדי להיכנס',
   loading: 'הסיור בתלת־ממד נטען…',
   posterAlt: 'הדמיית תלת־ממד של הסלון בסטודיו, עם הספה, המראה וקיר האבן',
   stepsAria: 'החדרים בסיור',
   goToStepAria: (name) => `מעבר אל: ${name}`,
   dockAria: 'מידע על הסטודיו',
   dock: {
-    photos: { label: 'תמונות', short: 'תמונות' },
-    dates: { label: 'תאריכים ומחיר', short: 'תאריכים' },
-    about: { label: 'על הסטודיו', short: 'הסטודיו' },
-    amenities: { label: 'מתקנים', short: 'מתקנים' },
-    booking: { label: 'הזמנה', short: 'הזמנה' },
+    photos: 'תמונות',
+    dates: 'תאריכים ומחיר',
+    about: 'על הסטודיו',
+    amenities: 'מתקנים',
+    booking: 'הזמנה',
   },
   closePanelAria: 'סגירה וחזרה לסיור',
   steps: {

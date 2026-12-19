@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronLeft, X } from 'lucide-react';
+import { ArrowUp, ChevronLeft, X } from 'lucide-react';
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -351,14 +351,17 @@ export default function StudioTour({
                 <br />
                 {facts}
               </p>
-              <p className="studio-tour-hint" role="status">
-                {isReady ? t.scrollHint : t.loading}
-                <span
-                  ref={loadingRef}
-                  className={isReady ? 'studio-tour-hint-arrow' : 'studio-tour-hint-bar'}
-                  aria-hidden="true"
-                />
+            </div>
+
+            <div className="studio-tour-hint" data-visible={activeStep === 0}>
+              <p className="sr-only" role="status">
+                {isReady ? '' : t.loading}
               </p>
+              {isReady ? (
+                <ArrowUp className="studio-tour-hint-arrow" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <span ref={loadingRef} className="studio-tour-hint-bar" aria-hidden="true" />
+              )}
             </div>
 
             {isTour
@@ -407,7 +410,7 @@ export default function StudioTour({
         {...(isTour
           ? {
               role: 'dialog',
-              'aria-label': t.dock[displayedPanel].label,
+              'aria-label': t.dock[displayedPanel],
               tabIndex: -1,
             }
           : {})}
@@ -441,14 +444,7 @@ export default function StudioTour({
             {...(isTour ? { 'aria-expanded': panel === id, 'aria-controls': 'studio-panel' } : {})}
             className="tap-reset"
           >
-            {id === 'dates' && staySummary ? (
-              staySummary
-            ) : (
-              <>
-                <span className="lg:hidden">{t.dock[id].short}</span>
-                <span className="hidden lg:inline">{t.dock[id].label}</span>
-              </>
-            )}
+            {id === 'dates' && staySummary ? staySummary : t.dock[id]}
           </button>
         ))}
       </nav>
