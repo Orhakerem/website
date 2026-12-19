@@ -140,6 +140,16 @@ const nextConfig = {
         ],
       },
       {
+        // 3D tour of the studio: file names carry a content hash.
+        source: '/studio/3d/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
         // File names are stable across re-encodes, so no `immutable`.
         source: '/videos/events/:path*',
         headers: [

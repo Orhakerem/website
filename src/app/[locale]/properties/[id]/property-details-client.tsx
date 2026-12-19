@@ -40,6 +40,7 @@ import AccommodationPriceSummary, {
 import BookingRangeCalendar from '@/components/BookingRangeCalendar';
 import LiquidGlassButton from '@/components/LiquidGlassButton';
 import RoomGallery from '@/components/RoomGallery';
+import StudioTour, { type StudioPanelId } from '@/components/studio-tour/StudioTour';
 import {
   type BookingDateRange,
   getBookingDateRangeValidationMessage,
@@ -316,6 +317,10 @@ export default function PropertyDetailsClient({
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
   const [isBookingSheetOpen, setIsBookingSheetOpen] = useState(false);
   const [heroPhotoIndex, setHeroPhotoIndex] = useState(0);
+  // Studio only: visitors who already picked dates land on the price.
+  const [studioPanel, setStudioPanel] = useState<StudioPanelId | null>(() =>
+    initialDateRange?.checkIn ? 'dates' : null,
+  );
   const propertyKey = isPropertyId(propertyId) ? propertyId : null;
   const property = propertyKey ? propertyMedia[propertyKey] : null;
   const text = propertyKey ? t.properties[propertyKey] : null;
@@ -452,6 +457,21 @@ export default function PropertyDetailsClient({
       window.removeEventListener('keydown', onKey);
     };
   }, [anyOverlayOpen]);
+
+  // Studio panel: brings the price into view, below the calendar.
+  useEffect(() => {
+    if (studioPanel !== 'dates' || !activePriceQuote) return;
+    const frame = requestAnimationFrame(() => {
+      const price = document.getElementById('studio-stay-price');
+      const panel = price?.closest('.studio-tour-panel');
+      if (!price || !panel) return;
+      const visibleBottom =
+        panel.getBoundingClientRect().bottom - parseFloat(getComputedStyle(panel).paddingBottom);
+      const hidden = price.getBoundingClientRect().bottom - visibleBottom;
+      if (hidden > 0) panel.scrollBy({ top: hidden, behavior: 'smooth' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [studioPanel, activePriceQuote]);
 
   if (!property || !text) {
     return (
@@ -597,6 +617,21 @@ export default function PropertyDetailsClient({
     }
   };
 
+  const isStudio = propertyKey === 'cozy-studio';
+
+  const showCalendar = () => {
+    if (isStudio) {
+      setStudioPanel('dates');
+      return;
+    }
+    setIsBookingSheetOpen(false);
+    setTimeout(() => {
+      document
+        .getElementById('select-checkin-date')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 0);
+  };
+
   const visibleFormErrors = Object.values(formErrors).filter(
     (errorMessage): errorMessage is string => Boolean(errorMessage),
   );
@@ -611,14 +646,7 @@ export default function PropertyDetailsClient({
                   <div className="grid grid-cols-2 overflow-hidden rounded-[10px] border border-primary/15">
                     <button
                       type="button"
-                      onClick={() => {
-                        setIsBookingSheetOpen(false);
-                        setTimeout(() => {
-                          document
-                            .getElementById('select-checkin-date')
-                            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }, 0);
-                      }}
+                      onClick={showCalendar}
                       className="tap-reset border-e border-primary/15 px-4 py-3 text-start transition hover:bg-primary/5"
                     >
                       <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-black/55">
@@ -630,14 +658,7 @@ export default function PropertyDetailsClient({
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        setIsBookingSheetOpen(false);
-                        setTimeout(() => {
-                          document
-                            .getElementById('select-checkin-date')
-                            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }, 0);
-                      }}
+                      onClick={showCalendar}
                       className="tap-reset px-4 py-3 text-start transition hover:bg-primary/5"
                     >
                       <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-black/55">
@@ -883,6 +904,232 @@ export default function PropertyDetailsClient({
     );
   };
 
+  const photosModal = isPhotosModalOpen ? (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.ui.gallery.viewAllPhotosAria}
+      className="fixed inset-0 z-50 overflow-y-auto bg-cream"
+    >
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-primary/10 bg-cream/95 backdrop-blur-sm px-4 sm:px-6 py-4">
+        <p className="font-head text-lg font-bold text-black">
+          {t.ui.gallery.allPhotosTitle(text.title)}
+        </p>
+        <button
+          type="button"
+          onClick={() => setIsPhotosModalOpen(false)}
+          aria-label={t.ui.gallery.closePhotosAria}
+          className="tap-reset rounded-full bg-white p-2 text-black shadow-md transition hover:bg-cream"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <RoomGallery rooms={rooms} />
+      </div>
+    </div>
+  ) : null;
+
+  const roomPhotos = (
+    <div className="mt-5 space-y-5">
+      {rooms.map((room) => (
+        <button
+          key={room.name}
+          type="button"
+          onClick={() => setIsPhotosModalOpen(true)}
+          className="tap-reset block w-full text-start"
+          aria-label={t.ui.gallery.viewRoomPhotosAria(room.name)}
+        >
+          <span className="flex gap-3 overflow-x-auto pb-2">
+            {room.images.slice(0, 4).map((image, index) => (
+              <span
+                key={image.src}
+                className="relative block h-24 w-32 shrink-0 overflow-hidden rounded-[6px] bg-white"
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  className="object-cover"
+                  loading="lazy"
+                  sizes="128px"
+                />
+                {index === 3 && room.images.length > 4 ? (
+                  <span className="absolute inset-0 grid place-items-center bg-black/45 text-xs font-semibold text-white">
+                    +{room.images.length - 3}
+                  </span>
+                ) : null}
+              </span>
+            ))}
+          </span>
+          <span className="mt-2 flex items-center justify-between gap-3">
+            <span className="font-head text-base font-bold text-black">
+              {room.name}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              {t.ui.gallery.photosCount(room.images.length)}
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+
+  const longDescription = (
+    <>
+      <div
+        className={`mt-5 space-y-4 text-black/80 leading-relaxed ${
+          isDescriptionExpanded
+            ? ''
+            : 'relative max-h-44 overflow-hidden after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-16 after:bg-gradient-to-t after:from-cream after:to-transparent'
+        }`}
+      >
+        {text.longDescription.split('\n\n').map((paragraph, index) => (
+          <p key={index}>{paragraph.trim()}</p>
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={() => setIsDescriptionExpanded((value) => !value)}
+        className="tap-reset mt-4 inline-flex items-center gap-1 text-sm font-semibold text-black underline underline-offset-4 decoration-navy/40 hover:decoration-navy"
+      >
+        {isDescriptionExpanded ? t.ui.sections.showLess : t.ui.sections.showMore}
+        <ChevronRight
+          className={`h-4 w-4 transition-transform ${
+            isDescriptionExpanded ? '-rotate-90' : 'rotate-90'
+          }`}
+        />
+      </button>
+    </>
+  );
+
+  if (isStudio) {
+    return (
+      <div className="property-detail-page">
+        <StudioTour
+          title={text.title}
+          subtitle={t.ui.facts.typeIn(text.propertyType, text.location)}
+          facts={quickFacts.join(' · ')}
+          backLabel={t.ui.backAria}
+          onBack={() => router.push(localizePath(locale, '/properties'))}
+          panel={studioPanel}
+          onPanelChange={setStudioPanel}
+          staySummary={
+            hasValidDateRange ? t.ui.bookingPanel.nightsSummary(selectedNights) : null
+          }
+          sections={{
+            photos: (
+              <>
+                <h2 className="pe-12 font-head text-2xl font-bold text-black">
+                  {t.ui.gallery.photosByRoom}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setIsPhotosModalOpen(true)}
+                  aria-haspopup="dialog"
+                  aria-expanded={isPhotosModalOpen}
+                  className="tap-reset mt-4 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow-md transition hover:bg-cream"
+                >
+                  {t.ui.gallery.showAllPhotos(property.images.length)}
+                </button>
+                {roomPhotos}
+              </>
+            ),
+            dates: (
+              <div id="select-checkin-date">
+                <h2 className="pe-12 font-head text-2xl font-bold text-black">
+                  {t.ui.sections.planYourStay}
+                </h2>
+                <p className="mt-2 text-black/70">{t.ui.sections.addTravelDates}</p>
+                <div className="mt-5">
+                  <BookingRangeCalendar
+                    value={dateRange}
+                    onChange={handleDateRangeChange}
+                    onClearDates={clearPriceEstimate}
+                    blockedDates={blockedDates}
+                    availabilityStatus={availabilityStatus}
+                    maxMonths={1}
+                  />
+                </div>
+                {hasValidDateRange ? (
+                  <div id="studio-stay-price">
+                    <AccommodationPriceSummary
+                      nights={selectedNights}
+                      quote={activePriceQuote}
+                      isLoading={isPriceLoading}
+                      priceError={priceError}
+                      validationError={formErrors.price}
+                      className="mt-4 rounded-[10px] border border-primary/10 bg-white/80 px-4 py-3 text-sm shadow-sm"
+                      totalValueClassName="font-head text-lg font-bold"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setStudioPanel('booking')}
+                      className="tap-reset mt-4 w-full rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-primary/90"
+                    >
+                      {t.ui.bookingPanel.inquire}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            ),
+            about: (
+              <>
+                <h2 className="pe-12 font-head text-2xl font-bold text-black">
+                  {t.ui.sections.aboutThisSpace}
+                </h2>
+                <p className="mt-3 text-black/70">{text.description}</p>
+                <div className="mt-5 grid grid-cols-3 gap-3 border-y border-primary/10 py-5">
+                  {highlights.map((highlight) => (
+                    <div key={highlight.title} className="flex flex-col gap-2">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-primary/5 text-black">
+                        <highlight.icon className="h-4 w-4" />
+                      </div>
+                      <p className="text-sm font-semibold leading-snug text-black">
+                        {highlight.title}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                {longDescription}
+              </>
+            ),
+            amenities: (
+              <>
+                <h2 className="pe-12 font-head text-2xl font-bold text-black">
+                  {t.ui.sections.whatThisPlaceOffers}
+                </h2>
+                <ul className="mt-5">
+                  {amenities.map((amenity) => (
+                    <li
+                      key={amenity.name}
+                      className="flex items-start gap-4 border-b border-primary/10 py-3.5 last:border-b-0"
+                    >
+                      <amenity.icon className="mt-0.5 h-5 w-5 shrink-0 text-black" />
+                      <div>
+                        <h3 className="font-semibold text-black">{amenity.name}</h3>
+                        <p className="mt-0.5 text-sm text-black/65">{amenity.description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ),
+            booking: (
+              <>
+                <h2 className="pe-12 font-head text-2xl font-bold text-black">
+                  {t.ui.bookingPanel.heading}
+                </h2>
+                <p className="mb-5 mt-2 text-sm text-black/75">{t.ui.bookingPanel.subheading}</p>
+                {reservationForm}
+              </>
+            ),
+          }}
+        />
+        {photosModal}
+      </div>
+    );
+  }
 
   return (
     <div className="property-detail-page min-h-screen pt-0 lg:pt-24 pb-32 lg:pb-20" style={{ backgroundColor: '#e8e4dc' }}>
@@ -1064,29 +1311,7 @@ export default function PropertyDetailsClient({
             <h2 className="font-head text-2xl md:text-3xl font-bold text-black">
               {t.ui.sections.aboutThisSpace}
             </h2>
-            <div
-              className={`mt-5 space-y-4 text-black/80 leading-relaxed ${
-                isDescriptionExpanded
-                  ? ''
-                  : 'relative max-h-44 overflow-hidden after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-16 after:bg-gradient-to-t after:from-cream after:to-transparent'
-              }`}
-            >
-              {text.longDescription.split('\n\n').map((paragraph, index) => (
-                <p key={index}>{paragraph.trim()}</p>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsDescriptionExpanded((value) => !value)}
-              className="tap-reset mt-4 inline-flex items-center gap-1 text-sm font-semibold text-black underline underline-offset-4 decoration-navy/40 hover:decoration-navy"
-            >
-              {isDescriptionExpanded ? t.ui.sections.showLess : t.ui.sections.showMore}
-              <ChevronRight
-                className={`h-4 w-4 transition-transform ${
-                  isDescriptionExpanded ? '-rotate-90' : 'rotate-90'
-                }`}
-              />
-            </button>
+            {longDescription}
           </section>
 
           <hr className="my-10 border-t border-primary/10" />
@@ -1097,48 +1322,7 @@ export default function PropertyDetailsClient({
               <h2 className="font-head text-2xl font-bold text-black">
                 {t.ui.gallery.photosByRoom}
               </h2>
-              <div className="mt-5 space-y-5">
-                {rooms.map((room) => (
-                  <button
-                    key={room.name}
-                    type="button"
-                    onClick={() => setIsPhotosModalOpen(true)}
-                    className="tap-reset block w-full text-start"
-                    aria-label={t.ui.gallery.viewRoomPhotosAria(room.name)}
-                  >
-                    <span className="flex gap-3 overflow-x-auto pb-2">
-                      {room.images.slice(0, 4).map((image, index) => (
-                        <span
-                          key={image.src}
-                          className="relative block h-24 w-32 shrink-0 overflow-hidden rounded-[6px] bg-white"
-                        >
-                          <Image
-                            src={image.src}
-                            alt={image.alt}
-                            fill
-                            className="object-cover"
-                            loading="lazy"
-                            sizes="128px"
-                          />
-                          {index === 3 && room.images.length > 4 ? (
-                            <span className="absolute inset-0 grid place-items-center bg-black/45 text-xs font-semibold text-white">
-                              +{room.images.length - 3}
-                            </span>
-                          ) : null}
-                        </span>
-                      ))}
-                    </span>
-                    <span className="mt-2 flex items-center justify-between gap-3">
-                      <span className="font-head text-base font-bold text-black">
-                        {room.name}
-                      </span>
-                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                        {t.ui.gallery.photosCount(room.images.length)}
-                      </span>
-                    </span>
-                  </button>
-                ))}
-              </div>
+              {roomPhotos}
             </section>
           ) : null}
 
@@ -1216,31 +1400,7 @@ export default function PropertyDetailsClient({
       </div>
 
       {/* Photos modal */}
-      {isPhotosModalOpen ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t.ui.gallery.viewAllPhotosAria}
-          className="fixed inset-0 z-50 overflow-y-auto bg-cream"
-        >
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-primary/10 bg-cream/95 backdrop-blur-sm px-4 sm:px-6 py-4">
-            <p className="font-head text-lg font-bold text-black">
-              {t.ui.gallery.allPhotosTitle(text.title)}
-            </p>
-            <button
-              type="button"
-              onClick={() => setIsPhotosModalOpen(false)}
-              aria-label={t.ui.gallery.closePhotosAria}
-              className="tap-reset rounded-full bg-white p-2 text-black shadow-md transition hover:bg-cream"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-            <RoomGallery rooms={rooms} />
-          </div>
-        </div>
-      ) : null}
+      {photosModal}
 
       {/* Amenities modal */}
       {isAmenitiesModalOpen ? (

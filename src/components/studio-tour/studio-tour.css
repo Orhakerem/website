@@ -1,0 +1,439 @@
+/* Studio page: 3D tour, module panel and bar. Everything is scoped to .studio-tour. */
+.studio-tour {
+  --st-edge: 20px;
+  --st-dock-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  --st-dock-height: 54px;
+  position: relative;
+  background: var(--color-cream);
+}
+
+@media (min-width: 1024px) {
+  .studio-tour {
+    --st-edge: 64px;
+    --st-dock-bottom: 40px;
+    --st-dock-height: 58px;
+  }
+}
+
+/* Stage */
+.studio-tour-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #14110f;
+}
+
+.studio-tour[data-mode='tour'] .studio-tour-track {
+  /* Scroll length of the validated tour: 600 camera positions at 2.4vh each. */
+  height: 1440vh;
+}
+
+.studio-tour[data-mode='tour'] .studio-tour-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+}
+
+.studio-tour-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.studio-tour-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+
+.studio-tour-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.studio-tour[data-ready='true'] .studio-tour-canvas {
+  opacity: 1;
+}
+
+.studio-tour-overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(20, 17, 15, 0.55), rgba(20, 17, 15, 0) 130px),
+    linear-gradient(0deg, rgba(20, 17, 15, 0.72), rgba(20, 17, 15, 0) 46%);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* The navigation shows from 768px: it must stay legible over the white bathroom. */
+@media (min-width: 768px) {
+  .studio-tour-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(20, 17, 15, 0.82),
+        rgba(20, 17, 15, 0.6) 90px,
+        rgba(20, 17, 15, 0) 220px
+      ),
+      linear-gradient(0deg, rgba(20, 17, 15, 0.72), rgba(20, 17, 15, 0) 46%);
+  }
+}
+
+.studio-tour-intro,
+.studio-tour-caption {
+  position: absolute;
+  inset-inline: var(--st-edge);
+  bottom: calc(var(--st-dock-bottom) + var(--st-dock-height) + 44px);
+  max-width: 40rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 320ms ease-out,
+    transform 320ms ease-out,
+    visibility 0s linear 320ms;
+}
+
+.studio-tour-caption {
+  max-width: 27rem;
+}
+
+.studio-tour-intro[data-visible='true'],
+.studio-tour-caption[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 120ms, 120ms, 0s;
+}
+
+.studio-tour-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.studio-tour[data-mode='static'] .studio-tour-hint {
+  display: none;
+}
+
+.studio-tour-hint-bar {
+  position: relative;
+  width: 72px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.studio-tour-hint-bar::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: calc(var(--progress, 0) * 100%);
+  background: var(--color-secondary);
+}
+
+.studio-tour-hint-arrow {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(#fff, transparent);
+  animation: studio-tour-descend 1.6s ease-in-out infinite;
+}
+
+@keyframes studio-tour-descend {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+/* Progress: one dot per room */
+.studio-tour-progress {
+  position: absolute;
+  inset-inline: var(--st-edge);
+  bottom: calc(var(--st-dock-bottom) + var(--st-dock-height) + 20px);
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.studio-tour-progress-bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: calc(var(--progress, 0) * 100%);
+  border-radius: 2px;
+  background: var(--color-secondary);
+}
+
+.studio-tour-progress-step {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 32px;
+  margin-top: -16px;
+  margin-inline-start: -10px;
+}
+
+.studio-tour-progress-step::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: #14110f;
+  transform: translate(-50%, -50%);
+  transition: background-color 200ms ease-out;
+}
+
+.studio-tour-progress-step:hover::before,
+.studio-tour-progress-step[aria-current='step']::before {
+  background: var(--color-secondary);
+}
+
+/* Bar of modules */
+.studio-tour-dock {
+  position: fixed;
+  bottom: var(--st-dock-bottom);
+  left: 50%;
+  z-index: 45;
+  display: flex;
+  max-width: calc(100vw - 16px);
+  height: var(--st-dock-height);
+  padding: 5px;
+  gap: 2px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(20, 17, 15, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  transform: translateX(-50%);
+}
+
+.studio-tour-dock button {
+  padding-inline: clamp(10px, 3.4vw, 22px);
+  border-radius: 999px;
+  font-size: clamp(13px, 3.6vw, 16px);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 200ms ease-out;
+}
+
+.studio-tour-dock button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.studio-tour-dock button[aria-expanded='true'] {
+  color: #171717;
+  background: var(--color-cream);
+}
+
+.studio-tour-dock button[data-dock='booking'] {
+  color: #fff;
+  font-weight: 600;
+  background: var(--color-primary);
+}
+
+.studio-tour-dock button[data-dock='booking'][aria-expanded='true'] {
+  box-shadow: 0 0 0 2px var(--color-cream);
+}
+
+/* Phones: amenities are read below the description, the bar keeps four entries. */
+@media (max-width: 1023px) {
+  .studio-tour-dock button[data-dock='amenities'] {
+    display: none;
+  }
+}
+
+/* Panel, tour mode: bottom sheet on phones, side panel on desktop */
+.studio-tour[data-mode='tour'] .studio-tour-panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  height: max(64dvh, min(100dvh - 48px, 420px));
+  padding: 20px 18px calc(var(--st-dock-bottom) + var(--st-dock-height) + 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 24px 24px 0 0;
+  outline: none;
+  background: var(--color-cream);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(32px);
+  transition:
+    opacity 260ms ease-out,
+    transform 260ms ease-out,
+    visibility 0s linear 260ms;
+}
+
+/* Tall enough for the first weeks of the calendar to show without scrolling. */
+.studio-tour[data-mode='tour'] .studio-tour-panel[data-panel='dates'] {
+  height: max(78dvh, min(100dvh - 48px, 420px));
+}
+
+.studio-tour[data-mode='tour'] .studio-tour-panel[data-panel='booking'] {
+  height: calc(100dvh - 48px);
+}
+
+.studio-tour[data-mode='tour'][data-panel-open='true'] .studio-tour-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.studio-tour[data-mode='tour'] .studio-tour-section {
+  display: none;
+}
+
+.studio-tour[data-mode='tour'] [data-panel='photos'] > [data-section='photos'],
+.studio-tour[data-mode='tour'] [data-panel='dates'] > [data-section='dates'],
+.studio-tour[data-mode='tour'] [data-panel='about'] > [data-section='about'],
+.studio-tour[data-mode='tour'] [data-panel='amenities'] > [data-section='amenities'],
+.studio-tour[data-mode='tour'] [data-panel='booking'] > [data-section='booking'] {
+  display: block;
+}
+
+.studio-tour-panel-close {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+}
+
+.studio-tour-panel-close button {
+  align-self: flex-start;
+}
+
+@media (max-width: 1023px) {
+  .studio-tour[data-mode='tour'] [data-panel='about'] > [data-section='amenities'] {
+    display: block;
+    margin-top: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .studio-tour[data-mode='tour'] .studio-tour-panel,
+  .studio-tour[data-mode='tour'] .studio-tour-panel[data-panel='dates'],
+  .studio-tour[data-mode='tour'] .studio-tour-panel[data-panel='booking'] {
+    /* Below the navigation, above the bar. */
+    inset: 136px 40px calc(var(--st-dock-bottom) + var(--st-dock-height) + 44px) auto;
+    width: 460px;
+    height: auto;
+    padding: 26px;
+    border-radius: 14px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+    transform: translateY(12px);
+  }
+
+  /* Keeps the title and captions clear of the open panel on small laptops. */
+  .studio-tour[data-panel-open='true'] .studio-tour-intro,
+  .studio-tour[data-panel-open='true'] .studio-tour-caption {
+    max-width: min(40rem, calc(100vw - var(--st-edge) - 460px - 72px));
+  }
+
+  [dir='rtl'] .studio-tour[data-mode='tour'] .studio-tour-panel {
+    right: auto;
+    left: 40px;
+  }
+
+  .studio-tour[data-mode='tour'][data-panel-open='true'] .studio-tour-panel {
+    transform: none;
+  }
+}
+
+/* Sections in the page flow: first paint, crawlers, and whenever the tour cannot run */
+.studio-tour[data-mode='static'] .studio-tour-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 40px 18px 130px;
+}
+
+@media (min-width: 1024px) {
+  .studio-tour[data-mode='static'] .studio-tour-panel {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    column-gap: 64px;
+    padding: 64px 32px 150px;
+  }
+
+  .studio-tour[data-mode='static'] .studio-tour-section {
+    grid-column: 1;
+  }
+
+  .studio-tour[data-mode='static'] [data-section='booking'] {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    top: 32px;
+  }
+}
+
+/* Site chrome around the tour */
+body:has(.studio-tour) .nav-logo-slot-floating img {
+  filter: brightness(0) invert(1);
+}
+
+body:has(.studio-tour) .nav-item-floating.active {
+  color: #fff;
+}
+
+body:has(.studio-tour[data-mode='static']) .navbar-floating {
+  position: absolute;
+}
+
+/* The photo dialog covers the page, and the navigation would float over it. */
+body:has(.studio-tour + [aria-modal='true']) .navbar-floating {
+  display: none;
+}
+
+/* Tablets: the bottom sheet rises to the height of the navigation. */
+@media (max-width: 1023px) {
+  body:has(.studio-tour[data-panel-open='true']) .navbar-floating {
+    display: none;
+  }
+}
+
+body:has(.studio-tour) .site-footer {
+  padding-bottom: 110px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-tour-hint-arrow {
+    animation: none;
+  }
+  .studio-tour-canvas,
+  .studio-tour-intro,
+  .studio-tour-caption,
+  .studio-tour[data-mode='tour'] .studio-tour-panel {
+    transition: none;
+  }
+}
