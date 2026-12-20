@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { useConsentPreferences } from '@/components/useConsentPreferences';
 import type { Locale } from '@/i18n/config';
 import { useLocale } from '@/i18n/useLocale';
 import { homeMessages } from '@/i18n/messages/home';
-import { ALLOW_MAPS_EVENT } from '@/lib/consent';
 
 // Head start before the map enters the viewport.
 const PRELOAD_MARGIN = '400px 0px';
@@ -33,17 +31,13 @@ function getMapUrl(locale: Locale) {
  * 2. Then wait until the map is close to the viewport. Native `loading="lazy"`
  *    starts fetching thousands of pixels ahead, which is too early here.
  *
- * Google is only contacted with the visitor's consent ("Google Maps" in the
- * cookie banner); otherwise the box offers to allow the map. Its fixed height
- * prevents any layout shift.
+ * The fixed-height box prevents any layout shift.
  */
 export default function MapEmbed() {
   const locale = useLocale();
   const t = homeMessages[locale].map;
   const containerRef = useRef<HTMLDivElement>(null);
   const [isNear, setIsNear] = useState(false);
-  const preferences = useConsentPreferences();
-  const isAllowed = preferences?.maps === true;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -87,7 +81,10 @@ export default function MapEmbed() {
       style={{ height: '450px', minHeight: '400px' }}
     >
       {/* Sits behind the iframe until Google paints the map over it */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-primary/10 px-6 text-center">
+      <div
+        className="absolute inset-0 flex items-center justify-center bg-primary/10"
+        aria-hidden="true"
+      >
         <svg
           width="40"
           height="40"
@@ -98,25 +95,12 @@ export default function MapEmbed() {
           strokeLinecap="round"
           strokeLinejoin="round"
           className="text-primary/70"
-          aria-hidden="true"
         >
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
           <circle cx="12" cy="10" r="3" />
         </svg>
-        {preferences && !isAllowed && (
-          <>
-            <p className="max-w-xs text-sm leading-relaxed text-black/70">{t.consentNotice}</p>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event(ALLOW_MAPS_EVENT))}
-              className="inline-flex min-h-[44px] items-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
-            >
-              {t.allow}
-            </button>
-          </>
-        )}
       </div>
-      {isAllowed && isNear && (
+      {isNear && (
         <iframe
           src={getMapUrl(locale)}
           width="100%"

@@ -26,7 +26,7 @@ export default function CookiesPage({ params }: { params: { locale: string } }) 
     '@type': 'WebPage',
     name: 'Cookie Settings',
     url: createCanonicalUrl(localizePath(locale, '/cookies')),
-    description: 'Which cookies Or Hakerem uses (Google Analytics 4, Meta Pixel, Google Maps) and how to change your choices.',
+    description: 'Which cookies Or Hakerem uses (Google Analytics 4, Meta Pixel) and how to change your choices.',
   };
 
   return (
