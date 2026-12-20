@@ -5,13 +5,10 @@ export const LEGACY_CONSENT_STORAGE_KEY = 'cookie-consent';
 export const OPEN_CONSENT_SETTINGS_EVENT = 'open-cookie-settings';
 /** Fired by CookieConsent after each preference update (detail: ConsentPreferences), so /cookies can reflect it. */
 export const CONSENT_CHANGED_EVENT = 'cookie-consent-changed';
-/** Fired by the map placeholder: the visitor allows Google Maps only. Handled by CookieConsent. */
-export const ALLOW_MAPS_EVENT = 'cookie-consent-allow-maps';
 
 export type ConsentPreferences = {
   analytics: boolean;
   marketing: boolean;
-  maps: boolean;
 };
 
 export type ConsentSource = 'explicit' | 'legacy-granted' | 'legacy-denied';
@@ -34,25 +31,17 @@ export type ResolvedConsent = {
 export const EMPTY_CONSENT_PREFERENCES: ConsentPreferences = {
   analytics: false,
   marketing: false,
-  maps: false,
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-/**
- * `maps` was added on 2026-12-15. Choices stored before that stay valid for the
- * categories they covered, and simply do not allow Google Maps.
- */
-type StoredPreferences = Omit<ConsentPreferences, 'maps'> & { maps?: boolean };
-
-function hasBooleanPreferences(value: unknown): value is StoredPreferences {
+function hasBooleanPreferences(value: unknown): value is ConsentPreferences {
   return (
     isRecord(value) &&
     typeof value.analytics === 'boolean' &&
-    typeof value.marketing === 'boolean' &&
-    (value.maps === undefined || typeof value.maps === 'boolean')
+    typeof value.marketing === 'boolean'
   );
 }
 
@@ -74,12 +63,7 @@ export function parseStoredConsent(raw: string | null): StoredConsent | null {
       return null;
     }
 
-    const stored = value as Omit<StoredConsent, 'preferences'>;
-
-    return {
-      ...stored,
-      preferences: { ...value.preferences, maps: value.preferences.maps ?? false },
-    };
+    return value as StoredConsent;
   } catch {
     return null;
   }
@@ -117,7 +101,7 @@ export function resolveConsent(
 
   if (legacyRaw === 'granted') {
     const migrated = createStoredConsent(
-      { analytics: true, marketing: false, maps: false },
+      { analytics: true, marketing: false },
       'legacy-granted',
       now,
     );

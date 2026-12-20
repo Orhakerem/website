@@ -48,11 +48,11 @@ const legalBases = [
   },
   {
     title: 'Consent',
-    body: 'Loading Google Analytics cookies and the Meta and Google Ads advertising technologies, and displaying the Google Maps map, which we activate only after your explicit choice for each category. You can change or withdraw your consent at any time.',
+    body: 'Loading Google Analytics cookies and the Meta and Google Ads advertising technologies, which we activate only after your explicit choice for each category. You can change or withdraw your consent at any time.',
   },
   {
     title: 'Legitimate interests',
-    body: 'Keeping the website secure, understanding how it is used, improving it, and responding to general inquiries.',
+    body: 'Keeping the website secure, understanding how it is used, improving it, showing our location on a Google Maps map, and responding to general inquiries.',
   },
   {
     title: 'Legal obligation',
@@ -79,7 +79,7 @@ const processors = [
   },
   {
     title: 'Google Maps (Google LLC)',
-    body: 'Displays the interactive map of our location. When the map loads, Google receives your IP address and browser information and processes them under its own privacy policy.',
+    body: 'Displays the interactive map of our location on our home page. When the map loads, Google receives your IP address and browser information and processes them under its own privacy policy.',
   },
   {
     title: 'Meta Platforms',
@@ -215,10 +215,9 @@ export default function PrivacyContentEn({
               may also be used to build these audiences. We do not send form content to Google.
             </p>
             <p>
-              With your separate consent for the “Interactive map” category, our home page displays a
-              Google Maps map. It connects your browser to Google, which receives your IP address and
-              technical information and may read or set its own cookies. Without your consent, no map is
-              loaded.
+              Our home page displays a Google Maps map of our location. When it loads, your browser
+              connects to Google, which receives your IP address and technical information and may
+              read or set its own cookies. This map does not depend on your cookie choices.
             </p>
             <p>
               You can change or withdraw your choice at any time using the button below, refuse or delete

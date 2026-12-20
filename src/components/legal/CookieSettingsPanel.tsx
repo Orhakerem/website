@@ -1,9 +1,18 @@
 'use client';
 
-import { useConsentPreferences } from '@/components/useConsentPreferences';
+import { useEffect, useState } from 'react';
+
 import { commonMessages } from '@/i18n/messages/common';
 import { useLocale } from '@/i18n/useLocale';
-import { EMPTY_CONSENT_PREFERENCES, OPEN_CONSENT_SETTINGS_EVENT } from '@/lib/consent';
+import {
+  CONSENT_CHANGED_EVENT,
+  CONSENT_STORAGE_KEY,
+  EMPTY_CONSENT_PREFERENCES,
+  LEGACY_CONSENT_STORAGE_KEY,
+  OPEN_CONSENT_SETTINGS_EVENT,
+  resolveConsent,
+  type ConsentPreferences,
+} from '@/lib/consent';
 
 /**
  * Read-only view of the visitor's current consent, for /cookies. It never
@@ -13,7 +22,34 @@ import { EMPTY_CONSENT_PREFERENCES, OPEN_CONSENT_SETTINGS_EVENT } from '@/lib/co
 export default function CookieSettingsPanel() {
   const locale = useLocale();
   const t = commonMessages[locale].cookies;
-  const prefs = useConsentPreferences() ?? EMPTY_CONSENT_PREFERENCES;
+  const [prefs, setPrefs] = useState<ConsentPreferences>(EMPTY_CONSENT_PREFERENCES);
+
+  useEffect(() => {
+    const read = () => {
+      try {
+        setPrefs(
+          resolveConsent(
+            localStorage.getItem(CONSENT_STORAGE_KEY),
+            localStorage.getItem(LEGACY_CONSENT_STORAGE_KEY),
+          ).preferences,
+        );
+      } catch {
+        // Storage unavailable: keep the no-consent default.
+      }
+    };
+    read();
+
+    const onChange = (event: Event) => setPrefs((event as CustomEvent<ConsentPreferences>).detail);
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === CONSENT_STORAGE_KEY) read();
+    };
+    window.addEventListener(CONSENT_CHANGED_EVENT, onChange);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(CONSENT_CHANGED_EVENT, onChange);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
 
   const row = (label: string, on: boolean) => (
     <li className="flex items-center justify-between gap-4 border-b border-primary/10 py-3 last:border-0">
@@ -35,7 +71,6 @@ export default function CookieSettingsPanel() {
         {row(t.necessaryTitle, true)}
         {row(t.analyticsTitle, prefs.analytics)}
         {row(t.marketingTitle, prefs.marketing)}
-        {row(t.mapsTitle, prefs.maps)}
       </ul>
       <button
         type="button"

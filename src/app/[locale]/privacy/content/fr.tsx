@@ -49,11 +49,11 @@ const legalBases = [
   },
   {
     title: 'Le consentement',
-    body: 'Le chargement des cookies analytiques Google Analytics et des technologies publicitaires Meta et Google Ads, ainsi que l’affichage de la carte Google Maps, que nous n’activons qu’après votre choix explicite pour chaque catégorie. Vous pouvez modifier ou retirer votre consentement à tout moment.',
+    body: 'Le chargement des cookies analytiques Google Analytics et des technologies publicitaires Meta et Google Ads, que nous n’activons qu’après votre choix explicite pour chaque catégorie. Vous pouvez modifier ou retirer votre consentement à tout moment.',
   },
   {
     title: 'Nos intérêts légitimes',
-    body: 'Assurer la sécurité du site, comprendre son utilisation, l’améliorer et répondre aux demandes générales.',
+    body: 'Assurer la sécurité du site, comprendre son utilisation, l’améliorer, afficher notre emplacement sur une carte Google Maps et répondre aux demandes générales.',
   },
   {
     title: 'Une obligation légale',
@@ -80,7 +80,7 @@ const processors = [
   },
   {
     title: 'Google Maps (Google LLC)',
-    body: 'Affiche la carte interactive de notre emplacement. Au chargement de la carte, Google reçoit votre adresse IP et des informations sur votre navigateur, qu’il traite selon sa propre politique de confidentialité.',
+    body: 'Affiche la carte interactive de notre emplacement sur notre page d’accueil. Au chargement de la carte, Google reçoit votre adresse IP et des informations sur votre navigateur, qu’il traite selon sa propre politique de confidentialité.',
   },
   {
     title: 'Meta Platforms',
@@ -221,10 +221,10 @@ export default function PrivacyContentFr({
               n’envoyons pas à Google le contenu de vos formulaires.
             </p>
             <p>
-              Avec votre consentement distinct pour la catégorie « Carte interactive », notre page
-              d’accueil affiche une carte Google Maps. Votre navigateur se connecte alors à Google, qui
-              reçoit votre adresse IP et des informations techniques et peut lire ou déposer ses propres
-              cookies. Sans votre accord, aucune carte n’est chargée.
+              Notre page d’accueil affiche une carte Google Maps de notre emplacement. À son
+              chargement, votre navigateur se connecte à Google, qui reçoit votre adresse IP et des
+              informations techniques et peut lire ou déposer ses propres cookies. Cette carte ne
+              dépend pas de vos choix de cookies.
             </p>
             <p>
               Vous pouvez modifier ou retirer votre choix à tout moment via le bouton ci-dessous,

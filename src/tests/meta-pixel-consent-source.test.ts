@@ -107,8 +107,6 @@ test('all locales provide accept, reject, and granular controls', () => {
     'bodyShortAfterLink',
     'analyticsTitle',
     'marketingTitle',
-    'mapsTitle',
-    'mapsDescription',
     'back',
     'save',
     'close',
@@ -137,22 +135,13 @@ for (const locale of ['en', 'fr', 'he'] as const) {
     assert.match(policy, /OPEN_CONSENT_SETTINGS_EVENT/);
     assert.match(policy, /window\.dispatchEvent/);
     assert.match(policy, /Google Analytics/);
-    assert.match(policy, /Google Maps/);
   });
 }
 
 test('all localized policy headers use the new date', () => {
   const page = source('src/app/[locale]/privacy/page.tsx');
 
-  assert.match(page, /Last updated: 15 December 2026/);
-  assert.match(page, /Dernière mise à jour : 15 décembre 2026/);
-  assert.match(page, /עדכון אחרון: 15 בדצמבר 2026/);
-});
-
-test('the Google map is only requested with the maps consent', () => {
-  const mapEmbed = source('src/components/MapEmbed.tsx');
-
-  assert.match(mapEmbed, /isAllowed = preferences\?\.maps === true/);
-  assert.match(mapEmbed, /\{isAllowed && isNear && \(\s*<iframe/);
-  assert.equal((mapEmbed.match(/<iframe/g) ?? []).length, 1);
+  assert.match(page, /Last updated: 20 December 2026/);
+  assert.match(page, /Dernière mise à jour : 20 décembre 2026/);
+  assert.match(page, /עדכון אחרון: 20 בדצמבר 2026/);
 });

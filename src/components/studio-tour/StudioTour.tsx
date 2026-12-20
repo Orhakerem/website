@@ -404,7 +404,10 @@ export default function StudioTour({
                 {isReady ? '' : t.loading}
               </p>
               {isReady ? (
-                <ArrowUp className="studio-tour-hint-arrow" strokeWidth={1.75} aria-hidden="true" />
+                <>
+                  <ArrowUp className="studio-tour-hint-arrow" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="studio-tour-hint-text">{t.scrollHint}</span>
+                </>
               ) : (
                 <span ref={loadingRef} className="studio-tour-hint-bar" aria-hidden="true" />
               )}

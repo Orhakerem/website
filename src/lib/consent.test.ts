@@ -18,7 +18,6 @@ function createValidRawConsent(overrides: Record<string, unknown> = {}) {
     preferences: {
       analytics: true,
       marketing: false,
-      maps: false,
     },
     decidedAt: NOW,
     source: 'explicit',
@@ -33,7 +32,6 @@ test('parses a valid stored consent', () => {
     preferences: {
       analytics: true,
       marketing: false,
-      maps: false,
     },
     decidedAt: NOW,
     source: 'explicit',
@@ -52,7 +50,6 @@ test('rejects absent, malformed, incomplete, or incorrectly typed stored consent
       preferences: {
         analytics: 'yes',
         marketing: false,
-        maps: false,
       },
     }),
     createValidRawConsent({ decidedAt: null }),
@@ -69,7 +66,6 @@ test('creates an explicit consent record and copies its preferences', () => {
   const preferences = {
     analytics: true,
     marketing: true,
-    maps: false,
   };
 
   const stored = createStoredConsent(preferences, 'explicit', NOW);
@@ -81,7 +77,6 @@ test('creates an explicit consent record and copies its preferences', () => {
     preferences: {
       analytics: true,
       marketing: true,
-      maps: false,
     },
     decidedAt: NOW,
     source: 'explicit',
@@ -94,7 +89,6 @@ test('migrates a legacy grant without granting marketing consent', () => {
     preferences: {
       analytics: true,
       marketing: false,
-      maps: false,
     },
     mustPrompt: true,
     storedConsent: {
@@ -103,7 +97,6 @@ test('migrates a legacy grant without granting marketing consent', () => {
       preferences: {
         analytics: true,
         marketing: false,
-        maps: false,
       },
       decidedAt: NOW,
       source: 'legacy-granted',
@@ -117,7 +110,6 @@ test('migrates a legacy denial without prompting again', () => {
     preferences: {
       analytics: false,
       marketing: false,
-      maps: false,
     },
     mustPrompt: false,
     storedConsent: {
@@ -126,7 +118,6 @@ test('migrates a legacy denial without prompting again', () => {
       preferences: {
         analytics: false,
         marketing: false,
-        maps: false,
       },
       decidedAt: NOW,
       source: 'legacy-denied',
@@ -140,7 +131,6 @@ test('uses safe defaults and prompts when no consent exists', () => {
     preferences: {
       analytics: false,
       marketing: false,
-      maps: false,
     },
     mustPrompt: true,
     storedConsent: null,
@@ -161,7 +151,6 @@ test('invalidates consent stored with an obsolete schema or policy version', () 
       preferences: {
         analytics: false,
         marketing: false,
-        maps: false,
       },
       mustPrompt: true,
       storedConsent: null,
@@ -177,7 +166,6 @@ test('preserves explicit preferences and ignores legacy storage', () => {
     preferences: {
       analytics: false,
       marketing: true,
-      maps: false,
     },
     decidedAt: NOW,
     source: 'explicit' as const,
@@ -199,7 +187,6 @@ test('continues prompting after a legacy grant until an explicit choice is made'
     {
       analytics: true,
       marketing: false,
-      maps: false,
     },
     'legacy-granted',
     NOW,
@@ -209,7 +196,6 @@ test('continues prompting after a legacy grant until an explicit choice is made'
     preferences: {
       analytics: true,
       marketing: false,
-      maps: false,
     },
     mustPrompt: true,
     storedConsent: migrated,
@@ -222,7 +208,6 @@ test('does not prompt again for a persisted legacy denial', () => {
     {
       analytics: false,
       marketing: false,
-      maps: false,
     },
     'legacy-denied',
     NOW,
@@ -232,26 +217,9 @@ test('does not prompt again for a persisted legacy denial', () => {
     preferences: {
       analytics: false,
       marketing: false,
-      maps: false,
     },
     mustPrompt: false,
     storedConsent: migrated,
     migratedLegacy: false,
   });
-});
-
-test('keeps choices stored before Google Maps existed, without allowing the map', () => {
-  const raw = createValidRawConsent({ preferences: { analytics: true, marketing: true } });
-
-  const resolved = resolveConsent(raw, null);
-  assert.deepEqual(resolved.preferences, { analytics: true, marketing: true, maps: false });
-  assert.equal(resolved.mustPrompt, false);
-});
-
-test('reads a stored Google Maps choice and rejects a malformed one', () => {
-  const withMaps = (maps: unknown) =>
-    createValidRawConsent({ preferences: { analytics: false, marketing: false, maps } });
-
-  assert.equal(parseStoredConsent(withMaps(true))?.preferences.maps, true);
-  assert.equal(parseStoredConsent(withMaps('yes')), null);
 });
