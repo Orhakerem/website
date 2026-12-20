@@ -4,6 +4,7 @@ import type { TourStepId } from '@/components/studio-tour/steps';
 
 export type StudioTourMessages = {
   loading: string;
+  scrollHint: string;
   posterAlt: string;
   stepsAria: string;
   goToStepAria: (name: string) => string;
@@ -15,6 +16,7 @@ export type StudioTourMessages = {
 
 const en: StudioTourMessages = {
   loading: 'Loading the 3D tour…',
+  scrollHint: 'Scroll up',
   posterAlt: '3D view of the studio living area, with the sofa, the round mirror and the stone wall',
   stepsAria: 'Rooms of the tour',
   goToStepAria: (name) => `Go to: ${name}`,
@@ -45,6 +47,7 @@ const en: StudioTourMessages = {
 
 const fr: StudioTourMessages = {
   loading: 'Chargement de la visite 3D…',
+  scrollHint: 'Défiler vers le haut',
   posterAlt: 'Vue 3D du séjour du studio, avec le canapé, le miroir et le mur en pierre',
   stepsAria: 'Pièces de la visite',
   goToStepAria: (name) => `Aller à : ${name}`,
@@ -75,6 +78,7 @@ const fr: StudioTourMessages = {
 
 const he: StudioTourMessages = {
   loading: 'הסיור בתלת־ממד נטען…',
+  scrollHint: 'גללו למעלה',
   posterAlt: 'הדמיית תלת־ממד של הסלון בסטודיו, עם הספה, המראה וקיר האבן',
   stepsAria: 'החדרים בסיור',
   goToStepAria: (name) => `מעבר אל: ${name}`,
