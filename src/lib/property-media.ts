@@ -12,7 +12,7 @@ export const PROPERTY_MEDIA = {
   'cozy-studio': {
     id: 'cozy-studio' as const,
     image: '/studio/lit_angle_1.jpg',
-    maxGuests: 3,
+    maxGuests: 4,
     bedrooms: 1,
     bathrooms: 1,
   },
