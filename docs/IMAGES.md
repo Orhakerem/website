@@ -2,8 +2,10 @@
 
 Les photos affichées avec `next/image` sont redimensionnées à l'avance. Vercel ne transforme plus rien (`/_next/image` répond 404).
 
-- `pnpm build` et `pnpm dev` lancent `scripts/build-images.mjs`, qui écrit les copies WebP dans `public/_img/` (non versionné, cache dans `.next/cache/img-variants`).
+- `pnpm build` et `pnpm dev` lancent `scripts/build-images.mjs`, qui écrit les copies WebP et AVIF dans `public/_img/` (non versionné, cache dans `.next/cache/img-variants`).
 - Adresse d'une copie : `/_img/<chemin avec extension>-<largeur>.webp`.
+- Les pages ne citent que le `.webp`. Si le navigateur accepte l'AVIF (en-tête `Accept`), une réécriture de `next.config.mjs` sert le fichier `.avif` du même nom, avec `Vary: Accept`. Ni middleware ni fonction.
+- Premier build sans cache : plusieurs minutes (encodage AVIF). Ensuite, moins d'une seconde.
 - Réglages (largeurs, qualités) : `src/lib/image-config.json`.
 
 ## Ajouter une photo

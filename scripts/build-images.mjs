@@ -1,10 +1,13 @@
 /*
- * Writes the resized WebP copies of every picture shown through next/image into
+ * Writes the resized WebP and AVIF copies of every picture shown through next/image into
  * public/_img/ (git-ignored), so no image is ever transformed by the host.
  *
  *   node scripts/build-images.mjs          before next build / next dev
  *   node scripts/build-images.mjs --check  after next build: every /_img URL in
- *                                          the prerendered pages has its file
+ *                                          the prerendered pages has both files
+ *
+ * Pages only name the .webp: next.config.mjs serves the .avif twin to the
+ * browsers that accept it.
  */
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
@@ -20,6 +23,7 @@ const OUTPUT = path.join(PUBLIC, '_img');
 const CACHE = path.join(ROOT, '.next', 'cache', 'img-variants');
 /** Bump when the processing below changes. */
 const PIPELINE = 1;
+const FORMATS = ['webp', 'avif'];
 
 /** Pictures named in the sources but never given to next/image. */
 const NOT_NEXT_IMAGE = [
@@ -94,27 +98,32 @@ async function build() {
     for (const quality of [config.defaultQuality, ...(config.extraQualities[src] ?? [])]) {
       const suffix = quality === config.defaultQuality ? '' : `-q${quality}`;
       for (const width of widths) {
-        jobs.push({ src, source, digest, quality, width: Math.min(width, sourceWidth), name: `${src}-${width}${suffix}.webp` });
+        for (const format of FORMATS) {
+          const name = `${src}-${width}${suffix}.${format}`;
+          jobs.push({ source, digest, quality, format, width: Math.min(width, sourceWidth), name });
+        }
       }
     }
   }
 
   let fresh = 0;
-  function encode({ source, digest, quality, width }) {
+  function encode({ source, digest, quality, width, format }) {
     const key = createHash('sha256')
-      .update(JSON.stringify([PIPELINE, sharp.versions, digest, width, quality]))
+      .update(JSON.stringify([PIPELINE, sharp.versions, digest, width, quality, format]))
       .digest('hex');
     if (!encoded.has(key)) {
-      const file = path.join(CACHE, `${key}.webp`);
+      const file = path.join(CACHE, `${key}.${format}`);
       encoded.set(key, (async () => {
         if (await exists(file)) return file;
         // Same steps as Next's own optimizer: EXIF rotation, never upscaled,
         // colours converted to sRGB, metadata dropped.
-        const data = await sharp(source, { sequentialRead: true })
+        const resized = sharp(source, { sequentialRead: true })
           .rotate()
-          .resize(width, undefined, { withoutEnlargement: true })
-          .webp({ quality })
-          .toBuffer();
+          .resize(width, undefined, { withoutEnlargement: true });
+        const data = await (format === 'avif'
+          ? resized.avif({ quality: Math.max(quality - 15, 0), chromaSubsampling: '4:2:0' })
+          : resized.webp({ quality })
+        ).toBuffer();
         await writeFile(`${file}.tmp`, data);
         await rename(`${file}.tmp`, file);
         fresh += 1;
@@ -141,9 +150,8 @@ async function build() {
   );
 
   // Drop the cache entries of pictures that are gone.
-  const used = new Set([...encoded.keys()].map((key) => `${key}.webp`));
   for (const name of await readdir(CACHE)) {
-    if (!used.has(name)) await rm(path.join(CACHE, name), { force: true });
+    if (!encoded.has(name.split('.')[0])) await rm(path.join(CACHE, name), { force: true });
   }
 
   console.log(
@@ -163,12 +171,15 @@ async function check() {
   }
   const missing = [];
   for (const url of urls) {
-    if (!(await exists(path.join(PUBLIC, decodeURIComponent(url))))) missing.push(url);
+    const file = path.join(PUBLIC, decodeURIComponent(url)).replace(/\.webp$/, '');
+    for (const format of FORMATS) {
+      if (!(await exists(`${file}.${format}`))) missing.push(`${url} (${format})`);
+    }
   }
   if (missing.length) {
     throw new Error(`pages ask for image variants that were not built:\n  ${missing.join('\n  ')}`);
   }
-  console.log(`[images] ${urls.size} /_img URLs found in ${pages.length} prerendered files, all present`);
+  console.log(`[images] ${urls.size} /_img URLs found in ${pages.length} prerendered files, all present in ${FORMATS.join(' and ')}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

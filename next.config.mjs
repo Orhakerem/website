@@ -103,13 +103,24 @@ const nextConfig = {
       '/admin',
       '/admin/:path*',
     ];
-    return [
-      { source: '/', destination: '/en' },
-      ...englishRoutes.map(route => ({
-        source: route,
-        destination: `/en${route}`,
-      })),
-    ];
+    return {
+      // Before the filesystem, or the .webp file would be served first: browsers
+      // that accept AVIF get the twin of the same name. No function involved.
+      beforeFiles: [
+        {
+          source: '/_img/:path(.*)\\.webp',
+          has: [{ type: 'header', key: 'accept', value: '.*image/avif.*' }],
+          destination: '/_img/:path.avif',
+        },
+      ],
+      afterFiles: [
+        { source: '/', destination: '/en' },
+        ...englishRoutes.map(route => ({
+          source: route,
+          destination: `/en${route}`,
+        })),
+      ],
+    };
   },
 
   // Configure headers for better performance
@@ -118,7 +129,11 @@ const nextConfig = {
       {
         // 31 days, as the optimizer did. A replaced photo needs a new file name.
         source: '/_img/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=2678400' }],
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=2678400' },
+          // The same .webp address answers in AVIF or WebP.
+          { key: 'Vary', value: 'Accept' },
+        ],
       },
       {
         source: '/(.*)',
