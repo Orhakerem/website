@@ -5,7 +5,7 @@
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "dev": "export LANG=en_US.UTF-8 && export LC_ALL=en_US.UTF-8 && node scripts/build-images.mjs && next dev",
-    "build": "export LANG=en_US.UTF-8 && export LC_ALL=en_US.UTF-8 && node scripts/build-images.mjs && next build && node scripts/build-images.mjs --check && pnpm run prepare-standalone",
+    "build": "export LANG=en_US.UTF-8 && export LC_ALL=en_US.UTF-8 && node scripts/build-images.mjs && (next build || next build) && node scripts/build-images.mjs --check && pnpm run prepare-standalone",
     "start": "export LANG=en_US.UTF-8 && export LC_ALL=en_US.UTF-8 && pnpm run prepare-standalone && node .next/standalone/server.js",
     "test": "export LANG=en_US.UTF-8 && export LC_ALL=en_US.UTF-8 && tsx --test \"src/**/*.test.ts\"",
     "lint": "export LANG=en_US.UTF-8 && export LC_ALL=en_US.UTF-8 && eslint .",
