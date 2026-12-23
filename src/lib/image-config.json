@@ -2,6 +2,7 @@
   "deviceSizes": [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
   "imageSizes": [64, 96, 128, 256, 384],
   "defaultQuality": 75,
+  "extensions": ["jpg", "jpeg", "png", "webp"],
   "extraQualities": {
     "/hero-poster.webp": [60],
     "/studio/Salon_angle_3_Zoom.jpg": [70]

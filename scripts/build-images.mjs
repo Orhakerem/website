@@ -1,6 +1,8 @@
 /*
- * Writes the resized WebP and AVIF copies of every picture shown through next/image into
- * public/_img/ (git-ignored), so no image is ever transformed by the host.
+ * Writes the resized WebP and AVIF copies of every JPEG, PNG and WebP of public/
+ * into public/_img/ (git-ignored), so no image is ever transformed by the host.
+ * All of them, not only those the sources name: whatever way a path is written or
+ * assembled, an existing picture has its copies.
  *
  *   node scripts/build-images.mjs          before next build / next dev
  *   node scripts/build-images.mjs --check  after next build: every /_img URL in
@@ -10,6 +12,7 @@
  * browsers that accept it.
  */
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -31,25 +34,38 @@ const FORMATS = ['webp', 'avif'];
 const AVIF_QUALITY_OFFSET = 33;
 const AVIF_EFFORT = 3;
 
-/** Pictures named in the sources but never given to next/image. */
-const NOT_NEXT_IMAGE = [
-  /^\/_img/, // the variants themselves (image-loader.ts)
-  /^\/favicon\//, // <link rel="icon">
-  /^\/videos\//, // <video poster>
-  /^\/studio\/3d\//, // textures of the 3D tour
-  /^\/studio\/visite-3d-/, // plain <picture> poster
-  /^\/og-image\.jpg$/, // social previews
-  /^\/joseph-atia\.jpg$/, // structured data only
-  /^\/placeholder\.jpg$/, // fallback of RoomGallery, no such file
+const CONFIG = JSON.parse(readFileSync(path.join(ROOT, 'src/lib/image-config.json'), 'utf8'));
+const EXT = `(?:${CONFIG.extensions.join('|')})`;
+const RASTER = new RegExp(`\\.${EXT}$`, 'i');
+
+/*
+ * Root-relative paths written out in full, to catch a mistyped or deleted picture.
+ * Quoted: up to the closing quote, whatever the name holds. Then Markdown links
+ * and unquoted front matter.
+ */
+const LITERALS = [
+  new RegExp(`(['"\`])(/(?:\\\\.|(?!\\1)[^\\\\\n])*?\\.${EXT})(?=\\1|\\?)`, 'gi'),
+  new RegExp(`(\\]\\(\\s*<?)(/[^\n]*?\\.${EXT})(?=>?(?:\\)|\\s+["']|\\?))`, 'gi'),
+  new RegExp(`^([ \t]*image:[ \t]*)(/.*?\\.${EXT})[ \t]*$`, 'gim'),
 ];
 
-const LITERAL = /(?:['"`]|\]\(|^image:[ \t]*)(\/[^'"`()\n]*?\.(?:jpe?g|png|webp|avif|gif))(?=['"`)\s?]|$)/gim;
+/** Fallback of RoomGallery, never reached, no such file. */
+const KNOWN_ABSENT = new Set(['/placeholder.jpg']);
 
-/** Root-relative picture paths written in a source file. */
+/** Picture paths written in a source file. */
 export function findImagePaths(text) {
-  return [...text.matchAll(LITERAL)]
-    .map((match) => match[1])
-    .filter((src) => !src.startsWith('//') && !NOT_NEXT_IMAGE.some((pattern) => pattern.test(src)));
+  return LITERALS.flatMap((pattern) => [...text.matchAll(pattern)])
+    .map((match) => match[2].replace(/\\(.)/g, '$1'))
+    .map((src) => (src.includes('%') ? safeDecode(src) : src))
+    .filter((src) => !src.startsWith('//') && !src.startsWith('/_img') && !src.includes('${') && !KNOWN_ABSENT.has(src));
+}
+
+function safeDecode(src) {
+  try {
+    return decodeURIComponent(src);
+  } catch {
+    return src;
+  }
 }
 
 async function listFiles(dir) {
@@ -62,14 +78,17 @@ export async function referencedImages() {
     .filter((file) => /\.(tsx?|mdx?)$/.test(file) && !/\.test\.tsx?$/.test(file));
   const images = new Set();
   for (const file of files) {
-    for (const src of findImagePaths(await readFile(file, 'utf8'))) {
-      if (src.includes('${')) {
-        throw new Error(`${path.relative(ROOT, file)}: image path built at run time (${src}), write it in full`);
-      }
-      images.add(src);
-    }
+    for (const src of findImagePaths(await readFile(file, 'utf8'))) images.add(src);
   }
   return [...images].sort();
+}
+
+/** Every picture to resize, as root-relative paths. */
+export async function publicImages() {
+  return (await listFiles(PUBLIC))
+    .filter((file) => RASTER.test(file) && !file.startsWith(`${OUTPUT}${path.sep}`))
+    .map((file) => `/${path.relative(PUBLIC, file).split(path.sep).join('/')}`)
+    .sort();
 }
 
 async function exists(file) {
@@ -78,18 +97,21 @@ async function exists(file) {
 
 async function build() {
   const started = Date.now();
-  const config = JSON.parse(await readFile(path.join(ROOT, 'src/lib/image-config.json'), 'utf8'));
-  const widths = [...config.imageSizes, ...config.deviceSizes];
-  const images = await referencedImages();
+  const widths = [...CONFIG.imageSizes, ...CONFIG.deviceSizes];
 
   const missing = [];
-  for (const src of images) {
+  for (const src of await referencedImages()) {
     if (!(await exists(path.join(PUBLIC, src)))) missing.push(src);
   }
   if (missing.length) {
     throw new Error(`pictures referenced in the sources but absent from public/:\n  ${missing.join('\n  ')}`);
   }
 
+  const images = await publicImages();
+  const unservable = images.filter((src) => /[?#]/.test(src));
+  if (unservable.length) {
+    throw new Error(`rename these pictures, "?" and "#" cannot be served:\n  ${unservable.join('\n  ')}`);
+  }
   await mkdir(CACHE, { recursive: true });
   await rm(OUTPUT, { recursive: true, force: true });
 
@@ -101,8 +123,8 @@ async function build() {
     const meta = await sharp(source).metadata();
     // EXIF orientations 5 to 8 swap width and height.
     const sourceWidth = (meta.orientation ?? 1) >= 5 ? meta.height : meta.width;
-    for (const quality of [config.defaultQuality, ...(config.extraQualities[src] ?? [])]) {
-      const suffix = quality === config.defaultQuality ? '' : `-q${quality}`;
+    for (const quality of [CONFIG.defaultQuality, ...(CONFIG.extraQualities[src] ?? [])]) {
+      const suffix = quality === CONFIG.defaultQuality ? '' : `-q${quality}`;
       for (const width of widths) {
         for (const format of FORMATS) {
           const name = `${src}-${width}${suffix}.${format}`;
@@ -170,14 +192,19 @@ async function build() {
   );
 }
 
+/** Our own /_img URLs in a prerendered page: an absolute 45beach.com one has a letter before /_img. */
+export function findVariantUrls(page) {
+  const text = page.replaceAll('&#x27;', "'").replaceAll('&amp;', '&');
+  return [...text.matchAll(/(?<![\w.])\/_img\/[^\s"<>\\]*?-\d+(?:-q\d+)?\.webp/g)].map(([url]) => url);
+}
+
 async function check() {
   const pages = (await listFiles(path.join(ROOT, '.next', 'server', 'app'))).filter((f) => /\.(html|rsc)$/.test(f));
   const urls = new Set();
   for (const page of pages) {
     const text = await readFile(page, 'utf8');
     if (text.includes('/_next/image')) throw new Error(`${path.relative(ROOT, page)} still points to /_next/image`);
-    // Only our own files: an absolute 45beach.com URL has a letter before /_img.
-    for (const [url] of text.matchAll(/(?<![\w.])\/_img\/[^\s"',\\&<>)]+\.webp/g)) urls.add(url);
+    for (const url of findVariantUrls(text)) urls.add(url);
   }
   const missing = [];
   for (const url of urls) {
