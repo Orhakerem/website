@@ -1,6 +1,6 @@
 # Images du site
 
-Les photos affichées avec `next/image` sont redimensionnées à l'avance. Vercel ne transforme plus rien (`/_next/image` répond 404).
+Les photos affichées avec `next/image` sont redimensionnées à l'avance. Vercel ne transforme plus rien.
 
 - `pnpm build` et `pnpm dev` lancent `scripts/build-images.mjs`, qui écrit les copies WebP et AVIF de **tous** les JPEG, PNG et WebP de `public/` dans `public/_img/` (non versionné, cache dans `.next/cache/img-variants`).
 - Adresse d'une copie : `/_img/<chemin avec extension>-<largeur>.webp`.
@@ -8,6 +8,10 @@ Les photos affichées avec `next/image` sont redimensionnées à l'avance. Verce
 - L'AVIF est réglé sur le poids de ce que servait l'optimiseur de Vercel (qualité - 33, effort 3 : `scripts/build-images.mjs`). Changer ces réglages : augmenter aussi `PIPELINE`.
 - Premier build sans cache : quelques minutes (encodage AVIF). Ensuite, moins d'une seconde.
 - Réglages (largeurs, qualités) : `src/lib/image-config.json`.
+
+## Anciennes adresses
+
+`/_next/image?url=…&w=…` (pages restées ouvertes, images indexées par les moteurs) renvoie la copie statique : photos de ce site seulement, quelle que soit la qualité demandée. 16, 32 et 48 px donnent la copie de 64 px. Une largeur que l'ancien site ne demandait pas, un autre hôte ou un fichier absent : 404.
 
 ## Ajouter une photo
 
@@ -30,13 +34,29 @@ Le site demande `https://www.45beach.com/_img/...` (largeurs du site 45Beach). S
 ## Retour arrière
 
 1. **Tout de suite** : Vercel, projet du site, Deployments, dernier déploiement d'avant ce changement, « Instant Rollback ».
-2. **Ensuite, dans git** (sinon le prochain déploiement le ramène) : annuler tous les commits d'images, du plus récent au plus ancien, puis redéployer.
+2. **Ensuite, dans git** (sinon le prochain déploiement le ramène), sur la branche déployée, puis redéployer. Commandes essayées sur cette branche ; elles supposent une fusion sans « squash ».
+
+   Seulement les images (la correction de l'accueil anglais, dans le même fichier, part avec) :
 
    ```sh
-   git revert --no-commit $(git log --format=%H --grep='^[a-z]*(images)' c575907..HEAD)
+   git revert --no-commit $(git log --no-merges --format=%H -E --grep='^[a-z]+\((images|routing)\)' c575907..HEAD)
    git commit -m "revert: static image variants"
    ```
 
-   `git log` les liste dans le bon ordre, même après un cherry-pick. Annuler un seul de ces commits provoque des conflits. L'optimiseur de Next reprend alors, rien d'autre à défaire.
+   Seulement les pages statiques et les disponibilités :
+
+   ```sh
+   git revert --no-commit $(git log --no-merges --format=%H -E --grep='^[a-z]+\((availability|pages|calendar)\)' c575907..HEAD)
+   git commit -m "revert: static booking pages"
+   ```
+
+   Tout, si rien d'autre n'a été ajouté depuis `c575907` :
+
+   ```sh
+   git revert --no-commit $(git log --no-merges --format=%H c575907..HEAD)
+   git commit -m "revert: vercel quota work"
+   ```
+
+   Ne jamais annuler un seul de ces commits. Surtout pas `f1c8bbe` sans `1993152` : les pages montreraient des nuits réservées comme libres.
 
 Un fichier absent sous `/_img` (404) peut rester en mémoire 31 jours dans un navigateur, même une fois le fichier revenu.

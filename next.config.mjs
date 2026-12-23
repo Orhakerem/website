@@ -5,6 +5,23 @@ const imageConfig = JSON.parse(
   readFileSync(new URL('./src/lib/image-config.json', import.meta.url), 'utf8'),
 );
 
+// The old optimizer addresses (/_next/image?url=…&w=…&q=…) of pages left open at go-live and of
+// pictures indexed by search engines: our own pictures only (a path, never a host), answered by the
+// static copies. Any quality gets the default copy; a width the old pages never asked for, a 404.
+const EXTENSIONS = imageConfig.extensions.flatMap((ext) => [ext, ext.toUpperCase()]).join('|');
+const OLD_PICTURE_URL = `/(?<file>(?!/|_img/)[\\w./ -]+\\.(?:${EXTENSIONS}))`;
+const OLD_PICTURE_REWRITES = [
+  [`(?<w>${[...imageConfig.imageSizes, ...imageConfig.deviceSizes].join('|')})`, ':w'],
+  ['(?:16|32|48)', '64'],
+].map(([width, built]) => ({
+  source: '/_next/image',
+  has: [
+    { type: 'query', key: 'url', value: OLD_PICTURE_URL },
+    { type: 'query', key: 'w', value: width },
+  ],
+  destination: `/_img/:file-${built}.webp`,
+}));
+
 // Empty stand-in used to strip Next.js's unconditional client polyfill bundle.
 const emptyModulePath = fileURLToPath(
   new URL('./scripts/empty-module.js', import.meta.url),
@@ -16,7 +33,7 @@ const nextConfig = {
   reactStrictMode: true,
   
   // Images are resized ahead of time (scripts/build-images.mjs): with a custom
-  // loader the host transforms nothing and /_next/image answers 404.
+  // loader the host transforms nothing. /_next/image: see OLD_PICTURE_REWRITES.
   images: {
     loader: 'custom',
     loaderFile: './src/lib/image-loader.ts',
@@ -107,6 +124,8 @@ const nextConfig = {
       // Before the filesystem, or the .webp file would be served first: browsers
       // that accept AVIF get the twin of the same name. No function involved.
       beforeFiles: [
+        // Before the AVIF rule, which then applies to them too.
+        ...OLD_PICTURE_REWRITES,
         {
           source: '/_img/:path(.*)\\.webp',
           has: [{ type: 'header', key: 'accept', value: '.*image/avif.*' }],
@@ -135,6 +154,7 @@ const nextConfig = {
           { key: 'Vary', value: 'Accept' },
         ],
       },
+      { source: '/_next/image', headers: [{ key: 'Vary', value: 'Accept' }] },
       {
         source: '/(.*)',
         headers: [
