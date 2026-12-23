@@ -20,11 +20,11 @@ import {
   compareIsoDates,
   createDateFromIso,
   formatIsoDate,
+  getCalendarCellIso,
   getFirstBlockedDateAfter,
   getNightCount,
   getTodayIsoInTimeZone,
   sanitizeBookingDateRange,
-  toIsoDateString,
 } from '@/lib/booking-dates';
 import { addMonthsUtc, isSameMonthUtc, startOfMonthUtc } from '@/lib/calendar-months';
 import { isAvailabilityKnown, type CalendarAvailability } from '@/lib/availability';
@@ -195,7 +195,7 @@ export default function BookingRangeCalendar({
       return;
     }
 
-    const clickedIso = toIsoDateString(date);
+    const clickedIso = getCalendarCellIso(date);
     const clickedMonth = startOfMonthUtc(createDateFromIso(clickedIso));
     const isSelectedCheckIn = clickedIso === displayValue.checkIn;
     const isSelectedCheckOut = clickedIso === displayValue.checkOut;
@@ -302,7 +302,7 @@ export default function BookingRangeCalendar({
       return true;
     }
 
-    const isoDate = toIsoDateString(date);
+    const isoDate = getCalendarCellIso(date);
     const isSelectedDate = Boolean(
       isoDate === displayValue.checkIn ||
         isoDate === displayValue.checkOut ||
@@ -336,7 +336,7 @@ export default function BookingRangeCalendar({
 
     return false;
   };
-  const unavailableDays = (date: Date) => blockedDateSet.has(toIsoDateString(date));
+  const unavailableDays = (date: Date) => blockedDateSet.has(getCalendarCellIso(date));
 
   const checkInLabel = displayValue.checkIn
     ? formatIsoDate(displayValue.checkIn, DISPLAY_LOCALE[locale])
@@ -433,7 +433,10 @@ export default function BookingRangeCalendar({
           aria-busy={availability.status === 'loading'}
         >
           <div className="mb-3 flex items-center justify-between px-1 sm:mb-4">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-black/55">
+            <p
+              data-nosnippet={isKnown ? undefined : ''}
+              className="text-xs font-medium uppercase tracking-[0.18em] text-black/55"
+            >
               {hintLabel}
             </p>
             <div className="flex items-center gap-1.5">
@@ -463,7 +466,7 @@ export default function BookingRangeCalendar({
               locale={DAY_PICKER_LOCALES[locale]}
               dir={isRtl(locale) ? 'rtl' : 'ltr'}
               month={month}
-              onMonthChange={(nextMonth) => setMonth(startOfMonthUtc(nextMonth))}
+              onMonthChange={(nextMonth) => setMonth(startOfMonthUtc(createDateFromIso(getCalendarCellIso(nextMonth))))}
               onDayClick={handleDayClick}
               onSelect={keepDayPickerSelectionControlled}
               selected={selectedRange}

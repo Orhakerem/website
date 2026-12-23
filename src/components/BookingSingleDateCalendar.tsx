@@ -13,8 +13,8 @@ import {
   compareIsoDates,
   createDateFromIso,
   formatIsoDate,
+  getCalendarCellIso,
   getTodayIsoInTimeZone,
-  toIsoDateString,
 } from '@/lib/booking-dates';
 import { addMonthsUtc, startOfMonthUtc } from '@/lib/calendar-months';
 import { isAvailabilityKnown, type CalendarAvailability } from '@/lib/availability';
@@ -98,14 +98,14 @@ export default function BookingSingleDateCalendar({
       return;
     }
 
-    const selectedIso = toIsoDateString(date);
+    const selectedIso = getCalendarCellIso(date);
 
     if (compareIsoDates(selectedIso, todayIso) < 0 || blockedDateSet.has(selectedIso)) {
       return;
     }
 
     onChange(selectedIso);
-    setMonth(startOfMonthUtc(date));
+    setMonth(startOfMonthUtc(createDateFromIso(selectedIso)));
   };
 
   const clearDate = () => {
@@ -123,11 +123,11 @@ export default function BookingSingleDateCalendar({
 
   const hasSelection = Boolean(value);
   const disabledDays = (date: Date) => {
-    const isoDate = toIsoDateString(date);
+    const isoDate = getCalendarCellIso(date);
 
     return !isKnown || compareIsoDates(isoDate, todayIso) < 0 || blockedDateSet.has(isoDate);
   };
-  const unavailableDays = (date: Date) => blockedDateSet.has(toIsoDateString(date));
+  const unavailableDays = (date: Date) => blockedDateSet.has(getCalendarCellIso(date));
 
   return (
     <div
@@ -218,7 +218,7 @@ export default function BookingSingleDateCalendar({
             locale={DAY_PICKER_LOCALES[locale]}
             dir={isRtl(locale) ? 'rtl' : 'ltr'}
             month={month}
-            onMonthChange={(nextMonth) => setMonth(startOfMonthUtc(nextMonth))}
+            onMonthChange={(nextMonth) => setMonth(startOfMonthUtc(createDateFromIso(getCalendarCellIso(nextMonth))))}
             selected={selectedDate}
             onSelect={handleSelect}
             numberOfMonths={monthsToShow}

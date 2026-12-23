@@ -55,6 +55,15 @@ export function toIsoDateString(date: Date, timeZone = BUSINESS_TIME_ZONE) {
   return `${year}-${month}-${day}`;
 }
 
+/**
+ * A cell given by react-day-picker: its own fields are the day it shows. It is midnight in Israel,
+ * but midnight on the device when a script has replaced `Date`: converting that one to Israel time
+ * gives the day before in Asia.
+ */
+export function getCalendarCellIso(cell: Date) {
+  return formatUtcDate(new Date(Date.UTC(cell.getFullYear(), cell.getMonth(), cell.getDate())));
+}
+
 export function formatIsoDate(value: string, locale = 'en-US', timeZone = BUSINESS_TIME_ZONE) {
   return new Intl.DateTimeFormat(locale, {
     timeZone,
