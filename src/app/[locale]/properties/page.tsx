@@ -90,7 +90,7 @@ function PropertyCard({
             <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-1">
               <Bath className="w-3 h-3 text-black" />
             </div>
-            <div className="text-xs font-semibold text-black">{property.bathrooms}</div>
+            <div className="text-xs font-semibold text-black">{property.bathrooms}{property.separateWc && ' + WC'}</div>
           </div>
         </div>
       </div>

@@ -79,7 +79,8 @@ const enUi = {
     guests: (n: number) => `${n} guest${n === 1 ? '' : 's'}`,
     bedrooms: (n: number) => `${n} bedroom${n === 1 ? '' : 's'}`,
     beds: (n: number) => `${n} bed${n === 1 ? '' : 's'}`,
-    baths: (n: number) => `${n} bath${n === 1 ? '' : 's'}`,
+    baths: (n: number, separateWc: boolean) =>
+      `${n} bath${n === 1 ? '' : 's'}${separateWc ? ' + separate WC' : ''}`,
     typeIn: (type: string, location: string) => `${type} in ${location}`,
   },
   sections: {
@@ -392,7 +393,8 @@ const fr: PropertyDetailsMessages = {
       guests: (n: number) => `${n} voyageur${n === 1 ? '' : 's'}`,
       bedrooms: (n: number) => `${n} chambre${n === 1 ? '' : 's'}`,
       beds: (n: number) => `${n} lit${n === 1 ? '' : 's'}`,
-      baths: (n: number) => `${n} salle${n === 1 ? '' : 's'} de bain`,
+      baths: (n: number, separateWc: boolean) =>
+        `${n} salle${n === 1 ? '' : 's'} de bain${separateWc ? ' + WC séparé' : ''}`,
       typeIn: (type: string, location: string) => `${type} à ${location}`,
     },
     sections: {
@@ -693,7 +695,8 @@ const he: PropertyDetailsMessages = {
       guests: (n: number) => (n === 1 ? 'אורח אחד' : `${n} אורחים`),
       bedrooms: (n: number) => (n === 1 ? 'חדר שינה' : `${n} חדרי שינה`),
       beds: (n: number) => (n === 1 ? 'מיטה אחת' : `${n} מיטות`),
-      baths: (n: number) => (n === 1 ? 'חדר רחצה' : `${n} חדרי רחצה`),
+      baths: (n: number, separateWc: boolean) =>
+        `${n === 1 ? 'חדר רחצה' : `${n} חדרי רחצה`}${separateWc ? ' + שירותים נפרדים' : ''}`,
       typeIn: (type: string, location: string) => `${type} ב${location}`,
     },
     sections: {
