@@ -789,11 +789,11 @@
   .navbar-floating.is-on-light {
     --nav-ink: #171717;
     /* Keeps the dark ink readable when a photo scrolls behind it. */
-    --nav-ink-shadow: 0 0 6px rgba(232, 228, 220, 0.9), 0 0 2px rgba(232, 228, 220, 0.9);
+    --nav-ink-shadow: 0 0 2px #e8e4dc, 0 0 3px #e8e4dc, 0 0 6px #e8e4dc;
   }
 
   .navbar-floating.is-on-light .mobile-menu-button-floating svg {
-    filter: drop-shadow(0 0 2px rgba(232, 228, 220, 0.95));
+    filter: drop-shadow(0 0 1px #e8e4dc) drop-shadow(0 0 1px #e8e4dc) drop-shadow(0 0 4px #e8e4dc);
   }
 
   /* The forms' backdrop darkens the page behind the navbar. */
@@ -2046,6 +2046,10 @@
 /* Touch targets. The language links grow without moving anything around them. */
 .locale-switcher a {
   position: relative;
+}
+
+.nav-locale-floating a {
+  opacity: 0.85;
 }
 
 .locale-switcher a::after {
