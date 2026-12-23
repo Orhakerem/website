@@ -192,7 +192,10 @@ export default function Home({ params }: { params: { locale: string } }) {
                 icon: Phone,
                 label: t.contact.phoneLabel,
                 value: '+33 6 51 17 99 25 · +972 58 577 8891',
-                href: 'tel:+33651179925',
+                links: [
+                  { value: '+33 6 51 17 99 25', href: 'tel:+33651179925' },
+                  { value: '+972 58 577 8891', href: 'tel:+972585778891' },
+                ],
               },
               {
                 icon: Instagram,

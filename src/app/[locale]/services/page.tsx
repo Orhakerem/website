@@ -274,7 +274,7 @@ export default function ServicesPage() {
 
       {showForm && (
         <div
-          className="services-modal tap-reset fixed inset-0 z-50 bg-black/55 backdrop-blur-sm px-3 pt-24 pb-3 sm:p-6"
+          className="services-modal tap-reset fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/55 backdrop-blur-sm px-3 pt-24 pb-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="services-inquiry-title"
@@ -310,26 +310,26 @@ export default function ServicesPage() {
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-black/80 mb-2">
-                        Your Name
+                        {t.form.nameLabel}
                       </label>
                       <input
                         type="text"
                         id="name"
                         name="name"
-                        placeholder="Enter your name"
+                        placeholder={t.form.namePlaceholder}
                         required
                         className="h-11 w-full rounded-lg border border-primary/15 bg-white px-4 text-sm text-black placeholder-primary/40 outline-none transition-all duration-300 focus:border-primary/40 focus:ring-1 focus:ring-primary/20"
                       />
                     </div>
                     <div>
                       <label htmlFor="email" className="block text-sm font-medium text-black/80 mb-2">
-                        Email Address
+                        {t.form.emailLabel}
                       </label>
                       <input
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="your@email.com"
+                        placeholder={t.form.emailPlaceholder}
                         required
                         className="h-11 w-full rounded-lg border border-primary/15 bg-white px-4 text-sm text-black placeholder-primary/40 outline-none transition-all duration-300 focus:border-primary/40 focus:ring-1 focus:ring-primary/20"
                       />
@@ -338,12 +338,12 @@ export default function ServicesPage() {
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-black/80 mb-2">
-                      Service Request Details
+                      {t.form.detailsLabel}
                     </label>
                     <textarea
                       id="message"
                       name="message"
-                      placeholder="Please describe the concierge service you need..."
+                      placeholder={t.form.detailsPlaceholder}
                       rows={5}
                       required
                       className="w-full resize-none rounded-lg border border-primary/15 bg-white px-4 py-3 text-sm text-black placeholder-primary/40 outline-none transition-all duration-300 focus:border-primary/40 focus:ring-1 focus:ring-primary/20"
