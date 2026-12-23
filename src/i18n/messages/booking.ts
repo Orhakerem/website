@@ -9,6 +9,9 @@ const en = {
     nightsCount: (n: number) => `${n} night${n === 1 ? '' : 's'}`,
     availabilityError: 'Airbnb availability is temporarily unavailable. Refresh before submitting your stay.',
     availabilityStale: 'Availability may be a few minutes out of date. Refresh before submitting your stay.',
+    availabilityLoading: 'Checking availability…',
+    availabilityWait: 'Availability is still loading. Please wait a moment.',
+    availabilityRetry: 'Try again',
     blockedBoundaryNote: 'Airbnb-blocked nights stay unavailable. You can still check out on the first blocked day.',
     pickCheckIn: 'Pick your check-in date',
     pickCheckOut: 'Pick your check-out date',
@@ -55,6 +58,9 @@ const fr: BookingMessages = {
       'Les disponibilités Airbnb sont temporairement indisponibles. Actualisez avant d’envoyer votre demande.',
     availabilityStale:
       'Les disponibilités datent peut-être de quelques minutes. Actualisez avant d’envoyer votre demande.',
+    availabilityLoading: 'Vérification des disponibilités…',
+    availabilityWait: 'Les disponibilités sont en cours de chargement. Merci de patienter un instant.',
+    availabilityRetry: 'Réessayer',
     blockedBoundaryNote:
       'Les nuits bloquées sur Airbnb restent indisponibles. Vous pouvez toutefois partir le premier jour bloqué.',
     pickCheckIn: "Choisissez votre date d'arrivée",
@@ -100,6 +106,9 @@ const he: BookingMessages = {
     nightsCount: (n: number) => (n === 1 ? 'לילה אחד' : `${n} לילות`),
     availabilityError: 'זמינות Airbnb אינה זמינה כרגע. רעננו את העמוד לפני שליחת הבקשה.',
     availabilityStale: 'ייתכן שהזמינות מעודכנת בכמה דקות. רעננו את העמוד לפני שליחת הבקשה.',
+    availabilityLoading: 'בודקים זמינות…',
+    availabilityWait: 'הזמינות עדיין נטענת. אנא המתינו רגע.',
+    availabilityRetry: 'נסו שוב',
     blockedBoundaryNote:
       'לילות חסומים ב-Airbnb נשארים לא זמינים. עדיין אפשר לבצע צ׳ק-אאוט ביום החסום הראשון.',
     pickCheckIn: 'בחרו את תאריך הצ׳ק-אין',

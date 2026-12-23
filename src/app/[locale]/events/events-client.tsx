@@ -11,27 +11,23 @@ import BookingSingleDateCalendar from '@/components/BookingSingleDateCalendar';
 import EventVideos from '@/components/EventVideos';
 import LiquidGlassButton from '@/components/LiquidGlassButton';
 import LiquidGlassCTA from '@/components/LiquidGlassCTA';
+import { useAvailability } from '@/hooks/useAvailability';
+import { isAvailabilityKnown } from '@/lib/availability';
 import { beach45Url } from '@/lib/beach45';
 import { formatIsoDate } from '@/lib/booking-dates';
-import type { CalendarSyncStatus } from '@/lib/bookable-properties';
 import type { EventVideo } from '@/lib/event-videos';
 import { eventCleaningFee, getVenueRental } from '@/lib/event-pricing-data';
 import { trackMetaLead } from '@/lib/meta-events';
 import { trackGaLead } from '@/lib/ga-events';
 import { useLocale } from '@/i18n/useLocale';
+import { bookingMessages } from '@/i18n/messages/booking';
 import { eventsMessages } from '@/i18n/messages/events';
 
 interface EventsClientProps {
-  blockedDates: readonly string[];
-  availabilityStatus: CalendarSyncStatus;
   videos: readonly EventVideo[];
 }
 
-export default function EventsClient({
-  blockedDates,
-  availabilityStatus,
-  videos,
-}: EventsClientProps) {
+export default function EventsClient({ videos }: EventsClientProps) {
   const locale = useLocale();
   const t = eventsMessages[locale];
   const eventTypes = t.eventTypes;
@@ -42,6 +38,8 @@ export default function EventsClient({
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [eventDate, setEventDate] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  // Events take place in the penthouse.
+  const { availability, retry: retryAvailability } = useAvailability('penthouse-jacuzzi');
 
   const eventQuote = eventDate
     ? {
@@ -60,8 +58,25 @@ export default function EventsClient({
     }
   }, []);
 
+  // The chosen date may have been booked since the last check.
+  useEffect(() => {
+    if (eventDate && isAvailabilityKnown(availability) && availability.blockedDates.includes(eventDate)) {
+      setEventDate(null);
+    }
+  }, [availability, eventDate]);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (!isAvailabilityKnown(availability)) {
+      const booking = bookingMessages[locale];
+      toast.error(
+        availability.status === 'error'
+          ? booking.singleDate.availabilityError
+          : booking.calendar.availabilityWait,
+      );
+      return;
+    }
 
     if (!eventDate) {
       toast.error(t.form.missingDate);
@@ -211,8 +226,8 @@ export default function EventsClient({
             <div className="max-w-3xl mx-auto">
               <BookingSingleDateCalendar
                 value={eventDate}
-                blockedDates={blockedDates}
-                availabilityStatus={availabilityStatus}
+                availability={availability}
+                onRetryAvailability={retryAvailability}
                 desktopMonths={2}
                 onChange={(nextDate) => setEventDate(nextDate)}
               />
@@ -480,8 +495,8 @@ export default function EventsClient({
                       <div className="mt-3">
                         <BookingSingleDateCalendar
                           value={eventDate}
-                          blockedDates={blockedDates}
-                          availabilityStatus={availabilityStatus}
+                          availability={availability}
+                          onRetryAvailability={retryAvailability}
                           onChange={(nextDate) => {
                             setEventDate(nextDate);
                             if (nextDate) {

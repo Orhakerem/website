@@ -60,10 +60,10 @@ test('property metadata is localized and invalid property metadata is non-indexa
   assert.deepEqual(invalidMetadata.robots, { index: false, follow: false });
 });
 
-test('unknown properties invoke notFound before their availability lookup', () => {
+test('unknown properties invoke notFound before anything is rendered', () => {
   assert.match(propertyPageSource, /if \(!isBookablePropertyId\(params\.id\)\) \{\s*notFound\(\);\s*\}/);
   assert.ok(
-    propertyPageSource.indexOf('notFound();') < propertyPageSource.indexOf('getPropertyAvailability(params.id)'),
+    propertyPageSource.indexOf('notFound();') < propertyPageSource.indexOf('<PropertyDetailsClient'),
   );
 });
 

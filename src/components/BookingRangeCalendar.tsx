@@ -11,6 +11,7 @@ import { enUS as dayPickerEn, fr as dayPickerFr, he as dayPickerHe } from 'react
 
 import React, { useEffect, useMemo, useState } from 'react';
 
+import CalendarPlaceholder from '@/components/CalendarPlaceholder';
 import { useResponsiveCalendarLayout } from '@/hooks/useResponsiveCalendarLayout';
 import {
   addNights,
@@ -26,7 +27,7 @@ import {
   toIsoDateString,
 } from '@/lib/booking-dates';
 import { addMonthsUtc, isSameMonthUtc, startOfMonthUtc } from '@/lib/calendar-months';
-import type { CalendarSyncStatus } from '@/lib/bookable-properties';
+import { isAvailabilityKnown, type CalendarAvailability } from '@/lib/availability';
 import { isRtl, type Locale } from '@/i18n/config';
 import { useLocale } from '@/i18n/useLocale';
 import { bookingMessages, DISPLAY_LOCALE } from '@/i18n/messages/booking';
@@ -37,12 +38,35 @@ const DAY_PICKER_LOCALES: Record<Locale, typeof dayPickerEn> = {
   he: dayPickerHe,
 };
 
+const CLASS_NAMES = {
+  months: 'flex flex-col gap-6 md:flex-row md:gap-6',
+  month: 'w-full max-w-[20rem] mx-auto space-y-3',
+  month_caption: 'flex h-9 items-center justify-center',
+  caption_label: 'font-head text-base font-semibold text-black',
+  weekdays: 'grid grid-cols-7 gap-1',
+  weekday: 'text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-black/45',
+  week: 'grid grid-cols-7 gap-1',
+  day: 'booking-calendar-day',
+  day_button:
+    'booking-calendar-day-button tap-reset flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/10 sm:h-11 sm:w-11',
+  disabled: 'booking-calendar-disabled',
+  outside: 'booking-calendar-outside',
+  today: 'booking-calendar-today',
+  selected: 'booking-calendar-selected',
+  range_start: 'booking-calendar-range-start',
+  range_middle: 'booking-calendar-range-middle',
+  range_end: 'booking-calendar-range-end',
+};
+
+const NO_DATES: readonly string[] = [];
+
 interface BookingRangeCalendarProps {
   value: BookingDateRange;
   onChange: (range: BookingDateRange) => void;
   onClearDates?: () => void;
-  blockedDates?: readonly string[];
-  availabilityStatus?: CalendarSyncStatus;
+  /** Required: until the booked nights are known, every date is blocked. */
+  availability: CalendarAvailability;
+  onRetryAvailability?: () => void;
   /** Mobile only: keep the grid hidden until a date field is tapped. */
   collapseOnMobile?: boolean;
   /** Upper limit for narrow containers; two months are shown from 768px otherwise. */
@@ -55,23 +79,29 @@ export default function BookingRangeCalendar({
   value,
   onChange,
   onClearDates,
-  blockedDates = [],
-  availabilityStatus = 'ready',
+  availability,
+  onRetryAvailability,
   collapseOnMobile = false,
   maxMonths = 2,
 }: BookingRangeCalendarProps) {
   const locale = useLocale();
   const t = bookingMessages[locale].calendar;
-  const { rootRef, numberOfMonths } = useResponsiveCalendarLayout();
+  const { rootRef, isBrowser, numberOfMonths } = useResponsiveCalendarLayout();
+  const isKnown = isAvailabilityKnown(availability);
+  const blockedDates = isKnown ? availability.blockedDates : NO_DATES;
   const todayIso = getTodayIsoInTimeZone();
   const todayMonth = useMemo(
     () => startOfMonthUtc(createDateFromIso(todayIso)),
     [todayIso],
   );
   const blockedDateSet = useMemo(() => new Set(blockedDates), [blockedDates]);
+  // While the nights are unknown the chosen dates are kept as they are, and checked afterwards.
   const displayValue = useMemo(
-    () => sanitizeBookingDateRange(value.checkIn, value.checkOut, todayIso, false, blockedDates),
-    [blockedDates, todayIso, value.checkIn, value.checkOut],
+    () =>
+      isKnown
+        ? sanitizeBookingDateRange(value.checkIn, value.checkOut, todayIso, false, blockedDates)
+        : { checkIn: value.checkIn, checkOut: value.checkOut },
+    [blockedDates, isKnown, todayIso, value.checkIn, value.checkOut],
   );
   const [activeField, setActiveField] = useState<ActiveField>(() =>
     value.checkIn ? 'checkOut' : 'checkIn',
@@ -79,8 +109,8 @@ export default function BookingRangeCalendar({
   /*
     On mobile the grid is rendered but hidden until the visitor taps Check-in or
     Check-out: expanded by default it costs a full screen before the name, email
-    and phone fields are reachable. Initialising from `value` keeps server and
-    client markup identical, and desktop is unaffected (CSS-only collapse).
+    and phone fields are reachable. It also opens when dates arrive from the URL.
+    Desktop is unaffected (CSS-only collapse).
   */
   const [calendarRevealed, setCalendarRevealed] = useState<boolean>(() => Boolean(value.checkIn));
   const [month, setMonth] = useState<Date>(() =>
@@ -110,6 +140,14 @@ export default function BookingRangeCalendar({
       setActiveField('checkOut');
     }
   }, [displayValue.checkIn, displayValue.checkOut]);
+
+  // Dates carried over from the hero search arrive after the first render.
+  useEffect(() => {
+    if (displayValue.checkIn) {
+      setActiveField('checkOut');
+      setCalendarRevealed(true);
+    }
+  }, [displayValue.checkIn]);
 
   const selectedRange = useMemo(() => {
     if (!displayValue.checkIn) {
@@ -153,6 +191,10 @@ export default function BookingRangeCalendar({
   };
 
   const handleDayClick = (date: Date, modifiers: Modifiers) => {
+    if (!isKnown) {
+      return;
+    }
+
     const clickedIso = toIsoDateString(date);
     const clickedMonth = startOfMonthUtc(createDateFromIso(clickedIso));
     const isSelectedCheckIn = clickedIso === displayValue.checkIn;
@@ -256,6 +298,10 @@ export default function BookingRangeCalendar({
       blockedDateSet.has(maxCheckOutIso),
   );
   const disabledDays = (date: Date) => {
+    if (!isKnown) {
+      return true;
+    }
+
     const isoDate = toIsoDateString(date);
     const isSelectedDate = Boolean(
       isoDate === displayValue.checkIn ||
@@ -301,15 +347,33 @@ export default function BookingRangeCalendar({
   const stayLabel = hasSelection ? t.nightsCount(nights) : '—';
   const navHintLabel =
     activeField === 'checkOut' && displayValue.checkIn ? t.pickCheckOut : t.pickCheckIn;
+  const hintLabel = isKnown
+    ? navHintLabel
+    : availability.status === 'loading'
+      ? t.availabilityLoading
+      : null;
 
   return (
     <div ref={rootRef} className="w-full">
       <div className="overflow-hidden rounded-[14px] border border-primary/15 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-        {availabilityStatus === 'ready' ? null : (
-          <p className="border-b border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-900">
-            {availabilityStatus === 'error' ? t.availabilityError : t.availabilityStale}
-          </p>
-        )}
+        {availability.status === 'error' || availability.status === 'stale' ? (
+          <div
+            role="status"
+            data-nosnippet
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-900"
+          >
+            <p>{availability.status === 'error' ? t.availabilityError : t.availabilityStale}</p>
+            {availability.status === 'error' && onRetryAvailability ? (
+              <button
+                type="button"
+                onClick={onRetryAvailability}
+                className="tap-reset font-semibold underline underline-offset-4"
+              >
+                {t.availabilityRetry}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="grid grid-cols-2 divide-x rtl:divide-x-reverse divide-primary/10 border-b border-primary/10 sm:grid-cols-3">
           <button
@@ -362,12 +426,15 @@ export default function BookingRangeCalendar({
 
         <div
           className="booking-calendar-panel px-3 pt-4 pb-2 sm:px-6 sm:pt-6"
+          // data-revealed may already have been set by CalendarPlaceholder.
+          suppressHydrationWarning
           data-collapsible={collapseOnMobile ? 'true' : 'false'}
           data-revealed={calendarRevealed ? 'true' : 'false'}
+          aria-busy={availability.status === 'loading'}
         >
           <div className="mb-3 flex items-center justify-between px-1 sm:mb-4">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-black/55">
-              {navHintLabel}
+              {hintLabel}
             </p>
             <div className="flex items-center gap-1.5">
               <button
@@ -390,51 +457,40 @@ export default function BookingRangeCalendar({
             </div>
           </div>
 
-          <DayPicker
-            mode="range"
-            locale={DAY_PICKER_LOCALES[locale]}
-            dir={isRtl(locale) ? 'rtl' : 'ltr'}
-            month={month}
-            onMonthChange={(nextMonth) => setMonth(startOfMonthUtc(nextMonth))}
-            onDayClick={handleDayClick}
-            onSelect={keepDayPickerSelectionControlled}
-            selected={selectedRange}
-            numberOfMonths={Math.min(numberOfMonths, maxMonths)}
-            pagedNavigation
-            showOutsideDays
-            timeZone={BUSINESS_TIME_ZONE}
-            defaultMonth={todayMonth}
-            startMonth={todayMonth}
-            hideNavigation
-            disabled={disabledDays}
-            modifiers={{
-              unavailable: unavailableDays,
-            }}
-            modifiersClassNames={{
-              unavailable: 'booking-calendar-unavailable',
-            }}
-            className="booking-calendar-root w-full"
-            classNames={{
-              months: 'flex flex-col gap-6 md:flex-row md:gap-6',
-              month: 'w-full max-w-[20rem] mx-auto space-y-3',
-              month_caption: 'flex h-9 items-center justify-center',
-              caption_label: 'font-head text-base font-semibold text-black',
-              weekdays: 'grid grid-cols-7 gap-1',
-              weekday:
-                'text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-black/45',
-              week: 'grid grid-cols-7 gap-1',
-              day: 'booking-calendar-day',
-              day_button:
-                'booking-calendar-day-button tap-reset flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/10 sm:h-11 sm:w-11',
-              disabled: 'booking-calendar-disabled',
-              outside: 'booking-calendar-outside',
-              today: 'booking-calendar-today',
-              selected: 'booking-calendar-selected',
-              range_start: 'booking-calendar-range-start',
-              range_middle: 'booking-calendar-range-middle',
-              range_end: 'booking-calendar-range-end',
-            }}
-          />
+          {isBrowser ? (
+            <DayPicker
+              mode="range"
+              locale={DAY_PICKER_LOCALES[locale]}
+              dir={isRtl(locale) ? 'rtl' : 'ltr'}
+              month={month}
+              onMonthChange={(nextMonth) => setMonth(startOfMonthUtc(nextMonth))}
+              onDayClick={handleDayClick}
+              onSelect={keepDayPickerSelectionControlled}
+              selected={selectedRange}
+              numberOfMonths={Math.min(numberOfMonths, maxMonths)}
+              pagedNavigation
+              showOutsideDays
+              timeZone={BUSINESS_TIME_ZONE}
+              defaultMonth={todayMonth}
+              startMonth={todayMonth}
+              hideNavigation
+              disabled={disabledDays}
+              modifiers={{
+                unavailable: unavailableDays,
+              }}
+              modifiersClassNames={{
+                unavailable: 'booking-calendar-unavailable',
+              }}
+              className="booking-calendar-root w-full"
+              classNames={CLASS_NAMES}
+            />
+          ) : (
+            <CalendarPlaceholder
+              className="booking-calendar-root w-full"
+              classNames={CLASS_NAMES}
+              maxMonths={maxMonths}
+            />
+          )}
         </div>
 
         {hasSelection ? (

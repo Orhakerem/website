@@ -26,7 +26,7 @@ import {
   X,
 } from 'lucide-react';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -40,23 +40,27 @@ import AccommodationPriceSummary, {
 import BookingRangeCalendar from '@/components/BookingRangeCalendar';
 import LiquidGlassButton from '@/components/LiquidGlassButton';
 import RoomGallery from '@/components/RoomGallery';
+import SearchParamsReader from '@/components/SearchParamsReader';
 import StudioTour, { type StudioPanelId } from '@/components/studio-tour/StudioTour';
+import { useAvailability } from '@/hooks/useAvailability';
+import { isAvailabilityKnown } from '@/lib/availability';
 import {
   type BookingDateRange,
   formatIsoDate,
   getBookingDateRangeValidationMessage,
   getNightCount,
   getTodayIsoInTimeZone,
+  sanitizeBookingDateRange,
 } from '@/lib/booking-dates';
-import {
-  BOOKABLE_PROPERTIES,
-  getBookablePropertyListingId,
-  type CalendarSyncStatus,
-} from '@/lib/bookable-properties';
+import { BOOKABLE_PROPERTIES, getBookablePropertyListingId } from '@/lib/bookable-properties';
 import { localizePath } from '@/i18n/config';
 import { useLocale } from '@/i18n/useLocale';
 import { propertyDetailsMessages } from '@/i18n/messages/propertyDetails';
-import { DISPLAY_LOCALE, localizeBookingValidationMessage } from '@/i18n/messages/booking';
+import {
+  bookingMessages,
+  DISPLAY_LOCALE,
+  localizeBookingValidationMessage,
+} from '@/i18n/messages/booking';
 import { trackMetaLead } from '@/lib/meta-events';
 import { trackGaLead } from '@/lib/ga-events';
 
@@ -71,10 +75,6 @@ function formatShortStay(checkIn: string, checkOut: string, displayLocale: strin
 
 interface PropertyDetailsClientProps {
   propertyId: string;
-  blockedDates?: readonly string[];
-  availabilityStatus?: CalendarSyncStatus;
-  /** Dates carried over from the home date search (already validated server-side). */
-  initialDateRange?: BookingDateRange;
 }
 
 /**
@@ -305,18 +305,13 @@ function getFirstValidationError(errors: ReservationFormErrors) {
   );
 }
 
-export default function PropertyDetailsClient({
-  propertyId,
-  blockedDates = [],
-  availabilityStatus = 'ready',
-  initialDateRange,
-}: PropertyDetailsClientProps) {
+export default function PropertyDetailsClient({ propertyId }: PropertyDetailsClientProps) {
   const router = useRouter();
   const locale = useLocale();
   const t = propertyDetailsMessages[locale];
-  const [dateRange, setDateRange] = useState<BookingDateRange>(
-    () => initialDateRange ?? { checkIn: null, checkOut: null },
-  );
+  const [dateRange, setDateRange] = useState<BookingDateRange>({ checkIn: null, checkOut: null });
+  /** Dates of the URL, not checked yet. */
+  const [requestedDates, setRequestedDates] = useState<BookingDateRange | null>(null);
   const [priceQuoteResult, setPriceQuoteResult] = useState<PriceQuoteResult | null>(null);
   const [priceError, setPriceError] = useState<string | null>(null);
   const [isPriceLoading, setIsPriceLoading] = useState(false);
@@ -329,22 +324,18 @@ export default function PropertyDetailsClient({
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
   const [isBookingSheetOpen, setIsBookingSheetOpen] = useState(false);
   const [heroPhotoIndex, setHeroPhotoIndex] = useState(0);
-  // Studio only: visitors who already picked dates land on the price.
-  const [studioPanel, setStudioPanel] = useState<StudioPanelId | null>(() =>
-    initialDateRange?.checkIn ? 'dates' : null,
-  );
+  const [studioPanel, setStudioPanel] = useState<StudioPanelId | null>(null);
   const propertyKey = isPropertyId(propertyId) ? propertyId : null;
+  const { availability, retry: retryAvailability } = useAvailability(propertyKey);
   const property = propertyKey ? propertyMedia[propertyKey] : null;
   const text = propertyKey ? t.properties[propertyKey] : null;
   const selectedListingId = propertyKey ? getBookablePropertyListingId(propertyKey) : '';
   const selectedNights = getNightCount(dateRange);
   const todayIso = getTodayIsoInTimeZone();
-  const dateValidationMessage = getBookingDateRangeValidationMessage(
-    dateRange,
-    todayIso,
-    blockedDates,
-  );
-  const hasValidDateRange = dateValidationMessage === null;
+  const dateValidationMessage = isAvailabilityKnown(availability)
+    ? getBookingDateRangeValidationMessage(dateRange, todayIso, availability.blockedDates)
+    : null;
+  const hasValidDateRange = isAvailabilityKnown(availability) && dateValidationMessage === null;
   const priceRequestKey =
     selectedListingId && dateRange.checkIn && dateRange.checkOut && hasValidDateRange
       ? `${selectedListingId}|${dateRange.checkIn}|${dateRange.checkOut}`
@@ -366,6 +357,32 @@ export default function PropertyDetailsClient({
       {text ? text.title : t.ui.notFoundTitle}
     </h1>
   );
+
+  // Dates picked in the home hero search arrive as ?checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD.
+  const readRequestedDates = useCallback((params: URLSearchParams) => {
+    const checkIn = params.get('checkIn');
+    setRequestedDates(checkIn ? { checkIn, checkOut: params.get('checkOut') } : null);
+  }, []);
+
+  // Applied once the booked nights are known. Past, malformed or unavailable dates are dropped.
+  useEffect(() => {
+    if (!requestedDates || !isAvailabilityKnown(availability)) return;
+    const range = sanitizeBookingDateRange(
+      requestedDates.checkIn,
+      requestedDates.checkOut,
+      undefined,
+      false,
+      availability.blockedDates,
+    );
+    setRequestedDates(null);
+    if (!range.checkIn) return;
+    setDateRange(range);
+    // Studio only: visitors who already picked dates land on the price. Without the 3D tour the
+    // section is in the page, which must not scroll by itself.
+    if (document.querySelector('.studio-tour[data-mode="tour"]')) {
+      setStudioPanel((panel) => panel ?? 'dates');
+    }
+  }, [availability, requestedDates]);
 
   useEffect(() => {
     if (!priceRequestKey || !dateRange.checkIn || !dateRange.checkOut || !selectedListingId) {
@@ -530,8 +547,10 @@ export default function PropertyDetailsClient({
       nextErrors.form = t.ui.errors.selectProperty;
     }
 
-    if (availabilityStatus === 'error') {
+    if (availability.status === 'error') {
       nextErrors.dates = t.ui.errors.availabilityUnavailable;
+    } else if (availability.status === 'loading') {
+      nextErrors.dates = bookingMessages[locale].calendar.availabilityWait;
     } else if (dateValidationMessage) {
       nextErrors.dates = localizeBookingValidationMessage(locale, dateValidationMessage);
     }
@@ -1058,6 +1077,7 @@ export default function PropertyDetailsClient({
   if (isStudio) {
     return (
       <div className="property-detail-page">
+        <SearchParamsReader onRead={readRequestedDates} />
         <StudioTour
           title={text.title}
           subtitle={t.ui.facts.typeIn(text.propertyType, text.location)}
@@ -1101,8 +1121,8 @@ export default function PropertyDetailsClient({
                     value={dateRange}
                     onChange={handleDateRangeChange}
                     onClearDates={clearPriceEstimate}
-                    blockedDates={blockedDates}
-                    availabilityStatus={availabilityStatus}
+                    availability={availability}
+                    onRetryAvailability={retryAvailability}
                     maxMonths={studioPanel ? 1 : 2}
                   />
                 </div>
@@ -1188,6 +1208,7 @@ export default function PropertyDetailsClient({
 
   return (
     <div className="property-detail-page min-h-screen pt-0 lg:pt-24 pb-32 lg:pb-20" style={{ backgroundColor: '#e8e4dc' }}>
+      <SearchParamsReader onRead={readRequestedDates} />
       {/* Responsive: full-bleed photo with back button, carousel arrows + gallery counter */}
       <div
         data-nav-surface="dark"
@@ -1314,8 +1335,8 @@ export default function PropertyDetailsClient({
                 value={dateRange}
                 onChange={handleDateRangeChange}
                 onClearDates={clearPriceEstimate}
-                blockedDates={blockedDates}
-                availabilityStatus={availabilityStatus}
+                availability={availability}
+                onRetryAvailability={retryAvailability}
               />
             </div>
             {hasValidDateRange ? (

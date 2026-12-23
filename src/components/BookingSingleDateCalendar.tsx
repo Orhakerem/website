@@ -6,6 +6,7 @@ import { enUS as dayPickerEn, fr as dayPickerFr, he as dayPickerHe } from 'react
 
 import React, { useEffect, useMemo, useState } from 'react';
 
+import CalendarPlaceholder from '@/components/CalendarPlaceholder';
 import { useResponsiveCalendarLayout } from '@/hooks/useResponsiveCalendarLayout';
 import {
   BUSINESS_TIME_ZONE,
@@ -16,7 +17,7 @@ import {
   toIsoDateString,
 } from '@/lib/booking-dates';
 import { addMonthsUtc, startOfMonthUtc } from '@/lib/calendar-months';
-import type { CalendarSyncStatus } from '@/lib/bookable-properties';
+import { isAvailabilityKnown, type CalendarAvailability } from '@/lib/availability';
 import { isRtl, type Locale } from '@/i18n/config';
 import { useLocale } from '@/i18n/useLocale';
 import { bookingMessages, DISPLAY_LOCALE } from '@/i18n/messages/booking';
@@ -27,25 +28,47 @@ const DAY_PICKER_LOCALES: Record<Locale, typeof dayPickerEn> = {
   he: dayPickerHe,
 };
 
+const CLASS_NAMES = {
+  months: 'flex flex-col gap-6 md:flex-row md:justify-center md:gap-4',
+  month: 'w-full max-w-[22rem] mx-auto space-y-4',
+  month_caption: 'flex h-10 items-center justify-center',
+  caption_label: 'font-head text-lg font-semibold text-black',
+  weekdays: 'grid grid-cols-7 gap-1',
+  weekday: 'text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-black/45',
+  week: 'grid grid-cols-7 gap-1',
+  day: 'booking-calendar-day',
+  day_button:
+    'booking-calendar-day-button tap-reset flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-medium text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/10',
+  disabled: 'booking-calendar-disabled',
+  outside: 'booking-calendar-outside',
+  today: 'booking-calendar-today',
+  selected: 'booking-calendar-selected',
+};
+
+const NO_DATES: readonly string[] = [];
+
 interface BookingSingleDateCalendarProps {
   value: string | null;
   onChange: (date: string | null) => void;
-  blockedDates?: readonly string[];
-  availabilityStatus?: CalendarSyncStatus;
+  /** Required: until the booked nights are known, every date is blocked. */
+  availability: CalendarAvailability;
+  onRetryAvailability: () => void;
   desktopMonths?: 1 | 2;
 }
 
 export default function BookingSingleDateCalendar({
   value,
   onChange,
-  blockedDates = [],
-  availabilityStatus = 'ready',
+  availability,
+  onRetryAvailability,
   desktopMonths = 1,
 }: BookingSingleDateCalendarProps) {
   const locale = useLocale();
   const t = bookingMessages[locale];
-  const { rootRef, numberOfMonths } = useResponsiveCalendarLayout();
+  const { rootRef, isBrowser, numberOfMonths } = useResponsiveCalendarLayout();
   const monthsToShow = desktopMonths === 2 ? numberOfMonths : 1;
+  const isKnown = isAvailabilityKnown(availability);
+  const blockedDates = isKnown ? availability.blockedDates : NO_DATES;
   const todayIso = getTodayIsoInTimeZone();
   const todayMonth = useMemo(
     () => startOfMonthUtc(createDateFromIso(todayIso)),
@@ -66,6 +89,10 @@ export default function BookingSingleDateCalendar({
   const blockedDateSet = useMemo(() => new Set(blockedDates), [blockedDates]);
 
   const handleSelect = (date: Date | undefined) => {
+    if (!isKnown) {
+      return;
+    }
+
     if (!date) {
       onChange(null);
       return;
@@ -98,7 +125,7 @@ export default function BookingSingleDateCalendar({
   const disabledDays = (date: Date) => {
     const isoDate = toIsoDateString(date);
 
-    return compareIsoDates(isoDate, todayIso) < 0 || blockedDateSet.has(isoDate);
+    return !isKnown || compareIsoDates(isoDate, todayIso) < 0 || blockedDateSet.has(isoDate);
   };
   const unavailableDays = (date: Date) => blockedDateSet.has(toIsoDateString(date));
 
@@ -141,15 +168,26 @@ export default function BookingSingleDateCalendar({
         ) : null}
       </div>
 
-      {availabilityStatus === 'ready' ? null : (
-        <p className="text-sm text-amber-700">
-          {availabilityStatus === 'error'
-            ? t.singleDate.availabilityError
-            : t.singleDate.availabilityStale}
-        </p>
-      )}
+      {availability.status === 'error' || availability.status === 'stale' ? (
+        <div role="status" data-nosnippet className="text-sm text-amber-700">
+          <p>
+            {availability.status === 'error'
+              ? t.singleDate.availabilityError
+              : t.singleDate.availabilityStale}
+          </p>
+          {availability.status === 'error' ? (
+            <button
+              type="button"
+              onClick={onRetryAvailability}
+              className="tap-reset mt-2 font-semibold underline underline-offset-4"
+            >
+              {t.calendar.availabilityRetry}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
-      <div>
+      <div aria-busy={availability.status === 'loading'}>
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
@@ -159,6 +197,11 @@ export default function BookingSingleDateCalendar({
           >
             <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
           </button>
+          {availability.status === 'loading' ? (
+            <p data-nosnippet className="text-sm text-black/60">
+              {t.calendar.availabilityLoading}
+            </p>
+          ) : null}
           <button
             type="button"
             onClick={goToNextMonth}
@@ -169,7 +212,8 @@ export default function BookingSingleDateCalendar({
           </button>
         </div>
 
-        <DayPicker
+        {isBrowser ? (
+          <DayPicker
             mode="single"
             locale={DAY_PICKER_LOCALES[locale]}
             dir={isRtl(locale) ? 'rtl' : 'ltr'}
@@ -191,25 +235,16 @@ export default function BookingSingleDateCalendar({
               unavailable: 'booking-calendar-unavailable',
             }}
             className="booking-calendar-root mt-5 w-full"
-            classNames={{
-              months: 'flex flex-col gap-6 md:flex-row md:justify-center md:gap-4',
-              month: 'w-full max-w-[22rem] mx-auto space-y-4',
-              month_caption: 'flex h-10 items-center justify-center',
-              caption_label: 'font-head text-lg font-semibold text-black',
-              weekdays: 'grid grid-cols-7 gap-1',
-              weekday:
-                'text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-black/45',
-              week: 'grid grid-cols-7 gap-1',
-              day: 'booking-calendar-day',
-              day_button:
-                'booking-calendar-day-button tap-reset flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-medium text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/10',
-              disabled: 'booking-calendar-disabled',
-              outside: 'booking-calendar-outside',
-              today: 'booking-calendar-today',
-              selected: 'booking-calendar-selected',
-            }}
+            classNames={CLASS_NAMES}
           />
-        </div>
+        ) : (
+          <CalendarPlaceholder
+            className="booking-calendar-root mt-5 w-full"
+            classNames={CLASS_NAMES}
+            maxMonths={desktopMonths}
+          />
+        )}
+      </div>
     </div>
   );
 }

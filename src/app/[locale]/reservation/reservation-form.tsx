@@ -3,13 +3,14 @@
 import { Mail, MessageSquare, Phone } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import Link from 'next/link';
 
 import { sendEmail } from '@/actions/email';
 import { localizePath } from '@/i18n/config';
 import { useLocale } from '@/i18n/useLocale';
+import { bookingMessages } from '@/i18n/messages/booking';
 import { reservationMessages } from '@/i18n/messages/reservation';
 import { propertiesMessages } from '@/i18n/messages/properties';
 import AccommodationPriceSummary, {
@@ -18,6 +19,9 @@ import AccommodationPriceSummary, {
 } from '@/components/AccommodationPriceSummary';
 import BookingRangeCalendar from '@/components/BookingRangeCalendar';
 import LiquidGlassButton from '@/components/LiquidGlassButton';
+import SearchParamsReader from '@/components/SearchParamsReader';
+import { useAvailability } from '@/hooks/useAvailability';
+import { isAvailabilityKnown } from '@/lib/availability';
 import {
   type BookingDateRange,
   getBookingDateRangeValidationMessage,
@@ -28,8 +32,6 @@ import {
 import {
   BOOKABLE_PROPERTY_OPTIONS,
   type BookablePropertyId,
-  type PropertyAvailabilityStatusMap,
-  type PropertyBlockedDatesMap,
   getBookablePropertyListingId,
   getBookablePropertyIdFromLabel,
   getBookablePropertyTitle,
@@ -38,26 +40,8 @@ import { trackMetaLead } from '@/lib/meta-events';
 import { trackGaLead } from '@/lib/ga-events';
 
 interface ReservationFormProps {
-  initialSearchParams?: { [key: string]: string | string[] | undefined };
   embedded?: boolean;
   showIntro?: boolean;
-  availabilityByProperty?: PropertyBlockedDatesMap;
-  availabilityStatusByProperty?: PropertyAvailabilityStatusMap;
-}
-
-const EMPTY_SEARCH_PARAMS: { [key: string]: string | string[] | undefined } = {};
-const EMPTY_BLOCKED_DATES: string[] = [];
-const EMPTY_AVAILABILITY_BY_PROPERTY = {
-  'penthouse-jacuzzi': EMPTY_BLOCKED_DATES,
-  'cozy-studio': EMPTY_BLOCKED_DATES,
-} as PropertyBlockedDatesMap;
-const EMPTY_AVAILABILITY_STATUS_BY_PROPERTY = {
-  'penthouse-jacuzzi': 'ready',
-  'cozy-studio': 'ready',
-} as PropertyAvailabilityStatusMap;
-
-function getSingleSearchParam(value: string | string[] | undefined) {
-  return typeof value === 'string' ? value : value?.[0];
 }
 
 function areDateRangesEqual(left: BookingDateRange, right: BookingDateRange) {
@@ -81,87 +65,58 @@ function getPriceErrorMessage(value: unknown) {
 }
 
 export default function ReservationForm({
-  initialSearchParams = EMPTY_SEARCH_PARAMS,
   embedded = false,
   showIntro = true,
-  availabilityByProperty = EMPTY_AVAILABILITY_BY_PROPERTY,
-  availabilityStatusByProperty = EMPTY_AVAILABILITY_STATUS_BY_PROPERTY,
 }: ReservationFormProps) {
   const locale = useLocale();
   const t = reservationMessages[locale];
   const propertyLabels = propertiesMessages[locale].cards;
   const todayIso = getTodayIsoInTimeZone();
-  const initialProperty = getSingleSearchParam(initialSearchParams?.property);
-  const initialCheckIn = getSingleSearchParam(initialSearchParams?.checkIn);
-  const initialCheckOut = getSingleSearchParam(initialSearchParams?.checkOut);
-  const initialPropertyId = getBookablePropertyIdFromLabel(initialProperty) ?? '';
-  const initialBlockedDates =
-    initialPropertyId === ''
-      ? EMPTY_BLOCKED_DATES
-      : availabilityByProperty[initialPropertyId as BookablePropertyId] ?? EMPTY_BLOCKED_DATES;
-  const [propertyId, setPropertyId] = useState<BookablePropertyId | ''>(initialPropertyId);
-  const [dateRange, setDateRange] = useState<BookingDateRange>(() =>
-    sanitizeBookingDateRange(
-      initialCheckIn,
-      initialCheckOut,
-      todayIso,
-      true,
-      initialBlockedDates,
-    ),
-  );
+  const [propertyId, setPropertyId] = useState<BookablePropertyId | ''>('');
+  const [dateRange, setDateRange] = useState<BookingDateRange>({ checkIn: null, checkOut: null });
+  /** Dates of the URL, not checked yet. */
+  const [requestedDates, setRequestedDates] = useState<BookingDateRange | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [contactMethod, setContactMethod] = useState('email');
   const [priceQuote, setPriceQuote] = useState<PriceQuote | null>(null);
   const [priceError, setPriceError] = useState<string | null>(null);
   const [isPriceLoading, setIsPriceLoading] = useState(false);
-  const selectedBlockedDates =
-    propertyId === ''
-      ? EMPTY_BLOCKED_DATES
-      : availabilityByProperty[propertyId] ?? EMPTY_BLOCKED_DATES;
-  const selectedAvailabilityStatus =
-    propertyId === '' ? 'ready' : availabilityStatusByProperty[propertyId] ?? 'ready';
+  const { availability, retry: retryAvailability } = useAvailability(propertyId || null);
   const propertyTitle = propertyId === '' ? '' : getBookablePropertyTitle(propertyId);
   const selectedListingId =
     propertyId === '' ? '' : getBookablePropertyListingId(propertyId);
   const nights = getNightCount(dateRange);
-  const dateValidationMessage = getBookingDateRangeValidationMessage(
-    dateRange,
-    todayIso,
-    selectedBlockedDates,
-  );
-  const hasValidDateSelection = dateValidationMessage === null;
+  const dateValidationMessage = isAvailabilityKnown(availability)
+    ? getBookingDateRangeValidationMessage(dateRange, todayIso, availability.blockedDates)
+    : null;
+  const hasValidDateSelection = isAvailabilityKnown(availability) && dateValidationMessage === null;
   const activePriceQuote =
     priceQuote && priceQuote.listing_id === selectedListingId && priceQuote.nights === nights
       ? priceQuote
       : null;
 
-  useEffect(() => {
-    setDateRange(
-      sanitizeBookingDateRange(
-        initialCheckIn,
-        initialCheckOut,
-        todayIso,
-        true,
-        initialBlockedDates,
-      ),
-    );
-    setPropertyId(initialPropertyId);
-  }, [initialBlockedDates, initialCheckIn, initialCheckOut, initialPropertyId, todayIso]);
+  // ?property=…&checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD, all optional.
+  const readSearchParams = useCallback((params: URLSearchParams) => {
+    const requestedPropertyId = getBookablePropertyIdFromLabel(params.get('property'));
+    const checkIn = params.get('checkIn');
+    if (requestedPropertyId) setPropertyId(requestedPropertyId);
+    if (checkIn) setRequestedDates({ checkIn, checkOut: params.get('checkOut') });
+  }, []);
 
+  // Dates of the URL, then the chosen ones each time the nights change: checked only once known.
   useEffect(() => {
+    if (!isAvailabilityKnown(availability)) return;
+    const { blockedDates } = availability;
+
     setDateRange((currentRange) => {
-      const nextRange = sanitizeBookingDateRange(
-        currentRange.checkIn,
-        currentRange.checkOut,
-        todayIso,
-        true,
-        selectedBlockedDates,
-      );
+      const { checkIn, checkOut } = requestedDates ?? currentRange;
+      const nextRange = sanitizeBookingDateRange(checkIn, checkOut, todayIso, true, blockedDates);
 
       return areDateRangesEqual(currentRange, nextRange) ? currentRange : nextRange;
     });
-  }, [selectedBlockedDates, todayIso]);
+    setRequestedDates(null);
+  }, [availability, requestedDates, todayIso]);
 
   useEffect(() => {
     if (
@@ -252,8 +207,13 @@ export default function ReservationForm({
       return;
     }
 
-    if (selectedAvailabilityStatus === 'error') {
+    if (availability.status === 'error') {
       toast.error(t.errors.availabilityUnavailable);
+      return;
+    }
+
+    if (availability.status === 'loading') {
+      toast.error(bookingMessages[locale].calendar.availabilityWait);
       return;
     }
 
@@ -348,6 +308,7 @@ export default function ReservationForm({
       className={`bg-white rounded-3xl shadow-xl border border-primary/10 ${embedded ? 'p-6 md:p-8' : 'p-8 rounded-lg border-0 shadow-lg'}`}
       data-animate="scale"
     >
+      <SearchParamsReader onRead={readSearchParams} />
       {showIntro ? (
         <>
           {embedded ? (
@@ -396,8 +357,8 @@ export default function ReservationForm({
           value={dateRange}
           onChange={setDateRange}
           onClearDates={clearPriceEstimate}
-          blockedDates={selectedBlockedDates}
-          availabilityStatus={selectedAvailabilityStatus}
+          availability={availability}
+          onRetryAvailability={retryAvailability}
           collapseOnMobile
         />
 

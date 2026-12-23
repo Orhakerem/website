@@ -10,6 +10,7 @@ import BookingRangeCalendar from '@/components/BookingRangeCalendar';
 import LiquidGlassCTA from '@/components/LiquidGlassCTA';
 import { homeMessages, type HomeMessages } from '@/i18n/messages/home';
 import { useLocale } from '@/i18n/useLocale';
+import { NO_UNIT_AVAILABILITY } from '@/lib/availability';
 import type { BookingDateRange } from '@/lib/booking-dates';
 import type { StayResult, StaySearchResponse } from '@/lib/stay-search';
 
@@ -159,7 +160,12 @@ export default function HeroDateSearch({ label }: { label: string }) {
         </div>
 
         <div className="mt-5">
-          <BookingRangeCalendar value={range} onChange={setRange} />
+          {/* The search itself checks each apartment's nights. */}
+          <BookingRangeCalendar
+            value={range}
+            onChange={setRange}
+            availability={NO_UNIT_AVAILABILITY}
+          />
         </div>
 
         <div aria-live="polite" className="mt-6">
