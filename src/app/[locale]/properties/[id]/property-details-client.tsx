@@ -184,7 +184,8 @@ const propertyMedia = {
     maxGuests: 7,
     bedrooms: 3,
     beds: 3,
-    baths: 3,
+    baths: 2,
+    separateWc: true,
   },
   'cozy-studio': {
     cleaningFee: 200,
@@ -246,6 +247,7 @@ const propertyMedia = {
     bedrooms: 1,
     beds: 1,
     baths: 1,
+    separateWc: false,
   },
 };
 
@@ -905,7 +907,7 @@ export default function PropertyDetailsClient({
     t.ui.facts.guests(property.maxGuests),
     t.ui.facts.bedrooms(property.bedrooms),
     t.ui.facts.beds(property.beds),
-    t.ui.facts.baths(property.baths),
+    t.ui.facts.baths(property.baths, property.separateWc),
   ];
   const showPreviousHeroPhoto = () => {
     setHeroPhotoIndex((currentIndex) =>
@@ -1265,7 +1267,7 @@ export default function PropertyDetailsClient({
               </span>
               <span className="flex items-center gap-1.5">
                 <Bath className="h-4 w-4 shrink-0" />
-                {t.ui.facts.baths(property.baths)}
+                {t.ui.facts.baths(property.baths, property.separateWc)}
               </span>
             </div>
           </div>
