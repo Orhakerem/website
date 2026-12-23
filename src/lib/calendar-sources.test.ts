@@ -8,8 +8,11 @@ import {
   getCalendarSources,
   getCrmIcalUrl,
   mergeCalendarSources,
+  resolveFailedAvailability,
+  resolveMergedAvailability,
   type CalendarSource,
   type FetchLike,
+  type PropertyAvailability,
 } from './calendar-sources';
 
 const SECRET = 'SECRETTOKEN1234567890';
@@ -229,10 +232,9 @@ describe('mergeCalendarSources', () => {
       '2027-01-06',
     ]);
     assert.equal(result.status, 'stale');
-    assert.equal(result.missingChannel, true);
   });
 
-  it('CRM failing + channels working is stale without a missing channel', async () => {
+  it('CRM failing + channels working is stale', async () => {
     const result = await mergeCalendarSources({
       propertyId: 'cozy-studio',
       sources,
@@ -242,7 +244,6 @@ describe('mergeCalendarSources', () => {
     });
 
     assert.equal(result.status, 'stale');
-    assert.equal(result.missingChannel, false);
   });
 
   it('a unit with no channel feed keeps its previous behaviour (throws, even with a CRM feed)', async () => {
@@ -278,5 +279,52 @@ describe('describeCalendarSource', () => {
   it('shows kind and host only', () => {
     assert.equal(describeCalendarSource({ kind: 'crm', url: CRM_URL }), 'crm@crm.example.test');
     assert.equal(describeCalendarSource({ kind: 'ota', url: 'garbage' }), 'ota@invalid-url');
+  });
+});
+
+describe('availability kept between two reads', () => {
+  const NOW = '2026-12-23T10:00:00.000Z';
+  const EARLIER = '2026-12-23T09:30:00.000Z';
+  const known: PropertyAvailability = {
+    blockedDates: ['2026-12-28', '2027-01-05'],
+    fetchedAtIso: EARLIER,
+    status: 'ready',
+  };
+
+  it('a full read replaces the nights and dates them now', () => {
+    assert.deepEqual(
+      resolveMergedAvailability({ blockedDates: ['2027-02-01'], status: 'ready' }, known, NOW),
+      { blockedDates: ['2027-02-01'], fetchedAtIso: NOW, status: 'ready' },
+    );
+  });
+
+  it('a read missing any feed keeps the known nights and their date', () => {
+    assert.deepEqual(
+      resolveMergedAvailability({ blockedDates: ['2026-12-30'], status: 'stale' }, known, NOW),
+      {
+        blockedDates: ['2026-12-28', '2026-12-30', '2027-01-05'],
+        fetchedAtIso: EARLIER,
+        status: 'stale',
+      },
+    );
+  });
+
+  it('a first read missing a feed has no date', () => {
+    assert.equal(
+      resolveMergedAvailability({ blockedDates: [], status: 'stale' }, undefined, NOW).fetchedAtIso,
+      null,
+    );
+  });
+
+  it('total failure keeps known nights as stale', () => {
+    assert.deepEqual(resolveFailedAvailability(known, []), { ...known, status: 'stale' });
+  });
+
+  it('a second total failure stays an error instead of becoming a calendar without nights', () => {
+    const first = resolveFailedAvailability(undefined, ['2027-03-01']);
+    const second = resolveFailedAvailability(first, ['2027-03-01']);
+
+    assert.equal(first.status, 'error');
+    assert.deepEqual(second, first);
   });
 });

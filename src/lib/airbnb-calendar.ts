@@ -4,27 +4,23 @@ import {
   BOOKABLE_PROPERTIES,
   BOOKABLE_PROPERTY_IDS,
   type BookablePropertyId,
-  type CalendarSyncStatus,
   type PropertyAvailabilityStatusMap,
   type PropertyBlockedDatesMap,
 } from '@/lib/bookable-properties';
-import { compareIsoDates } from '@/lib/booking-dates';
 import {
   AllCalendarSourcesFailedError,
   describeErrorSafely,
   getCalendarSources,
   mergeCalendarSources,
+  resolveFailedAvailability,
+  resolveMergedAvailability,
+  type PropertyAvailability,
 } from '@/lib/calendar-sources';
 import { getBlockedDatesFromEvents, isInternalCalendarEvent } from '@/lib/calendar-rules';
 
-const CALENDAR_CACHE_TTL_MS = 30 * 60 * 1000;
+// With the 5 minutes of /api/availability in the CDN, booked nights are 30 minutes old at worst.
+const CALENDAR_CACHE_TTL_MS = 25 * 60 * 1000;
 const CALENDAR_ERROR_CACHE_TTL_MS = 60 * 1000;
-
-export interface PropertyAvailability {
-  blockedDates: string[];
-  fetchedAtIso: string | null;
-  status: CalendarSyncStatus;
-}
 
 interface CachedPropertyAvailability {
   data: PropertyAvailability;
@@ -57,25 +53,11 @@ async function refreshPropertyAvailability(propertyId: BookablePropertyId): Prom
     internalBlockedDates: getInternalBlockedDates(propertyId),
   });
 
-  // A result built without all its channel feeds must never replace cached data that had them:
-  // keep the cached nights too (a superset, so nothing is wrongly freed) until a full refresh.
-  const previous = availabilityCache.get(propertyId)?.data;
-
-  if (merged.missingChannel && previous && previous.status !== 'error') {
-    return {
-      blockedDates: Array.from(new Set([...previous.blockedDates, ...merged.blockedDates])).sort(
-        compareIsoDates,
-      ),
-      fetchedAtIso: previous.fetchedAtIso,
-      status: 'stale',
-    };
-  }
-
-  return {
-    blockedDates: merged.blockedDates,
-    fetchedAtIso: new Date().toISOString(),
-    status: merged.status,
-  };
+  return resolveMergedAvailability(
+    merged,
+    availabilityCache.get(propertyId)?.data,
+    new Date().toISOString(),
+  );
 }
 
 export async function getPropertyAvailability(
@@ -108,16 +90,12 @@ export async function getPropertyAvailability(
     .catch(async (error) => {
       console.warn(`iCal sync failed for ${propertyId}: ${describeErrorSafely(error)}`);
 
-      const degradedAvailability: PropertyAvailability = cachedAvailability
-        ? { ...cachedAvailability.data, status: 'stale' }
-        : {
-            blockedDates:
-              error instanceof AllCalendarSourcesFailedError
-                ? error.internalBlockedDates
-                : await getInternalBlockedDates(propertyId),
-            fetchedAtIso: null,
-            status: 'error',
-          };
+      const degradedAvailability = resolveFailedAvailability(
+        cachedAvailability?.data,
+        error instanceof AllCalendarSourcesFailedError
+          ? error.internalBlockedDates
+          : await getInternalBlockedDates(propertyId),
+      );
 
       // Cache the degraded result briefly so a failing feed cannot make every request pay the
       // full fetch timeout again.

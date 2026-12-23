@@ -1,4 +1,4 @@
-import type { BookablePropertyId } from '@/lib/bookable-properties';
+import type { BookablePropertyId, CalendarSyncStatus } from '@/lib/bookable-properties';
 import { compareIsoDates } from '@/lib/booking-dates';
 import { parseBlockedDatesFromCalendar } from '@/lib/calendar-ical';
 
@@ -132,7 +132,6 @@ export async function mergeCalendarSources(options: {
 
   const mergedBlockedDates = new Set<string>();
   let hasFailure = false;
-  let channelFailed = false;
 
   for (const [index, result] of results.entries()) {
     if (result.status === 'fulfilled') {
@@ -141,9 +140,6 @@ export async function mergeCalendarSources(options: {
       }
     } else {
       hasFailure = true;
-      if (sources[index].kind === 'ota') {
-        channelFailed = true;
-      }
       warn(
         `iCal sync failed for ${propertyId} (${describeCalendarSource(sources[index])}): ${describeErrorSafely(result.reason)}`,
       );
@@ -165,8 +161,45 @@ export async function mergeCalendarSources(options: {
 
   return {
     blockedDates: Array.from(mergedBlockedDates).sort(compareIsoDates),
-    /** True when at least one channel feed (not the CRM) is missing from this result. */
-    missingChannel: channelFailed,
     status: hasFailure ? ('stale' as const) : ('ready' as const),
   };
+}
+
+export interface PropertyAvailability {
+  blockedDates: string[];
+  /** When these nights last had every feed; null when one of them was never read. */
+  fetchedAtIso: string | null;
+  status: CalendarSyncStatus;
+}
+
+/**
+ * A result built without all its feeds must never replace known nights: keep them too (a superset,
+ * so nothing is wrongly freed), with their own date, until a full refresh.
+ */
+export function resolveMergedAvailability(
+  merged: { blockedDates: string[]; status: 'ready' | 'stale' },
+  previous: PropertyAvailability | undefined,
+  nowIso: string,
+): PropertyAvailability {
+  if (merged.status === 'ready') {
+    return { ...merged, fetchedAtIso: nowIso };
+  }
+
+  return {
+    blockedDates: Array.from(
+      new Set([...(previous?.blockedDates ?? []), ...merged.blockedDates]),
+    ).sort(compareIsoDates),
+    fetchedAtIso: previous?.fetchedAtIso ?? null,
+    status: 'stale',
+  };
+}
+
+/** Every channel feed failed. An earlier `error` holds no nights: it must stay one. */
+export function resolveFailedAvailability(
+  previous: PropertyAvailability | undefined,
+  internalBlockedDates: string[],
+): PropertyAvailability {
+  return previous && previous.status !== 'error'
+    ? { ...previous, status: 'stale' }
+    : { blockedDates: internalBlockedDates, fetchedAtIso: null, status: 'error' };
 }
