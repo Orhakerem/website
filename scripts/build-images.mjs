@@ -22,8 +22,14 @@ const PUBLIC = path.join(ROOT, 'public');
 const OUTPUT = path.join(PUBLIC, '_img');
 const CACHE = path.join(ROOT, '.next', 'cache', 'img-variants');
 /** Bump when the processing below changes. */
-const PIPELINE = 1;
+const PIPELINE = 2;
 const FORMATS = ['webp', 'avif'];
+/*
+ * Calibrated on what Vercel's optimizer served in production, about half the weight
+ * of Next's own settings (quality - 15). Effort 3 keeps a cold build short.
+ */
+const AVIF_QUALITY_OFFSET = 35;
+const AVIF_EFFORT = 3;
 
 /** Pictures named in the sources but never given to next/image. */
 const NOT_NEXT_IMAGE = [
@@ -115,13 +121,17 @@ async function build() {
       const file = path.join(CACHE, `${key}.${format}`);
       encoded.set(key, (async () => {
         if (await exists(file)) return file;
-        // Same steps as Next's own optimizer: EXIF rotation, never upscaled,
+        // Same steps as Next's optimizer: EXIF rotation, never upscaled,
         // colours converted to sRGB, metadata dropped.
         const resized = sharp(source, { sequentialRead: true })
           .rotate()
           .resize(width, undefined, { withoutEnlargement: true });
         const data = await (format === 'avif'
-          ? resized.avif({ quality: Math.max(quality - 15, 0), chromaSubsampling: '4:2:0' })
+          ? resized.avif({
+              quality: Math.max(quality - AVIF_QUALITY_OFFSET, 0),
+              effort: AVIF_EFFORT,
+              chromaSubsampling: '4:2:0',
+            })
           : resized.webp({ quality })
         ).toBuffer();
         await writeFile(`${file}.tmp`, data);

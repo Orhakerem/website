@@ -5,7 +5,8 @@ Les photos affichées avec `next/image` sont redimensionnées à l'avance. Verce
 - `pnpm build` et `pnpm dev` lancent `scripts/build-images.mjs`, qui écrit les copies WebP et AVIF dans `public/_img/` (non versionné, cache dans `.next/cache/img-variants`).
 - Adresse d'une copie : `/_img/<chemin avec extension>-<largeur>.webp`.
 - Les pages ne citent que le `.webp`. Si le navigateur accepte l'AVIF (en-tête `Accept`), une réécriture de `next.config.mjs` sert le fichier `.avif` du même nom, avec `Vary: Accept`. Ni middleware ni fonction.
-- Premier build sans cache : plusieurs minutes (encodage AVIF). Ensuite, moins d'une seconde.
+- L'AVIF est réglé sur le poids de ce que servait l'optimiseur de Vercel (qualité - 35, effort 3 : `scripts/build-images.mjs`). Changer ces réglages : augmenter aussi `PIPELINE`.
+- Premier build sans cache : quelques minutes (encodage AVIF). Ensuite, moins d'une seconde.
 - Réglages (largeurs, qualités) : `src/lib/image-config.json`.
 
 ## Ajouter une photo
