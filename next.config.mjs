@@ -112,14 +112,14 @@ const nextConfig = {
           has: [{ type: 'header', key: 'accept', value: '.*image/avif.*' }],
           destination: '/_img/:path.avif',
         },
-      ],
-      afterFiles: [
+        // Not with the others: on Vercel an in-app navigation asks for `/index.rsc` once past the
+        // files, and a rule placed there answers it with HTML (full page load of the home).
         { source: '/', destination: '/en' },
-        ...englishRoutes.map(route => ({
-          source: route,
-          destination: `/en${route}`,
-        })),
       ],
+      afterFiles: englishRoutes.map(route => ({
+        source: route,
+        destination: `/en${route}`,
+      })),
     };
   },
 
