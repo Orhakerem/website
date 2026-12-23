@@ -22,13 +22,13 @@ const PUBLIC = path.join(ROOT, 'public');
 const OUTPUT = path.join(PUBLIC, '_img');
 const CACHE = path.join(ROOT, '.next', 'cache', 'img-variants');
 /** Bump when the processing below changes. */
-const PIPELINE = 2;
+const PIPELINE = 3;
 const FORMATS = ['webp', 'avif'];
 /*
  * Calibrated on what Vercel's optimizer served in production, about half the weight
  * of Next's own settings (quality - 15). Effort 3 keeps a cold build short.
  */
-const AVIF_QUALITY_OFFSET = 35;
+const AVIF_QUALITY_OFFSET = 33;
 const AVIF_EFFORT = 3;
 
 /** Pictures named in the sources but never given to next/image. */
