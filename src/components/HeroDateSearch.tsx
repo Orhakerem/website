@@ -223,6 +223,23 @@ export default function HeroDateSearch({ label }: { label: string }) {
   );
 }
 
+/** A 45Beach photo may not have its resized copies yet: show the original then. */
+function ResultPhoto({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <Image
+      src={src}
+      alt=""
+      fill
+      sizes="96px"
+      className="object-cover"
+      unoptimized={failed}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 function ResultRow({
   result,
   nights,
@@ -242,7 +259,7 @@ function ResultRow({
     <li className="flex flex-col gap-4 rounded-2xl bg-white p-3 ring-1 ring-primary/10 sm:flex-row sm:items-center sm:p-4">
       <div className="flex min-w-0 flex-1 items-center gap-4">
         <div className="relative h-[72px] w-24 shrink-0 overflow-hidden rounded-lg bg-cream">
-          <Image src={result.image} alt="" fill sizes="96px" className="object-cover" />
+          <ResultPhoto src={result.image} />
         </div>
         <div className="min-w-0">
           {result.brand === '45beach' && (

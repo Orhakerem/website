@@ -16,6 +16,9 @@
 # production
 /build
 
+# resized pictures (scripts/build-images.mjs)
+/public/_img/
+
 # misc
 .DS_Store
 *.pem

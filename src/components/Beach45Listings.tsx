@@ -26,7 +26,7 @@ function ListingCover({ listing, name }: { listing: Beach45Listing; name: string
 
   return (
     <div className="absolute inset-0 flex items-center justify-center bg-cream">
-      <Image src="/45beach/45beach-mark.svg" alt="" width={64} height={64} className="opacity-60" />
+      <Image src="/45beach/45beach-mark.svg" alt="" width={64} height={64} unoptimized className="opacity-60" />
     </div>
   );
 }

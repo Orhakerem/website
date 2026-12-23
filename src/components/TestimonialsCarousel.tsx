@@ -166,6 +166,7 @@ export default function TestimonialsCarousel() {
                     alt={t.reviewsAlt(platform.name)}
                     width={140}
                     height={42}
+                    unoptimized
                     className="h-7 md:h-9 w-auto"
                   />
                 </a>

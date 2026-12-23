@@ -1,4 +1,9 @@
+import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
+
+const imageConfig = JSON.parse(
+  readFileSync(new URL('./src/lib/image-config.json', import.meta.url), 'utf8'),
+);
 
 // Empty stand-in used to strip Next.js's unconditional client polyfill bundle.
 const emptyModulePath = fileURLToPath(
@@ -10,25 +15,13 @@ const nextConfig = {
   // Enable strict mode for better development experience
   reactStrictMode: true,
   
-  // Configure images to allow external sources
+  // Images are resized ahead of time (scripts/build-images.mjs): with a custom
+  // loader the host transforms nothing and /_next/image answers 404.
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-      {
-        protocol: 'http',
-        hostname: '**',
-      },
-    ],
-    // Optimize image loading
-    formats: ['image/webp', 'image/avif'],
-    // Optimized images stay cached 31 days (60 s by default), to spare the host's monthly
-    // transformation allowance. A replaced photo needs a new file name to show at once.
-    minimumCacheTTL: 2678400,
-    // Enable image optimization for Vercel
-    unoptimized: false,
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
+    deviceSizes: imageConfig.deviceSizes,
+    imageSizes: imageConfig.imageSizes,
   },
 
   // Configure experimental features for better performance
@@ -122,6 +115,11 @@ const nextConfig = {
   // Configure headers for better performance
   async headers() {
     return [
+      {
+        // 31 days, as the optimizer did. A replaced photo needs a new file name.
+        source: '/_img/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2678400' }],
+      },
       {
         source: '/(.*)',
         headers: [
