@@ -36,7 +36,11 @@ export type ReservationRequestStoredRow = ReservationInsertRow & {
 };
 
 export class ReservationAvailabilityError extends Error {
-  constructor(message: string) {
+  constructor(
+    message: string,
+    /** The nights could not be checked, as opposed to « booked ». */
+    readonly isUnknown = false,
+  ) {
     super(message);
     this.name = 'ReservationAvailabilityError';
   }
@@ -58,6 +62,13 @@ function createInsertError(message: string) {
   return new Error(`Failed to save reservation request: ${message}`);
 }
 
+function createUnknownAvailabilityError() {
+  return new ReservationAvailabilityError(
+    'Availability cannot be confirmed right now. Please try again in a moment.',
+    true,
+  );
+}
+
 async function assertReservationCalendarAvailability(input: PendingReservationRequestInput) {
   const propertyId = getBookablePropertyIdFromListingId(input.listingId);
 
@@ -67,16 +78,13 @@ async function assertReservationCalendarAvailability(input: PendingReservationRe
 
   // OTA availability comes from the live iCal feed, never from `calendar_events`: those rows are
   // only ever a snapshot, so a stale one would reject dates the channel has since freed.
-  const { getPropertyAvailability } = await import('./airbnb-calendar');
-  const availability = await getPropertyAvailability(propertyId);
+  const { getBlockedDatesAtSubmit } = await import('./airbnb-calendar');
+  const blockedDates = await getBlockedDatesAtSubmit(propertyId);
 
-  if (availability.status === 'error') {
-    throw new ReservationAvailabilityError(
-      'Availability cannot be confirmed right now. Please try again in a moment.',
-    );
+  if (!blockedDates) {
+    throw createUnknownAvailabilityError();
   }
 
-  const blockedDates = new Set(availability.blockedDates);
   const bookedNight = getStayNights(input.checkIn, input.checkOut).find((night) =>
     blockedDates.has(night),
   );
@@ -87,6 +95,11 @@ async function assertReservationCalendarAvailability(input: PendingReservationRe
 
   const { fetchAdminCalendarSnapshot, validateAdminCalendarStay } = await import('./admin-calendar');
   const snapshot = await fetchAdminCalendarSnapshot();
+
+  if (snapshot.isReadFailure) {
+    throw createUnknownAvailabilityError();
+  }
+
   const validation = validateAdminCalendarStay(
     { ...snapshot, events: snapshot.events.filter(isInternalCalendarEvent) },
     {

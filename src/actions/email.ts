@@ -3,7 +3,8 @@
 import { ZodError } from 'zod';
 
 import { reservationSchema, eventSchema } from '@/validation';
-import { getPropertyAvailability } from '@/lib/airbnb-calendar';
+import { getBlockedDatesAtSubmit, getUnitAvailability } from '@/lib/airbnb-calendar';
+import { AVAILABILITY_UNKNOWN_CODE } from '@/lib/availability';
 import {
   compareIsoDates,
   getBookingDateRangeValidationMessage,
@@ -64,29 +65,45 @@ function isReservationInsertError(error: unknown) {
   return error instanceof Error && error.message.startsWith('Failed to save reservation request:');
 }
 
-async function getEventDateValidationMessage(checkIn: string) {
+interface SendEmailResult {
+  success: boolean;
+  message?: string;
+  error?: string | null;
+  code?: typeof AVAILABILITY_UNKNOWN_CODE;
+}
+
+const AVAILABILITY_UNKNOWN: SendEmailResult = {
+  success: false,
+  code: AVAILABILITY_UNKNOWN_CODE,
+  error: 'Airbnb availability is temporarily unavailable. Please try again in a moment.',
+};
+
+async function getEventDateError(checkIn: string): Promise<SendEmailResult | null> {
   if (!isIsoDateString(checkIn)) {
-    return 'Please choose a valid event date.';
+    return { success: false, error: 'Please choose a valid event date.' };
   }
 
   if (compareIsoDates(checkIn, getTodayIsoInTimeZone()) < 0) {
-    return 'Please choose a current or future event date.';
+    return { success: false, error: 'Please choose a current or future event date.' };
   }
 
-  const availability = await getPropertyAvailability('penthouse-jacuzzi');
+  const blockedDates = await getBlockedDatesAtSubmit('penthouse-jacuzzi');
 
-  if (availability.status === 'error') {
-    return 'Airbnb availability is temporarily unavailable. Please try again in a moment.';
+  if (!blockedDates) {
+    return AVAILABILITY_UNKNOWN;
   }
 
-  if (availability.blockedDates.includes(checkIn)) {
-    return 'That event date is unavailable on Airbnb. Please choose another date.';
+  if (blockedDates.has(checkIn)) {
+    return {
+      success: false,
+      error: 'That event date is unavailable on Airbnb. Please choose another date.',
+    };
   }
 
   return null;
 }
 
-export async function sendEmail(formData: FormData) {
+export async function sendEmail(formData: FormData): Promise<SendEmailResult> {
   try {
     // Extract and sanitize common form fields
     const property = formData.get('property')?.toString().trim() || '';
@@ -117,13 +134,10 @@ export async function sendEmail(formData: FormData) {
 
       validatedData = eventSchema.parse(eventData);
 
-      const eventDateValidationMessage = await getEventDateValidationMessage(validatedData.checkIn);
+      const eventDateError = await getEventDateError(validatedData.checkIn);
 
-      if (eventDateValidationMessage) {
-        return {
-          success: false,
-          error: eventDateValidationMessage,
-        };
+      if (eventDateError) {
+        return eventDateError;
       }
 
       const { config, error: configError } = getEmailConfig();
@@ -279,13 +293,10 @@ export async function sendEmail(formData: FormData) {
         };
       }
 
-      const availability = await getPropertyAvailability(propertyId);
+      const availability = await getUnitAvailability(propertyId);
 
       if (availability.status === 'error') {
-        return {
-          success: false,
-          error: 'Airbnb availability is temporarily unavailable. Please try again in a moment.',
-        };
+        return AVAILABILITY_UNKNOWN;
       }
 
       const dateValidationMessage = getBookingDateRangeValidationMessage(
@@ -337,6 +348,10 @@ export async function sendEmail(formData: FormData) {
         });
       } catch (error) {
         console.error('Reservation persistence failed:', error);
+
+        if (error instanceof ReservationAvailabilityError && error.isUnknown) {
+          return AVAILABILITY_UNKNOWN;
+        }
 
         return {
           success: false,

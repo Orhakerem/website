@@ -22,10 +22,11 @@ import {
   type AdminPropertyStatusInput,
   type PropertyOperationalStatus,
 } from './admin-calendar-status';
-import { addNights, compareIsoDates } from './booking-dates';
+import { addNights, compareIsoDates, getTodayIsoInTimeZone } from './booking-dates';
 import {
   detectCalendarConflicts,
   getBlockedDatesFromEvents,
+  INTERNAL_CALENDAR_SOURCES,
   validateCalendarStay,
   type CalendarConflict,
   type CalendarEvent,
@@ -37,6 +38,7 @@ import {
   type CalendarValidationResult,
   type CalendarValidationSeverity,
 } from './calendar-rules';
+import { readWithRetry } from './read-with-retry';
 import { getSupabaseAdminClient, MissingSupabaseAdminEnvError } from './supabase-admin';
 
 export type CalendarSourceStatus = CalendarSyncStatus;
@@ -66,6 +68,8 @@ export interface AdminCalendarSnapshot {
   lastSyncAt: string | null;
   healthIssues: string[];
   unavailableReason?: string;
+  /** The tables exist but could not be read: events and rules may be missing here. */
+  isReadFailure?: boolean;
 }
 
 export interface AdminCalendarValidationInput {
@@ -360,6 +364,77 @@ function buildSnapshot(
   };
 }
 
+/** Postgres and PostgREST codes for « this table does not exist ». */
+const MISSING_TABLE_CODES = new Set(['42P01', 'PGRST205']);
+
+class CalendarTableError extends Error {
+  constructor(
+    message: string,
+    readonly code: string | undefined,
+  ) {
+    super(message);
+    this.name = 'CalendarTableError';
+  }
+}
+
+function toReadError(error: { message: string; code?: string } | null) {
+  return new CalendarTableError(error?.message || 'Calendar tables unavailable', error?.code);
+}
+
+/** Old back office not set up here: it holds no block, unlike one that fails to answer. */
+function isMissingSetup(error: unknown) {
+  return (
+    error instanceof MissingSupabaseAdminEnvError ||
+    (error instanceof CalendarTableError && MISSING_TABLE_CODES.has(error.code ?? ''))
+  );
+}
+
+let hasLoggedMissingSetup = false;
+
+/**
+ * Nights closed by the owner in the old back office, read live. Throws when they cannot be read:
+ * « no answer » must never look like « no block ».
+ */
+export async function fetchOwnerBlockedDates(propertyId: BookablePropertyId): Promise<string[]> {
+  try {
+    const client = await getAdminClient();
+    const rows = await readWithRetry(async (signal) => {
+      const { data, error } = await client
+        .from('calendar_events')
+        .select('id, property_id, source, event_type, status, check_in, check_out, title, notes')
+        .eq('property_id', propertyId)
+        .in('source', [...INTERNAL_CALENDAR_SOURCES])
+        .neq('status', 'cancelled')
+        .gt('check_out', getTodayIsoInTimeZone())
+        .abortSignal(signal);
+
+      if (error) {
+        throw toReadError(error);
+      }
+
+      return data;
+    });
+
+    return getBlockedDatesFromEvents(
+      rows
+        .map((row) => mapEvent(row as CalendarEventRow))
+        .filter((event): event is CalendarEvent => Boolean(event)),
+      [propertyId],
+    );
+  } catch (error) {
+    if (!isMissingSetup(error)) {
+      throw error;
+    }
+
+    if (!hasLoggedMissingSetup) {
+      hasLoggedMissingSetup = true;
+      console.warn('Owner blocks skipped: Supabase admin key or calendar_events table missing.');
+    }
+
+    return [];
+  }
+}
+
 async function fetchRows(client: SupabaseClient) {
   const [sourcesResult, eventsResult, rulesResult, propertyStatusesResult] = await Promise.all([
     client
@@ -383,12 +458,7 @@ async function fetchRows(client: SupabaseClient) {
   ]);
 
   if (sourcesResult.error || eventsResult.error || rulesResult.error) {
-    throw new Error(
-      sourcesResult.error?.message ??
-        eventsResult.error?.message ??
-        rulesResult.error?.message ??
-        'Calendar tables unavailable',
-    );
+    throw toReadError(sourcesResult.error ?? eventsResult.error ?? rulesResult.error);
   }
 
   return {
@@ -434,7 +504,10 @@ export async function fetchAdminCalendarSnapshot(
           ? error.message
           : 'Calendar admin tables unavailable';
 
-    return buildSnapshot(getDefaultSources(), [], [], getDefaultPropertyStatuses(), message);
+    return {
+      ...buildSnapshot(getDefaultSources(), [], [], getDefaultPropertyStatuses(), message),
+      isReadFailure: !isMissingSetup(error),
+    };
   }
 }
 

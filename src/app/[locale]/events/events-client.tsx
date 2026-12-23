@@ -12,7 +12,7 @@ import EventVideos from '@/components/EventVideos';
 import LiquidGlassButton from '@/components/LiquidGlassButton';
 import LiquidGlassCTA from '@/components/LiquidGlassCTA';
 import { useAvailability } from '@/hooks/useAvailability';
-import { isAvailabilityKnown } from '@/lib/availability';
+import { AVAILABILITY_UNKNOWN_CODE, isAvailabilityKnown } from '@/lib/availability';
 import { beach45Url } from '@/lib/beach45';
 import { formatIsoDate } from '@/lib/booking-dates';
 import type { EventVideo } from '@/lib/event-videos';
@@ -106,7 +106,11 @@ export default function EventsClient({ videos }: EventsClientProps) {
         setShowForm(false);
         setIsDatePickerOpen(false);
       } else {
-        toast.error(result.error || t.form.errorGeneric);
+        toast.error(
+          result.code === AVAILABILITY_UNKNOWN_CODE
+            ? bookingMessages[locale].singleDate.availabilityError
+            : result.error || t.form.errorGeneric,
+        );
       }
     } catch (error) {
       console.error('Submission error:', error);

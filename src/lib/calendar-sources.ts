@@ -1,6 +1,7 @@
 import type { BookablePropertyId, CalendarSyncStatus } from '@/lib/bookable-properties';
 import { compareIsoDates } from '@/lib/booking-dates';
 import { parseBlockedDatesFromCalendar } from '@/lib/calendar-ical';
+import { readWithRetry } from '@/lib/read-with-retry';
 
 /**
  * Pure (no `server-only`) so it can be unit-tested with a fake fetch. `airbnb-calendar.ts` wires it
@@ -20,8 +21,6 @@ export interface CalendarSource {
 }
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
-
-export const CALENDAR_FETCH_TIMEOUT_MS = 15 * 1000;
 
 /** The CRM feed address is a private capability: https only, anything else is ignored. */
 export function getCrmIcalUrl(
@@ -78,7 +77,11 @@ export function describeErrorSafely(error: unknown) {
   return message.replace(/https?:\/\/\S+/gi, '[url]');
 }
 
-export async function fetchBlockedDatesFromUrl(icalUrl: string, fetchImpl: FetchLike = fetch) {
+async function fetchBlockedDatesFromUrl(
+  icalUrl: string,
+  signal: AbortSignal,
+  fetchImpl: FetchLike = fetch,
+) {
   const response = await fetchImpl(icalUrl, {
     cache: 'no-store',
     headers: {
@@ -86,7 +89,7 @@ export async function fetchBlockedDatesFromUrl(icalUrl: string, fetchImpl: Fetch
       'Accept-Language': 'en-US,en;q=0.9',
       'User-Agent': 'OrHakeremCalendarSync/1.0 (+https://www.orhakerem.com)',
     },
-    signal: AbortSignal.timeout(CALENDAR_FETCH_TIMEOUT_MS),
+    signal,
   });
 
   if (!response.ok) {
@@ -119,19 +122,29 @@ export class AllCalendarSourcesFailedError extends Error {
 export async function mergeCalendarSources(options: {
   propertyId: BookablePropertyId;
   sources: readonly CalendarSource[];
-  internalBlockedDates: readonly string[] | Promise<readonly string[]>;
+  /** `null`: the owner's blocks could not be read. Counts as a failed source. */
+  internalBlockedDates: readonly string[] | null | Promise<readonly string[] | null>;
   fetchImpl?: FetchLike;
   warn?: (message: string) => void;
+  retryPauseMs?: number;
 }) {
   const { propertyId, sources } = options;
   const warn = options.warn ?? ((message: string) => console.warn(message));
-  const [results, internalBlockedDates] = await Promise.all([
-    Promise.allSettled(sources.map((source) => fetchBlockedDatesFromUrl(source.url, options.fetchImpl))),
+  const [results, ownerBlockedDates] = await Promise.all([
+    Promise.allSettled(
+      sources.map((source) =>
+        readWithRetry(
+          (signal) => fetchBlockedDatesFromUrl(source.url, signal, options.fetchImpl),
+          { pauseMs: options.retryPauseMs },
+        ),
+      ),
+    ),
     options.internalBlockedDates,
   ]);
 
+  const internalBlockedDates = ownerBlockedDates ?? [];
   const mergedBlockedDates = new Set<string>();
-  let hasFailure = false;
+  let hasFailure = ownerBlockedDates === null;
 
   for (const [index, result] of results.entries()) {
     if (result.status === 'fulfilled') {

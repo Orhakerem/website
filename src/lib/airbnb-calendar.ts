@@ -1,6 +1,11 @@
 import 'server-only';
 
 import {
+  isAvailabilityKnown,
+  toUnitAvailability,
+  type UnitAvailability,
+} from '@/lib/availability';
+import {
   BOOKABLE_PROPERTIES,
   BOOKABLE_PROPERTY_IDS,
   type BookablePropertyId,
@@ -16,7 +21,6 @@ import {
   resolveMergedAvailability,
   type PropertyAvailability,
 } from '@/lib/calendar-sources';
-import { getBlockedDatesFromEvents, isInternalCalendarEvent } from '@/lib/calendar-rules';
 
 // With the 5 minutes of /api/availability in the CDN, booked nights are 30 minutes old at worst.
 const CALENDAR_CACHE_TTL_MS = 25 * 60 * 1000;
@@ -36,12 +40,13 @@ const inflightAvailabilityRequests = new Map<BookablePropertyId, Promise<Propert
  */
 async function getInternalBlockedDates(propertyId: BookablePropertyId) {
   try {
-    const { fetchAdminCalendarSnapshot } = await import('./admin-calendar');
-    const snapshot = await fetchAdminCalendarSnapshot();
+    const { fetchOwnerBlockedDates } = await import('./admin-calendar');
 
-    return getBlockedDatesFromEvents(snapshot.events.filter(isInternalCalendarEvent), [propertyId]);
-  } catch {
-    return [];
+    return await fetchOwnerBlockedDates(propertyId);
+  } catch (error) {
+    console.warn(`Owner blocks not read for ${propertyId}: ${describeErrorSafely(error)}`);
+
+    return null;
   }
 }
 
@@ -94,7 +99,7 @@ export async function getPropertyAvailability(
         cachedAvailability?.data,
         error instanceof AllCalendarSourcesFailedError
           ? error.internalBlockedDates
-          : await getInternalBlockedDates(propertyId),
+          : ((await getInternalBlockedDates(propertyId)) ?? []),
       );
 
       // Cache the degraded result briefly so a failing feed cannot make every request pay the
@@ -113,6 +118,28 @@ export async function getPropertyAvailability(
   inflightAvailabilityRequests.set(propertyId, request);
 
   return request;
+}
+
+/** What visitors may rely on, in the calendars and when they submit: see `toUnitAvailability`. */
+export async function getUnitAvailability(propertyId: BookablePropertyId): Promise<UnitAvailability> {
+  return toUnitAvailability(await getPropertyAvailability(propertyId), Date.now());
+}
+
+/**
+ * Last check before a request is saved; `null` when the nights are not fully known. The owner's
+ * blocks are read again: the ones in memory can be 25 minutes old.
+ */
+export async function getBlockedDatesAtSubmit(
+  propertyId: BookablePropertyId,
+): Promise<ReadonlySet<string> | null> {
+  const [availability, ownerBlockedDates] = await Promise.all([
+    getUnitAvailability(propertyId),
+    getInternalBlockedDates(propertyId),
+  ]);
+
+  return isAvailabilityKnown(availability) && ownerBlockedDates
+    ? new Set([...availability.blockedDates, ...ownerBlockedDates])
+    : null;
 }
 
 async function getAllPropertyAvailability() {

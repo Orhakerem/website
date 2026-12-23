@@ -21,7 +21,7 @@ import BookingRangeCalendar from '@/components/BookingRangeCalendar';
 import LiquidGlassButton from '@/components/LiquidGlassButton';
 import SearchParamsReader from '@/components/SearchParamsReader';
 import { useAvailability } from '@/hooks/useAvailability';
-import { isAvailabilityKnown } from '@/lib/availability';
+import { AVAILABILITY_UNKNOWN_CODE, isAvailabilityKnown } from '@/lib/availability';
 import {
   type BookingDateRange,
   getBookingDateRangeValidationMessage,
@@ -260,7 +260,11 @@ export default function ReservationForm({
         toast.success(result.message || t.errors.successToast);
         setIsSuccess(true);
       } else {
-        toast.error(result.error || t.errors.submitFailed);
+        toast.error(
+          result.code === AVAILABILITY_UNKNOWN_CODE
+            ? t.errors.availabilityUnavailable
+            : result.error || t.errors.submitFailed,
+        );
       }
     } catch (error) {
       console.error('Submission error:', error);

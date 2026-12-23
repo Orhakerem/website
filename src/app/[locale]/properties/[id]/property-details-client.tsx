@@ -43,7 +43,7 @@ import RoomGallery from '@/components/RoomGallery';
 import SearchParamsReader from '@/components/SearchParamsReader';
 import StudioTour, { type StudioPanelId } from '@/components/studio-tour/StudioTour';
 import { useAvailability } from '@/hooks/useAvailability';
-import { isAvailabilityKnown } from '@/lib/availability';
+import { AVAILABILITY_UNKNOWN_CODE, isAvailabilityKnown } from '@/lib/availability';
 import {
   type BookingDateRange,
   formatIsoDate,
@@ -634,7 +634,10 @@ export default function PropertyDetailsClient({ propertyId }: PropertyDetailsCli
         setContactMethod('email');
         setFormErrors({});
       } else {
-        const errorMessage = result.error || t.ui.errors.submitFailed;
+        const errorMessage =
+          result.code === AVAILABILITY_UNKNOWN_CODE
+            ? t.ui.errors.availabilityUnavailable
+            : result.error || t.ui.errors.submitFailed;
         setFormErrors({ form: errorMessage });
         toast.error(errorMessage);
       }

@@ -120,6 +120,7 @@ describe('mergeCalendarSources', () => {
       internalBlockedDates: Promise.resolve(['2027-02-01']),
       fetchImpl: fakeFetch({ [OTA_URL]: AIRBNB_ICS, [CRM_URL]: CRM_ICS }),
       warn: () => {},
+      retryPauseMs: 0,
     });
 
     assert.deepEqual(result.blockedDates, [
@@ -140,6 +141,7 @@ describe('mergeCalendarSources', () => {
       internalBlockedDates: [],
       fetchImpl: fakeFetch({ [OTA_URL]: AIRBNB_ICS }),
       warn: () => {},
+      retryPauseMs: 0,
     });
 
     assert.deepEqual(result.blockedDates, ['2027-01-05', '2027-01-06']);
@@ -159,6 +161,7 @@ describe('mergeCalendarSources', () => {
         internalBlockedDates: [],
         fetchImpl: fakeFetch({ [OTA_URL]: AIRBNB_ICS, [CRM_URL]: failure }),
         warn: (message) => logs.push(message),
+        retryPauseMs: 0,
       });
 
       assert.deepEqual(result.blockedDates, ['2027-01-05', '2027-01-06']);
@@ -183,6 +186,7 @@ describe('mergeCalendarSources', () => {
         internalBlockedDates: ['2027-02-01'],
         fetchImpl: fakeFetch({ [OTA_URL]: new Error(`fail ${OTA_URL}`), [CRM_URL]: CRM_ICS }),
         warn: (message) => logs.push(message),
+        retryPauseMs: 0,
       }),
       (error: unknown) =>
         error instanceof AllCalendarSourcesFailedError &&
@@ -205,6 +209,7 @@ describe('mergeCalendarSources', () => {
         internalBlockedDates: [],
         fetchImpl: fakeFetch({ [OTA_URL]: 500, [other]: 503, [CRM_URL]: CRM_ICS }),
         warn: () => {},
+        retryPauseMs: 0,
       }),
       AllCalendarSourcesFailedError,
     );
@@ -222,6 +227,7 @@ describe('mergeCalendarSources', () => {
       internalBlockedDates: [],
       fetchImpl: fakeFetch({ [OTA_URL]: AIRBNB_ICS, [other]: 503, [CRM_URL]: CRM_ICS }),
       warn: () => {},
+      retryPauseMs: 0,
     });
 
     assert.deepEqual(result.blockedDates, [
@@ -234,6 +240,44 @@ describe('mergeCalendarSources', () => {
     assert.equal(result.status, 'stale');
   });
 
+  it('a feed that fails once is read again and the calendar stays complete', async () => {
+    const calls: string[] = [];
+    const fetchImpl = fakeFetch({ [OTA_URL]: AIRBNB_ICS, [CRM_URL]: CRM_ICS });
+    const result = await mergeCalendarSources({
+      propertyId: 'penthouse-jacuzzi',
+      sources,
+      internalBlockedDates: [],
+      fetchImpl: async (url, init) => {
+        calls.push(url);
+        if (url === OTA_URL && calls.filter((call) => call === OTA_URL).length === 1) {
+          return new Response('busy', { status: 503 });
+        }
+        return fetchImpl(url, init);
+      },
+      warn: () => {},
+      retryPauseMs: 0,
+    });
+
+    assert.equal(result.status, 'ready');
+    assert.equal(result.blockedDates.length, 5);
+    assert.equal(calls.length, 3);
+  });
+
+  it("owner's blocks that could not be read make the calendar stale, no block does not", async () => {
+    const merge = (internalBlockedDates: string[] | null) =>
+      mergeCalendarSources({
+        propertyId: 'penthouse-jacuzzi',
+        sources,
+        internalBlockedDates: Promise.resolve(internalBlockedDates),
+        fetchImpl: fakeFetch({ [OTA_URL]: AIRBNB_ICS, [CRM_URL]: CRM_ICS }),
+        warn: () => {},
+        retryPauseMs: 0,
+      });
+
+    assert.equal((await merge(null)).status, 'stale');
+    assert.equal((await merge([])).status, 'ready');
+  });
+
   it('CRM failing + channels working is stale', async () => {
     const result = await mergeCalendarSources({
       propertyId: 'cozy-studio',
@@ -241,6 +285,7 @@ describe('mergeCalendarSources', () => {
       internalBlockedDates: [],
       fetchImpl: fakeFetch({ [OTA_URL]: AIRBNB_ICS, [CRM_URL]: 500 }),
       warn: () => {},
+      retryPauseMs: 0,
     });
 
     assert.equal(result.status, 'stale');
@@ -254,6 +299,7 @@ describe('mergeCalendarSources', () => {
         internalBlockedDates: [],
         fetchImpl: fakeFetch({ [CRM_URL]: CRM_ICS }),
         warn: () => {},
+        retryPauseMs: 0,
       }),
       AllCalendarSourcesFailedError,
     );
@@ -267,6 +313,7 @@ describe('mergeCalendarSources', () => {
         internalBlockedDates: ['2027-02-01'],
         fetchImpl: fakeFetch({ [OTA_URL]: 500, [CRM_URL]: 500 }),
         warn: () => {},
+        retryPauseMs: 0,
       }),
       (error: unknown) =>
         error instanceof AllCalendarSourcesFailedError &&

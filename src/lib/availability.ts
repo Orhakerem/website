@@ -12,6 +12,9 @@ import { compareIsoDates, isIsoDateString } from '@/lib/booking-dates';
 
 export const AVAILABILITY_ENDPOINT = '/api/availability';
 
+/** Sent with a refused request, so that the page can say it in the visitor's language. */
+export const AVAILABILITY_UNKNOWN_CODE = 'availability_unknown';
+
 /** `blockedDates` only exists once the nights are known: a calendar cannot forget to check. */
 export type CalendarAvailability =
   | { status: 'loading' }
