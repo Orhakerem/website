@@ -43,7 +43,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="site-footer bg-primary text-white relative rounded-t-3xl" aria-label={t.footerAria}>
+    <footer data-nav-surface="dark" className="site-footer bg-primary text-white relative rounded-t-3xl" aria-label={t.footerAria}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main grid */}
         <div className="py-8 md:py-10 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-8 lg:gap-x-12">

@@ -6,6 +6,8 @@ type ContactInfoProps = React.ComponentProps<'div'> & {
   label: string;
   value: string;
   href?: string;
+  /** Several values on the same line, each with its own link. */
+  links?: { value: string; href: string }[];
 };
 
 type ContactCardProps = React.ComponentProps<'div'> & {
@@ -63,6 +65,7 @@ function ContactInfo({
   label,
   value,
   href,
+  links,
   className = '',
   ...props
 }: ContactInfoProps) {
@@ -73,7 +76,22 @@ function ContactInfo({
       </div>
       <div>
         <p className="font-medium text-black">{label}</p>
-        <p className="text-xs text-black/60">{value}</p>
+        <p className="text-xs text-black/60">
+          {links
+            ? links.map((link, index) => (
+                <React.Fragment key={link.href}>
+                  {index > 0 ? ' · ' : null}
+                  <a
+                    href={link.href}
+                    dir="ltr"
+                    className="-my-3 inline-block whitespace-nowrap py-3 transition-opacity hover:opacity-80"
+                  >
+                    {link.value}
+                  </a>
+                </React.Fragment>
+              ))
+            : value}
+        </p>
       </div>
     </>
   );

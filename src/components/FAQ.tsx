@@ -18,7 +18,7 @@ export default function FAQ() {
   return (
     <section className="home-faq-section bg-cream py-12 sm:py-14" data-animate="fade-up">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="home-faq-shell grid items-start gap-6 rounded-[1.75rem] border border-white/10 bg-primary p-5 shadow-[0_18px_60px_rgba(83,45,36,0.25)] md:grid-cols-[0.82fr_1.18fr] md:p-7 lg:p-8">
+        <div data-nav-surface="dark" className="home-faq-shell grid grid-cols-1 items-start gap-6 rounded-[1.75rem] border border-white/10 bg-primary p-5 shadow-[0_18px_60px_rgba(83,45,36,0.25)] md:grid-cols-[0.82fr_1.18fr] md:p-7 lg:p-8">
           <div className="home-faq-header text-start">
             <h2 className="font-head text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
               {t.heading}
@@ -60,7 +60,7 @@ export default function FAQ() {
                 <div
                   id={`home-faq-answer-${index}`}
                   className={`overflow-hidden text-sm leading-6 text-white/85 transition-all duration-300 ease-in-out ${
-                    openIndex === index ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'
+                    openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                   }`}
                 >
                   <div className="px-4 pb-4 sm:px-5">

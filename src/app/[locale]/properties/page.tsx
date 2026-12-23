@@ -254,7 +254,7 @@ export default function Properties({ params }: { params: { locale: string } }) {
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             <div className="text-center">
               <h3 className="font-head text-lg md:text-2xl font-semibold text-black mb-2">
                 {t.cards['penthouse-jacuzzi'].title}

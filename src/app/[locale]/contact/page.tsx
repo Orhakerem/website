@@ -31,7 +31,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
         </div>
 
         {/* Contact Section */}
-        <section className="py-8 md:py-20 bg-gradient-to-br from-primary via-primary to-primary-light relative overflow-hidden rounded-3xl" data-animate="fade-up">
+        <section data-nav-surface="dark" className="py-8 md:py-20 bg-gradient-to-br from-primary via-primary to-primary-light relative overflow-hidden rounded-3xl" data-animate="fade-up">
           {/* Background decorative elements */}
           <div className="absolute inset-0">
             <div className="absolute top-20 left-10 w-32 h-32 bg-secondary/10 rounded-full blur-3xl"></div>

@@ -116,7 +116,7 @@ export default function EventsClient({
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#e8e4dc' }}>
       {/* Video Section - Full Width */}
-      <section className="hero-section relative w-full h-[55vh] min-h-[340px] md:h-[75vh] md:min-h-[600px] pt-20 bg-primary" data-animate="fade-up">
+      <section data-nav-surface="dark" className="hero-section relative w-full h-[55vh] min-h-[340px] md:h-[75vh] md:min-h-[600px] pt-20 bg-primary" data-animate="fade-up">
         {/* Video Background */}
         <video
           ref={videoRef}
@@ -322,7 +322,7 @@ export default function EventsClient({
         {/* 45Beach terrace — Or Hakerem is managed by 45Beach */}
         <section id="terrace-45beach" className="mt-12 md:mt-24 scroll-mt-32" data-animate="fade-up">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid overflow-hidden rounded-[10px] bg-white shadow-xl md:grid-cols-2">
+            <div className="grid grid-cols-1 overflow-hidden rounded-[10px] bg-white shadow-xl md:grid-cols-2">
               <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[420px]">
                 <Image
                   src="/45beach/terrace.jpg"

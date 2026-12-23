@@ -361,7 +361,7 @@ export default function StudioTour({
       data-panel-open={isPanelOpen}
     >
       <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
-      <div className="studio-tour-track" ref={trackRef}>
+      <div className="studio-tour-track" data-nav-surface="dark" ref={trackRef}>
         <div className="studio-tour-stage" ref={stageRef}>
           <picture>
             <source media="(orientation: portrait)" srcSet="/studio/visite-3d-mobile.webp" />

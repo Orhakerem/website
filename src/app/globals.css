@@ -147,7 +147,7 @@
   transition-delay: 0.3s;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   [data-animate] {
     transition-duration: 0.4s;
   }
@@ -332,7 +332,7 @@
     scroll-padding-top: 150px;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767.98px) {
     html {
       scroll-padding-top: 115px;
     }
@@ -343,7 +343,7 @@
     taps Check-in or Check-out, so the name/email/phone fields are reachable
     without scrolling past it. Desktop keeps the calendar open.
   */
-  @media (max-width: 768px) {
+  @media (max-width: 767.98px) {
     .booking-calendar-panel[data-collapsible='true'][data-revealed='false'] {
       display: none;
     }
@@ -411,6 +411,7 @@
     height: 38px;
     border-radius: 50%;
     background: #25d366;
+    flex-shrink: 0;
     margin-inline-start: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     transition: transform 0.2s ease;
@@ -708,7 +709,7 @@
     flex-direction: column;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767.98px) {
     .whatsapp-float {
       width: 50px;
       height: 50px;
@@ -718,6 +719,12 @@
       transform: none;
     }
 
+    [dir='rtl'] .whatsapp-float {
+      right: auto;
+      left: 18px;
+    }
+
+    body:has([aria-modal='true']) .whatsapp-float,
     body:has(.faq-page) .whatsapp-float,
     body:has(.property-detail-page) .whatsapp-float {
       display: none;
@@ -727,7 +734,8 @@
       bottom: calc(env(safe-area-inset-bottom, 0px) + 9dvh);
     }
 
-    .liquid-cta {
+    /* Only the default size: --sm and --xs keep their own, smaller dimensions. */
+    .liquid-cta:where(:not(.liquid-cta--sm, .liquid-cta--xs)) {
       padding: 17px 31px;
       font-size: 22px;
       white-space: nowrap;
@@ -740,8 +748,22 @@
     }
   }
 
+  @media (max-width: 359.98px) {
+    .liquid-cta:where(:not(.liquid-cta--sm, .liquid-cta--xs)) {
+      padding: 15px 22px;
+      font-size: 18px;
+    }
+
+    .liquid-cta--sm {
+      padding: 14px 20px;
+      font-size: 16px;
+    }
+  }
+
   /* Floating Navbar Styles */
   .navbar-floating {
+    --nav-ink: #ffffff;
+    --nav-ink-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
     height: 120px;
     padding: 16px clamp(24px, 4vw, 64px);
     display: flex;
@@ -761,6 +783,27 @@
     -webkit-backdrop-filter: none;
     z-index: 1500;
     transition: color 0.25s ease, border-color 0.25s ease, opacity 400ms ease;
+  }
+
+  /* Set by Navbar when no [data-nav-surface='dark'] section sits behind it. */
+  .navbar-floating.is-on-light {
+    --nav-ink: #171717;
+    /* Keeps the dark ink readable when a photo scrolls behind it. */
+    --nav-ink-shadow: 0 0 2px #e8e4dc, 0 0 3px #e8e4dc, 0 0 6px #e8e4dc;
+  }
+
+  .navbar-floating.is-on-light .mobile-menu-button-floating svg {
+    filter: drop-shadow(0 0 1px #e8e4dc) drop-shadow(0 0 1px #e8e4dc) drop-shadow(0 0 4px #e8e4dc);
+  }
+
+  /* The forms' backdrop darkens the page behind the navbar. */
+  body:has(.event-modal, .services-modal) .navbar-floating.is-on-light {
+    --nav-ink: #ffffff;
+    --nav-ink-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  body:has(.event-modal, .services-modal) .mobile-menu-button-floating svg {
+    filter: none !important;
   }
 
   .navbar-floating.is-faded {
@@ -834,7 +877,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: var(--nav-ink);
     text-decoration: none;
     font-family: var(--font-body), system-ui, sans-serif;
     font-weight: 700;
@@ -845,7 +888,7 @@
     border-radius: 0;
     background: transparent;
     border: 1px solid transparent;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    text-shadow: var(--nav-ink-shadow);
     transition:
       border-color 0.25s ease,
       color 0.25s ease,
@@ -859,21 +902,19 @@
   .nav-locale-floating {
     display: inline-flex;
     align-items: center;
-    color: #ffffff;
+    color: var(--nav-ink);
     font-family: var(--font-body), system-ui, sans-serif;
     font-size: 13px;
     padding-inline: 8px;
     flex-shrink: 0;
     white-space: nowrap;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    text-shadow: var(--nav-ink-shadow);
   }
 
   .nav-item-floating:hover,
   .nav-item-floating:focus-visible,
   .nav-item-floating.active {
-    color: #171717;
-    border-color: #ffffff;
-    text-shadow: none;
+    border-color: currentColor;
   }
 
   .nav-item-floating span {
@@ -885,7 +926,7 @@
   .mobile-menu-button-floating {
     background: transparent;
     border: 1px solid transparent;
-    color: #ffffff;
+    color: var(--nav-ink);
     cursor: pointer;
     padding: 12px;
     border-radius: 0;
@@ -905,9 +946,42 @@
 
   .mobile-menu-button-floating:hover,
   .mobile-menu-button-floating:focus-visible {
-    color: #171717;
-    border-color: #ffffff;
-    text-shadow: none;
+    border-color: currentColor;
+  }
+
+  /* Tablet portrait: keep every link, the languages and WhatsApp on screen. */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .navbar-floating {
+      width: 100%;
+      max-width: 100%;
+      padding-inline: 16px;
+    }
+
+    .navbar-container-floating {
+      gap: 8px;
+    }
+
+    .nav-items-floating {
+      gap: 0;
+      justify-content: flex-end;
+    }
+
+    .nav-logo-slot-floating {
+      width: 240px;
+      margin-inline-start: -76px;
+      /* The slot is taller than the navbar: its empty edges must not catch taps. */
+      clip-path: inset(40px 0);
+    }
+
+    .nav-item-floating {
+      padding-inline: 5px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1099.98px) {
+    .navbar-container-floating {
+      gap: 24px;
+    }
   }
 
   .mobile-menu-items-floating {
@@ -943,10 +1017,8 @@
   .mobile-nav-item-floating:hover,
   .mobile-nav-item-floating:focus-visible,
   .mobile-nav-item-floating.active {
-    color: #171717;
     border-color: #ffffff;
     background: transparent;
-    text-shadow: none;
   }
 
   .mobile-nav-item-floating span {
@@ -1079,7 +1151,7 @@
 
     .property-card-copy {
       margin-bottom: 0;
-      min-height: 7.5rem;
+      min-height: 0;
     }
 
     .property-card-stats {
@@ -1332,7 +1404,7 @@
   }
 
   /* Mobile styles */
-  @media (max-width: 768px) {
+  @media (max-width: 767.98px) {
     .property-card {
       aspect-ratio: auto;
     }
@@ -1901,7 +1973,7 @@
 
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .event-modal {
     --event-modal-top-offset: 6.75rem;
     padding: var(--event-modal-top-offset) 0.75rem 0.75rem;
@@ -1924,5 +1996,88 @@
   }
   .mobile-overlay-floating {
     animation: none !important;
+  }
+}
+
+/* iOS Safari zooms the page when a focused field is smaller than 16px. */
+@media (pointer: coarse) {
+  :is(.event-form, .services-form) :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+
+/* The dark glass button is made for photos: on the white form it was invisible. */
+:is(.event-form, .services-form) .liquid-glass-btn--dark {
+  color: #171717;
+  text-shadow: none;
+  box-shadow: inset 0 0 0 1px rgba(23, 23, 23, 0.25);
+}
+
+/* Phones held sideways: the menu scrolls, and the event form gets the full height. */
+@media (max-height: 500px) {
+  .mobile-overlay-floating {
+    align-items: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: 24px;
+  }
+
+  .mobile-menu-items-floating {
+    margin-block: auto;
+  }
+
+  body:has(.event-modal, .services-modal) .navbar-floating {
+    display: none;
+  }
+
+  .services-modal {
+    padding-top: 0.75rem;
+  }
+
+  .event-modal {
+    --event-modal-top-offset: 0.75rem !important;
+  }
+
+  .event-form .sticky.bottom-0 {
+    position: static;
+  }
+}
+
+/* Touch targets. The language links grow without moving anything around them. */
+.locale-switcher a {
+  position: relative;
+}
+
+.nav-locale-floating a {
+  opacity: 0.85;
+}
+
+.locale-switcher a::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}
+
+@media (pointer: coarse) {
+  .site-footer :is(nav, address) :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-footer address a {
+    display: flex;
+  }
+
+  .site-footer address a > svg {
+    margin-top: 0;
+  }
+
+  .site-footer :is(nav li, address a) + :is(li, a, p) {
+    margin-top: 0 !important;
+  }
+
+  .site-footer nav.flex {
+    row-gap: 0;
   }
 }

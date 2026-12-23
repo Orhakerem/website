@@ -167,7 +167,7 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
 
       <section className="py-4" data-animate="fade-up">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-br from-primary via-primary to-primary-light px-5 py-7 md:px-12 md:py-10 text-center text-white shadow-2xl">
+          <div data-nav-surface="dark" className="rounded-3xl bg-gradient-to-br from-primary via-primary to-primary-light px-5 py-7 md:px-12 md:py-10 text-center text-white shadow-2xl">
             <div className="mx-auto max-w-3xl">
               <span className="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.2em] text-secondary">
                 {t.explore.badge}

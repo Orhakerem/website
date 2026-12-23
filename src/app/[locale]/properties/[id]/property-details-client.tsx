@@ -43,6 +43,7 @@ import RoomGallery from '@/components/RoomGallery';
 import StudioTour, { type StudioPanelId } from '@/components/studio-tour/StudioTour';
 import {
   type BookingDateRange,
+  formatIsoDate,
   getBookingDateRangeValidationMessage,
   getNightCount,
   getTodayIsoInTimeZone,
@@ -55,9 +56,18 @@ import {
 import { localizePath } from '@/i18n/config';
 import { useLocale } from '@/i18n/useLocale';
 import { propertyDetailsMessages } from '@/i18n/messages/propertyDetails';
-import { localizeBookingValidationMessage } from '@/i18n/messages/booking';
+import { DISPLAY_LOCALE, localizeBookingValidationMessage } from '@/i18n/messages/booking';
 import { trackMetaLead } from '@/lib/meta-events';
 import { trackGaLead } from '@/lib/ga-events';
+
+/** Stay dates without the year, so they fit the booking bar: "10–13 janv." */
+function formatShortStay(checkIn: string, checkOut: string, displayLocale: string) {
+  return new Intl.DateTimeFormat(displayLocale, {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'short',
+  }).formatRange(new Date(`${checkIn}T00:00:00Z`), new Date(`${checkOut}T00:00:00Z`));
+}
 
 interface PropertyDetailsClientProps {
   propertyId: string;
@@ -653,7 +663,9 @@ export default function PropertyDetailsClient({
                         {t.ui.form.checkIn}
                       </p>
                       <p className="mt-1 text-sm font-semibold text-black">
-                        {dateRange.checkIn ?? t.ui.form.addDate}
+                        {dateRange.checkIn
+                          ? formatIsoDate(dateRange.checkIn, DISPLAY_LOCALE[locale])
+                          : t.ui.form.addDate}
                       </p>
                     </button>
                     <button
@@ -665,7 +677,9 @@ export default function PropertyDetailsClient({
                         {t.ui.form.checkout}
                       </p>
                       <p className="mt-1 text-sm font-semibold text-black">
-                        {dateRange.checkOut ?? t.ui.form.addDate}
+                        {dateRange.checkOut
+                          ? formatIsoDate(dateRange.checkOut, DISPLAY_LOCALE[locale])
+                          : t.ui.form.addDate}
                       </p>
                     </button>
                   </div>
@@ -810,7 +824,7 @@ export default function PropertyDetailsClient({
                       <span>{t.ui.form.preferredContact}</span>
                     </label>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                      <label className={`tap-reset relative flex cursor-pointer items-center justify-center rounded-[10px] border p-4 ${contactMethod === 'email' ? 'border-black/10 bg-black/[0.03] shadow-sm' : 'border-gray-200 bg-white'}`}>
+                      <label className={`tap-reset relative flex cursor-pointer items-center justify-center rounded-[10px] border p-4 lg:flex-col lg:gap-1.5 lg:px-1 lg:py-3 ${contactMethod === 'email' ? 'border-black/10 bg-black/[0.03] shadow-sm' : 'border-gray-200 bg-white'}`}>
                         <input
                           type="radio"
                           name="contactMethod"
@@ -819,11 +833,11 @@ export default function PropertyDetailsClient({
                           onChange={(e) => setContactMethod(e.target.value as ContactMethod)}
                           className="absolute opacity-0"
                         />
-                        <Mail className="h-5 w-5 text-black" />
-                        <span className="ms-2 text-black">{t.ui.form.contactEmail}</span>
+                        <Mail className="h-5 w-5 shrink-0 text-black" />
+                        <span className="ms-2 text-black lg:ms-0 lg:text-sm">{t.ui.form.contactEmail}</span>
                       </label>
 
-                      <label className={`tap-reset relative flex cursor-pointer items-center justify-center rounded-[10px] border p-4 ${contactMethod === 'phone' ? 'border-black/10 bg-black/[0.03] shadow-sm' : 'border-gray-200 bg-white'}`}>
+                      <label className={`tap-reset relative flex cursor-pointer items-center justify-center rounded-[10px] border p-4 lg:flex-col lg:gap-1.5 lg:px-1 lg:py-3 ${contactMethod === 'phone' ? 'border-black/10 bg-black/[0.03] shadow-sm' : 'border-gray-200 bg-white'}`}>
                         <input
                           type="radio"
                           name="contactMethod"
@@ -832,11 +846,11 @@ export default function PropertyDetailsClient({
                           onChange={(e) => setContactMethod(e.target.value as ContactMethod)}
                           className="absolute opacity-0"
                         />
-                        <Phone className="h-5 w-5 text-black" />
-                        <span className="ms-2 text-black">{t.ui.form.contactPhone}</span>
+                        <Phone className="h-5 w-5 shrink-0 text-black" />
+                        <span className="ms-2 text-black lg:ms-0 lg:text-sm">{t.ui.form.contactPhone}</span>
                       </label>
 
-                      <label className={`tap-reset relative flex cursor-pointer items-center justify-center rounded-[10px] border p-4 ${contactMethod === 'whatsapp' ? 'border-black/10 bg-black/[0.03] shadow-sm' : 'border-gray-200 bg-white'}`}>
+                      <label className={`tap-reset relative flex cursor-pointer items-center justify-center rounded-[10px] border p-4 lg:flex-col lg:gap-1.5 lg:px-1 lg:py-3 ${contactMethod === 'whatsapp' ? 'border-black/10 bg-black/[0.03] shadow-sm' : 'border-gray-200 bg-white'}`}>
                         <input
                           type="radio"
                           name="contactMethod"
@@ -845,8 +859,8 @@ export default function PropertyDetailsClient({
                           onChange={(e) => setContactMethod(e.target.value as ContactMethod)}
                           className="absolute opacity-0"
                         />
-                        <MessageSquare className="h-5 w-5 text-black" />
-                        <span className="ms-2 text-black">{t.ui.form.contactWhatsapp}</span>
+                        <MessageSquare className="h-5 w-5 shrink-0 text-black" />
+                        <span className="ms-2 text-black lg:ms-0 lg:text-sm">{t.ui.form.contactWhatsapp}</span>
                       </label>
                     </div>
                   </div>
@@ -909,7 +923,7 @@ export default function PropertyDetailsClient({
       role="dialog"
       aria-modal="true"
       aria-label={t.ui.gallery.viewAllPhotosAria}
-      className="fixed inset-0 z-50 overflow-y-auto bg-cream"
+      className="fixed inset-0 z-[2000] overflow-y-auto bg-cream"
     >
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-primary/10 bg-cream/95 backdrop-blur-sm px-4 sm:px-6 py-4">
         <p className="font-head text-lg font-bold text-black">
@@ -1173,7 +1187,10 @@ export default function PropertyDetailsClient({
   return (
     <div className="property-detail-page min-h-screen pt-0 lg:pt-24 pb-32 lg:pb-20" style={{ backgroundColor: '#e8e4dc' }}>
       {/* Responsive: full-bleed photo with back button, carousel arrows + gallery counter */}
-      <div className="lg:hidden relative h-[44vh] w-full overflow-hidden">
+      <div
+        data-nav-surface="dark"
+        className="lg:hidden relative h-[44vh] md:min-h-[424px] md:[@media(max-height:500px)]:min-h-[320px] w-full overflow-hidden"
+      >
         <Image
           src={activeHeroPhoto}
           alt={t.ui.gallery.heroPhotoAlt(text.title, activeHeroPhotoIndex + 1)}
@@ -1186,7 +1203,7 @@ export default function PropertyDetailsClient({
           type="button"
           onClick={() => router.push(localizePath(locale, '/properties'))}
           aria-label={t.ui.backAria}
-          className="tap-reset absolute top-4 start-4 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md"
+          className="tap-reset absolute top-4 md:top-36 start-4 flex md:[@media(max-height:500px)]:hidden h-10 w-10 items-center justify-center rounded-full bg-white shadow-md"
         >
           <ChevronLeft className="h-5 w-5 text-black rtl:rotate-180" />
         </button>
@@ -1389,9 +1406,9 @@ export default function PropertyDetailsClient({
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-black/50">
               {t.ui.bookingPanel.requestToBook}
             </p>
-            <p className="text-sm font-semibold text-black truncate">
-              {selectedNights > 0
-                ? `${t.ui.bookingPanel.nightsSummary(selectedNights)} · ${dateRange.checkIn} → ${dateRange.checkOut}`
+            <p className="line-clamp-2 text-sm font-semibold leading-snug text-black">
+              {selectedNights > 0 && dateRange.checkIn && dateRange.checkOut
+                ? `${t.ui.bookingPanel.nightsSummary(selectedNights)} · ${formatShortStay(dateRange.checkIn, dateRange.checkOut, DISPLAY_LOCALE[locale])}`
                 : t.ui.bookingPanel.addDatesForPricing}
             </p>
           </div>
@@ -1464,7 +1481,7 @@ export default function PropertyDetailsClient({
           role="dialog"
           aria-modal="true"
           aria-label={t.ui.bookingPanel.kicker}
-          className="lg:hidden fixed inset-x-0 bottom-0 top-12 z-50 overflow-y-auto rounded-t-3xl bg-cream shadow-2xl"
+          className="lg:hidden fixed inset-x-0 bottom-0 top-12 z-[2000] overflow-y-auto rounded-t-3xl bg-cream shadow-2xl"
         >
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-primary/10 bg-cream/95 backdrop-blur-sm px-5 py-4">
             <div>

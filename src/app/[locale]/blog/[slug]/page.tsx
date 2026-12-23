@@ -145,7 +145,7 @@ export default function BlogPostPage({ params }: { params: { locale: string; slu
       />
 
       {/* Hero image */}
-      <div className="relative h-64 w-full overflow-hidden sm:h-80 md:h-96 lg:h-[480px]">
+      <div data-nav-surface="dark" className="relative h-64 w-full overflow-hidden sm:h-80 md:h-96 lg:h-[480px]">
         <Image
           src={frontmatter.image}
           alt={frontmatter.imageAlt}
@@ -210,7 +210,7 @@ export default function BlogPostPage({ params }: { params: { locale: string; slu
         </div>
 
         {/* Booking CTA */}
-        <div className="mt-12 rounded-2xl bg-primary px-6 py-8 text-center text-white md:px-10 md:py-10">
+        <div data-nav-surface="dark" className="mt-12 rounded-2xl bg-primary px-6 py-8 text-center text-white md:px-10 md:py-10">
           <p className="font-head text-xl font-bold md:text-2xl">
             {t.ctaTitle}
           </p>

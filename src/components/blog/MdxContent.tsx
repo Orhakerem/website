@@ -84,6 +84,23 @@ function createComponents(locale: Locale): MDXRemoteProps['components'] {
       {children}
     </blockquote>
   ),
+  table: ({ children, ...props }) => (
+    <div className="mb-6 overflow-x-auto rounded-xl border border-primary/15 bg-white/60">
+      <table className="w-full min-w-[480px] border-collapse text-start text-sm text-black/80 md:text-base" {...props}>
+        {children}
+      </table>
+    </div>
+  ),
+  th: ({ children, ...props }) => (
+    <th className="border-b border-primary/15 px-4 py-3 text-start align-bottom font-semibold text-black" {...props}>
+      {children}
+    </th>
+  ),
+  td: ({ children, ...props }) => (
+    <td className="border-t border-primary/10 px-4 py-3 text-start align-top" {...props}>
+      {children}
+    </td>
+  ),
   hr: () => <hr className="my-10 border-t border-primary/15" />,
   img: ({ src, alt }) => (
     <span className="my-6 block overflow-hidden rounded-xl">

@@ -1,8 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+
+import { propertyDetailsMessages } from '@/i18n/messages/propertyDetails';
+import { useLocale } from '@/i18n/useLocale';
 
 interface RoomImage {
   src: string;
@@ -22,6 +25,13 @@ interface RoomGalleryProps {
 export default function RoomGallery({ rooms }: RoomGalleryProps) {
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const t = propertyDetailsMessages[useLocale()].ui.gallery;
+  const activeThumbnailRef = useRef<HTMLButtonElement>(null);
+
+  // The strip scrolls sideways when a room has more photos than fit the screen.
+  useEffect(() => {
+    activeThumbnailRef.current?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [selectedRoom, currentImageIndex]);
 
   const openRoom = (room: Room) => {
     setSelectedRoom(room);
@@ -73,7 +83,7 @@ export default function RoomGallery({ rooms }: RoomGalleryProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
               <span className="absolute bottom-4 start-4 text-white">
                 <span className="block font-head text-xl font-bold">{room.name}</span>
-                <span className="text-sm opacity-90">{room.images.length} photos</span>
+                <span className="text-sm opacity-90">{t.photosCount(room.images.length)}</span>
               </span>
             </span>
             
@@ -137,13 +147,14 @@ export default function RoomGallery({ rooms }: RoomGalleryProps) {
 
           {/* Thumbnail Strip */}
           {selectedRoom.images.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 rtl:space-x-reverse bg-black/50 p-2 rounded-lg">
+            <div className="absolute bottom-4 left-1/2 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 gap-2 overflow-x-auto overscroll-x-contain rounded-lg bg-black/50 p-2">
               {selectedRoom.images.map((image, index) => (
                 <button
                   key={index}
+                  ref={index === currentImageIndex ? activeThumbnailRef : undefined}
                   onClick={() => setCurrentImageIndex(index)}
                   type="button"
-                  className={`relative h-12 w-16 overflow-hidden rounded ${
+                  className={`relative h-12 w-16 shrink-0 overflow-hidden rounded ${
                     index === currentImageIndex ? 'tap-reset ring-2 ring-white/80' : 'tap-reset opacity-60'
                   }`}
                 >
