@@ -11,6 +11,29 @@ import { commonMessages } from '@/i18n/messages/common';
 import LocaleSwitcher from '@/i18n/LocaleSwitcher';
 import { trackGaOutboundContact } from '@/lib/ga-events';
 
+/** Routes that open on a dark hero, so the first paint already has white links. */
+const DARK_HERO_PATHS = ['/', '/services', '/events', '/faq', '/properties/cozy-studio'];
+
+function startsOnDarkHero(basePath: string) {
+  return DARK_HERO_PATHS.includes(basePath) || basePath.startsWith('/blog/');
+}
+
+/** True when a dark section sits behind the links (or menu button) of the visible navbar. */
+function isNavOverDarkSurface() {
+  const probe = Array.from(document.querySelectorAll('[data-nav-probe]'))
+    .map((element) => element.getBoundingClientRect())
+    .find((rect) => rect.height > 0);
+  if (!probe) {
+    return null;
+  }
+
+  const y = probe.top + probe.height / 2;
+  return Array.from(document.querySelectorAll('[data-nav-surface="dark"]')).some((surface) => {
+    const rect = surface.getBoundingClientRect();
+    return rect.top <= y && rect.bottom >= y;
+  });
+}
+
 function Navbar() {
   const pathname = usePathname();
   const locale = useLocale();
@@ -28,6 +51,7 @@ function Navbar() {
   ];
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isFaded, setIsFaded] = useState(false);
+  const [isOnDark, setIsOnDark] = useState(() => startsOnDarkHero(basePath));
   const lastScrollYRef = useRef(0);
   const inactivityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -72,6 +96,29 @@ function Navbar() {
   }, []);
 
   useEffect(() => {
+    let frame = 0;
+    const updateTone = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const next = isNavOverDarkSurface();
+        if (next !== null) {
+          setIsOnDark(next);
+        }
+      });
+    };
+
+    updateTone();
+    window.addEventListener('scroll', updateTone, { passive: true });
+    window.addEventListener('resize', updateTone);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateTone);
+      window.removeEventListener('resize', updateTone);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.classList.add('mobile-menu-open');
     } else {
@@ -83,6 +130,8 @@ function Navbar() {
   }, [isMobileMenuOpen]);
 
   const fadedClass = isFaded && !isMobileMenuOpen ? ' is-faded' : '';
+  // The open mobile menu puts its own dark overlay behind the navbar.
+  const toneClass = isOnDark || isMobileMenuOpen ? '' : ' is-on-light';
   const isListingDetail =
     basePath.startsWith('/properties/') && basePath !== '/properties';
 
@@ -106,7 +155,7 @@ function Navbar() {
     <>
       {/* Desktop Navbar */}
       <nav
-        className={`navbar-floating hidden md:block${fadedClass}`}
+        className={`navbar-floating hidden md:block${fadedClass}${toneClass}`}
         role="navigation"
         aria-label={t.mainNavAria}
       >
@@ -126,7 +175,7 @@ function Navbar() {
             </Link>
           </div>
 
-          <div className="nav-items-floating">
+          <div className="nav-items-floating" data-nav-probe>
             {navItems.map((item) => {
               const active = isActive(item.match);
 
@@ -167,7 +216,7 @@ function Navbar() {
       {/* Mobile Navbar */}
       {!isListingDetail && (
       <nav
-        className={`navbar-floating md:hidden${fadedClass}`}
+        className={`navbar-floating md:hidden${fadedClass}${toneClass}`}
         role="navigation"
         aria-label={t.mainNavAria}
       >
@@ -189,6 +238,7 @@ function Navbar() {
           
           <button
             onClick={toggleMobileMenu}
+            data-nav-probe
             className="mobile-menu-button-floating"
             aria-label={t.toggleMenuAria}
           >

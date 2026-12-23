@@ -94,6 +94,7 @@ export default function ServicesPage() {
     <div className="min-h-screen" style={{ backgroundColor: '#e8e4dc' }}>
       {/* Hero Section - Split layout with image */}
       <motion.section
+        data-nav-surface="dark"
         className="hero-section services-hero-section relative flex w-full flex-col overflow-hidden bg-gradient-to-br from-primary via-primary-light to-primary pt-20 md:flex-row"
         initial="hidden"
         animate="visible"
@@ -217,7 +218,7 @@ export default function ServicesPage() {
         <div className="h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent mb-8 md:mb-16"></div>
 
         {/* Contact Section - Centered and with bottom spacing */}
-        <section className="services-contact-section py-12 bg-gradient-to-br from-primary via-primary to-primary-light relative overflow-hidden rounded-2xl mb-8 md:mb-20">
+        <section data-nav-surface="dark" className="services-contact-section py-12 bg-gradient-to-br from-primary via-primary to-primary-light relative overflow-hidden rounded-2xl mb-8 md:mb-20">
           {/* Background decorative elements */}
           <div className="absolute inset-0">
             <div className="absolute top-6 left-5 w-24 h-24 bg-secondary/10 rounded-full blur-2xl"></div>

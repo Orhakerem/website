@@ -37,7 +37,7 @@ export default function BlogIndexPage({ params }: { params: { locale: string } }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogCollectionSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <section className="relative overflow-hidden bg-primary pb-10 pt-10 sm:pb-14 sm:pt-12">
+      <section data-nav-surface="dark" className="relative overflow-hidden bg-primary pb-10 pt-10 sm:pb-14 sm:pt-12">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.15]"

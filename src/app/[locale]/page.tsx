@@ -28,7 +28,7 @@ export default function Home({ params }: { params: { locale: string } }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoSchema) }}
       />
       {/* Hero Section with Video Background - No Margin Top */}
-      <div className="hero-home relative w-full h-screen overflow-hidden">
+      <div data-nav-surface="dark" className="hero-home relative w-full h-screen overflow-hidden">
         <div className="hero-home-media absolute inset-0">
           {/* Poster is the LCP image; the video loads after the page */}
           <HomeHeroVideo />
@@ -113,7 +113,7 @@ export default function Home({ params }: { params: { locale: string } }) {
       <div className="home-section-divider h-12 bg-white"></div>
 
       {/* Location Section */}
-      <section className="home-location-section py-16 bg-primary relative overflow-hidden rounded-3xl mx-4">
+      <section data-nav-surface="dark" className="home-location-section py-16 bg-primary relative overflow-hidden rounded-3xl mx-4">
         <div className="absolute inset-0">
           <div className="absolute top-6 left-6 w-16 h-16 bg-secondary/10 rounded-full blur-2xl"></div>
           <div className="absolute bottom-6 right-6 w-20 h-20 bg-tertiary/10 rounded-full blur-2xl"></div>

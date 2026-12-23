@@ -909,7 +909,7 @@ export default function PropertyDetailsClient({
       role="dialog"
       aria-modal="true"
       aria-label={t.ui.gallery.viewAllPhotosAria}
-      className="fixed inset-0 z-50 overflow-y-auto bg-cream"
+      className="fixed inset-0 z-[2000] overflow-y-auto bg-cream"
     >
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-primary/10 bg-cream/95 backdrop-blur-sm px-4 sm:px-6 py-4">
         <p className="font-head text-lg font-bold text-black">
@@ -1173,7 +1173,10 @@ export default function PropertyDetailsClient({
   return (
     <div className="property-detail-page min-h-screen pt-0 lg:pt-24 pb-32 lg:pb-20" style={{ backgroundColor: '#e8e4dc' }}>
       {/* Responsive: full-bleed photo with back button, carousel arrows + gallery counter */}
-      <div className="lg:hidden relative h-[44vh] w-full overflow-hidden">
+      <div
+        data-nav-surface="dark"
+        className="lg:hidden relative h-[44vh] md:min-h-[424px] md:[@media(max-height:500px)]:min-h-[320px] w-full overflow-hidden"
+      >
         <Image
           src={activeHeroPhoto}
           alt={t.ui.gallery.heroPhotoAlt(text.title, activeHeroPhotoIndex + 1)}
@@ -1186,7 +1189,7 @@ export default function PropertyDetailsClient({
           type="button"
           onClick={() => router.push(localizePath(locale, '/properties'))}
           aria-label={t.ui.backAria}
-          className="tap-reset absolute top-4 start-4 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md"
+          className="tap-reset absolute top-4 md:top-36 start-4 flex md:[@media(max-height:500px)]:hidden h-10 w-10 items-center justify-center rounded-full bg-white shadow-md"
         >
           <ChevronLeft className="h-5 w-5 text-black rtl:rotate-180" />
         </button>
@@ -1464,7 +1467,7 @@ export default function PropertyDetailsClient({
           role="dialog"
           aria-modal="true"
           aria-label={t.ui.bookingPanel.kicker}
-          className="lg:hidden fixed inset-x-0 bottom-0 top-12 z-50 overflow-y-auto rounded-t-3xl bg-cream shadow-2xl"
+          className="lg:hidden fixed inset-x-0 bottom-0 top-12 z-[2000] overflow-y-auto rounded-t-3xl bg-cream shadow-2xl"
         >
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-primary/10 bg-cream/95 backdrop-blur-sm px-5 py-4">
             <div>

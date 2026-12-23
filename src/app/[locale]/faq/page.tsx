@@ -27,7 +27,7 @@ export default function FAQPage() {
 
   return (
     <div className="relative min-h-screen bg-cream">
-      <section className="relative overflow-hidden bg-primary pt-20 pb-6 sm:pt-24 sm:pb-8">
+      <section data-nav-surface="dark" className="relative overflow-hidden bg-primary pt-20 pb-6 sm:pt-24 sm:pb-8">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.18]"

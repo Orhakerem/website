@@ -215,7 +215,7 @@ export default function CookieConsent() {
           role="dialog"
           aria-modal="false"
           aria-label={t.dialogAria}
-          className="fixed bottom-3 start-3 end-3 z-[10000] rounded-2xl border border-primary/10 bg-white p-4 shadow-xl sm:bottom-5 sm:start-5 sm:end-auto sm:max-w-xl sm:p-5"
+          className="fixed bottom-3 start-3 end-3 z-[10000] max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-primary/10 bg-white p-4 shadow-xl sm:bottom-5 sm:start-5 sm:end-auto sm:max-h-[calc(100dvh-2.5rem)] sm:max-w-xl sm:p-5"
         >
           {canDismiss && (
             <button
